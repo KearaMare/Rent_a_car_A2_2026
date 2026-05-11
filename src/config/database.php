@@ -1,7 +1,7 @@
 <?php
 
 $pdo = new PDO(
-    "mysql:host=localhost;dbname=rentCar;charset=utf8",
+    "mysql:host=localhost;dbname=rentcar;charset=utf8",
     "root", 
     ""
 );

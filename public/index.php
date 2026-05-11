@@ -23,5 +23,3 @@ if (in_array($uri, $public_routes) && isLoggedIn()) {
 }
 
 $router->get('/', "HomeController@index");
-
-$router->get('/questions', "HomeController@questions");
