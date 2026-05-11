@@ -1,8 +1,8 @@
 main {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
 	justify-content: center;
+	width: 100%;
 }
 main h1 {
 	text-align: center;
@@ -11,8 +11,51 @@ main section {
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
 	gap: 2rem;
+	margin: 0 72px 60px 72px;
+}
+main section .container {
+	background-color: #fafafa;
+	padding: 24px;
+	border-radius: 12px;
 }
 main section img {
-	height: 15vmin;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 240px;
+	width: 368px;
+}
+main section .container-name-car {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
 	width: 100%;
+	margin-bottom: 1rem;
+}
+main section .container-name-car .name-car {
+	display: flex;
+	flex-direction: column;
+}
+main section .specifications-div {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+}
+main section .specifications-div p {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
+}
+main section button {
+	width: 100%;
+	background-color: #5937e0;
+	padding: 13px 0;
+	border-radius: 12px;
+	color: #fff;
+	border: none;
+}
+main section .img-height {
+	height: 23.5px;
+	width: 23.5px;
 }

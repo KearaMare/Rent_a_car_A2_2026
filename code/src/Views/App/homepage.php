@@ -7,18 +7,26 @@ ob_start();
     <section>
         <?php if (!empty($vehicules)): ?>
             <?php foreach ($vehicules as $vehicule): ?>
-                <div>
+                <div class="container">
                     <?php if (!empty($vehicule['photo_url']) || !empty($vehicule['image_url'])): ?>
                         <img src="<?php echo escape($vehicule['photo_url'] ?? $vehicule['image_url']); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
                     <?php endif; ?>
-                    <p><?php echo escape($vehicule['brand']); ?></p>
-                    <p><?php echo escape($vehicule['type_name']); ?></p>
-                    <p><?php echo escape($vehicule['price_per_day']); ?></p>
-                    <span>per day</span>
-                    <p><?php echo escape($vehicule['transmission']); ?></p>
-                    <p><?php echo escape($vehicule['fuel_type']); ?></p>
-                    <p><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
-
+                    <div class="container-name-car">
+                        <div class="name-car">
+                            <p><?php echo escape($vehicule['brand']); ?></p>
+                            <p><?php echo escape($vehicule['type_name']); ?></p>
+                        </div>
+                        <div class="name-car">
+                            <p><?php echo escape($vehicule['price_per_day']); ?></p>
+                            <span>per day</span>
+                        </div>
+                    </div>
+                    <div class="specifications-div">
+                        <p><img src="./images/gear-shift.svg" alt="gear-shift" class="img-height"> <?php echo escape($vehicule['transmission']); ?></p>
+                        <p><?php echo escape($vehicule['fuel_type']); ?></p>
+                        <p><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
+                    </div>
+                    <button>View Details</button>
                 </div>
             <?php endforeach; ?>
         <?php else: ?>
