@@ -3,7 +3,17 @@ ob_start();
 ?>
 
 <main>
-    <p>Hello, Homepage!</p>
+    <h1>Véhicules</h1>
+    
+    <?php if (!empty($vehicules)): ?>
+        <ul>
+            <?php foreach ($vehicules as $vehicule): ?>
+                <li><?php echo escape($vehicule['brand']); ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p>Aucun véhicule disponible.</p>
+    <?php endif; ?>
 </main>
 
 <?php
