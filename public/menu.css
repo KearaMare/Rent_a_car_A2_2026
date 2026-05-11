@@ -1,0 +1,78 @@
+.secStart {
+  display: flex;
+  justify-content: space-between;
+  gap: 8rem;
+}
+
+.divH1 {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.secStart h1 {
+  font-weight: 300;
+  font-size: 64px;
+}
+
+.pStart,
+.pScore {
+  font-style: italic;
+  color: #626c7f;
+}
+
+.pScore {
+  font-style: normal;
+}
+
+.secStart h1 span {
+  font-weight: bold;
+}
+
+.artStart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.divTheme {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.choix,
+.divScore {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 30px;
+  font-size: 20px;
+  box-shadow: 0px 16px 40px 0px rgba(143, 160, 193, 0.14);
+  color: black;
+}
+
+.divScore {
+  justify-content: center;
+  flex-direction: column;
+}
+
+.score {
+  font-weight: 500;
+  font-size: 144px;
+}
+
+.buttonPlayAgain {
+  background-color: #a729f5;
+  color: #fff;
+  padding: 2rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+
