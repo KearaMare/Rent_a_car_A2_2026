@@ -15,7 +15,7 @@ class Vehicule
                 PASSWORD,
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
             );
-            
+
             $query = $pdo->prepare("SELECT * FROM vehicule");
             $query->execute();
             return $query->fetchAll(PDO::FETCH_ASSOC);
@@ -24,4 +24,3 @@ class Vehicule
         }
     }
 }
-

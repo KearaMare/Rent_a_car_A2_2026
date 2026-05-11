@@ -1,19 +1,18 @@
 <?php
 ob_start();
 ?>
-
+<link rel="stylesheet" href="./style/homepage.css">
 <main>
     <h1>Véhicules</h1>
-    
-    <?php if (!empty($vehicules)): ?>
-        <ul>
-            <?php foreach ($vehicules as $vehicule): ?>
-                <li><?php echo escape($vehicule['brand']); ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php else: ?>
-        <p>Aucun véhicule disponible.</p>
-    <?php endif; ?>
+    <section>
+        <?php if (!empty($vehicules)): ?>
+                <?php foreach ($vehicules as $vehicule): ?>
+                    <p><?php echo escape($vehicule['brand']); ?></p>
+                <?php endforeach; ?>
+        <?php else: ?>
+            <p>Aucun véhicule disponible.</p>
+        <?php endif; ?>
+    </section>
 </main>
 
 <?php
