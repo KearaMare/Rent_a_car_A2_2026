@@ -12,3 +12,7 @@ main section {
 	grid-template-columns: 1fr 1fr 1fr;
 	gap: 2rem;
 }
+main section img {
+	height: 15vmin;
+	width: 100%;
+}
