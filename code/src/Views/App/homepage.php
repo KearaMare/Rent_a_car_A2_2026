@@ -1,15 +1,9 @@
 <?php
 ob_start();
-
-
-if (!isset($_SESSION['user'])) {
-    header('Location: /auth/login/');
-}
-
 ?>
 
 <main>
-    <p>Hello, World!</p>
+    <p>Hello, Homepage!</p>
 </main>
 
 <?php

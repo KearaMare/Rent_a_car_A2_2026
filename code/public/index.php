@@ -8,11 +8,8 @@ require SRC . 'helper.php';
 
 $router = new MVC\Router($_SERVER["REQUEST_URI"]);
 $router->get('/', "HomeController@index");
-$router->get('/auth/login/', "UserController@showLogin");
-$router->get('/auth/register/', "UserController@showRegister");
-$router->get('/auth/logout/', "UserController@logout");
+$router->get('/vehicules', "HomeController@vehiculePage");
+$router->get('/vehicules/:slug/reservation', "HomeController@reservationPage");
 
-$router->post('/auth/login/', "UserController@login");
-$router->post('/auth/register/', "UserController@register");
 
 $router->run();
