@@ -13,7 +13,7 @@ ob_start();
                     <?php endif; ?>
                     <p><?php echo escape($vehicule['brand']); ?></p>
                     <p><?php echo escape($vehicule['type_name']); ?></p>
-                    <p><?php echo escape($vehicule['price_per_day']); ?></p>
+                    <p><?php echo escape($vehicule['price_per_day']); ?><span>€</span></p>
                     <span>per day</span>
                     <p><?php echo escape($vehicule['transmission']); ?></p>
                     <p><?php echo escape($vehicule['fuel_type']); ?></p>
