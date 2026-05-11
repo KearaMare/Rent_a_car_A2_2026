@@ -7,6 +7,9 @@ ob_start();
     <section>
         <?php if (!empty($vehicules)): ?>
                 <?php foreach ($vehicules as $vehicule): ?>
+                    <?php if (!empty($vehicule['photo_url']) || !empty($vehicule['image_url'])): ?>
+                        <img src="<?php echo escape($vehicule['photo_url'] ?? $vehicule['image_url']); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
+                    <?php endif; ?>
                     <p><?php echo escape($vehicule['brand']); ?></p>
                 <?php endforeach; ?>
         <?php else: ?>

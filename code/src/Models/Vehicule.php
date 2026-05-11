@@ -16,7 +16,11 @@ class Vehicule
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
             );
 
-            $query = $pdo->prepare("SELECT * FROM vehicule");
+            $query = $pdo->prepare("
+                SELECT v.*, vp.image_url as photo_url
+                FROM vehicule v
+                LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
+            ");
             $query->execute();
             return $query->fetchAll(PDO::FETCH_ASSOC);
         } catch (\PDOException $e) {
