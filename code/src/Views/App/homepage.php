@@ -12,6 +12,13 @@ ob_start();
                         <img src="<?php echo escape($vehicule['photo_url'] ?? $vehicule['image_url']); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
                     <?php endif; ?>
                     <p><?php echo escape($vehicule['brand']); ?></p>
+                    <p><?php echo escape($vehicule['type_name']); ?></p>
+                    <p><?php echo escape($vehicule['price_per_day']); ?></p>
+                    <span>per day</span>
+                    <p><?php echo escape($vehicule['transmission']); ?></p>
+                    <p><?php echo escape($vehicule['fuel_type']); ?></p>
+                    <p><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
+
                 </div>
             <?php endforeach; ?>
         <?php else: ?>
