@@ -1,196 +1,89 @@
 <?php
 
-namespace Hotel\Controllers;
+namespace App\Controllers;
 
-use Hotel\Models\ClientModel;
-use Hotel\Models\ChambreModel;
+use App\Models\VehicleModel;
+use PDO;
 
-class hotelController
+class VehicleController
 {
+    private VehicleModel $vehicleModel;
 
-public function index(): void
-{
-    require SRC . 'config/database.php';
-    $clientModel = new ClientModel($pdo);
-
-$voirSansChambre = $_GET['sans_chambre'] ?? false;
-
-if ($voirSansChambre){
-    $search = $_GET['search'] ?? '';
-    $clients = $clientModel->getClientsWithoutChambre($search);
-} else {
-    $clients = $clientModel->getClientsWithChambre();
-}
-
-    $chambres = $clientModel->getAvailableChambres();
-    require VIEWS . 'hotel/client.php';
-}
-
-public function updateClient(): void
-{
-    require SRC . 'config/database.php';
-    $clientModel = new ClientModel($pdo);
-
-    $clientModel->updateClient(
-        $_POST['id_client'],
-        $_POST['prenom'],
-        $_POST['nom'],
-        $_POST['email'],
-        $_POST['id_chambre'] ?? null,
-        $_POST['date_debut_reservation'] ?? null,
-        $_POST['date_fin_reservation'] ?? null
-    );
-
-    header("Location: /");
-    exit;
-}
-    public function chambre(): void
+    public function __construct(PDO $pdo)
     {
-        require SRC . 'config/database.php';
-        $chambreModel = new ChambreModel($pdo);
-        $chambres = $chambreModel->getAllChambres();
-        require VIEWS . 'hotel/chambre.php';
+        $this->vehicleModel = new VehicleModel($pdo);
     }
 
-    public function restaurant(): void
+    /**
+     * 1. Homepage - Affiche toutes les voitures
+     */
+    public function home()
     {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $menus      = $clientModel->getMenus();
-        $commandes  = $clientModel->getCommandes();
-        $clients    = $clientModel->getAllClients();
-        $total_jour = $clientModel->getTotalCommandesAujourdhui();
-        require VIEWS . 'hotel/restaurant.php';
+        $cars = $this->vehicleModel->getAllCars();
+        include __DIR__ . '/../views/home.php';
     }
 
-    public function bar(): void
+    /**
+     * 2. Page Véhicules avec filtres
+     */
+    public function vehicles()
     {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $boissons   = $clientModel->getBoissons();
-        $commandes  = $clientModel->getCommandesBar();
-        $clients    = $clientModel->getAllClients();
-        $total_jour = $clientModel->getTotalBarAujourdhui();
-        require VIEWS . 'hotel/bar.php';
+        $vehicle_type_id = $_GET['vehicle_type_id'] ?? null;
+        $fuel_type       = $_GET['fuel_type'] ?? null;
+        $transmission    = $_GET['transmission'] ?? null;
+
+        $cars = $this->vehicleModel->getCarBySearch(
+            $vehicle_type_id ? (int)$vehicle_type_id : null,
+            $fuel_type,
+            $transmission
+        );
+
+        include __DIR__ . '/../views/vehicles.php';
     }
 
-    public function reservation(): void
+    /**
+     * 3. Détail complet d'une voiture
+     */
+    public function carDetail()
     {
-        require VIEWS . 'hotel/reservation.php';
+        $id = $_GET['id'] ?? null;
+
+        if (!$id || !is_numeric($id)) {
+            header('Location: index.php?page=home');
+            exit;
+        }
+
+        $car = $this->vehicleModel->getFullCar((int)$id);
+
+        if (!$car) {
+            http_response_code(404);
+            include __DIR__ . '/../views/404.php';
+            exit;
+        }
+
+        include __DIR__ . '/../views/car-detail.php';
     }
 
-    public function piscine(): void
+    /**
+     * 4. Page de réservation (Booking)
+     * Affiche aussi les données de la voiture (comme sur la page détail)
+     */
+    public function booking()
     {
-        require VIEWS . 'hotel/piscine.php';
-    }
+        $id = $_GET['id'] ?? null;
 
-    public function facture(): void
-    {
-        require VIEWS . 'hotel/facture.php';
-    }
+        if (!$id || !is_numeric($id)) {
+            header('Location: index.php?page=home');
+            exit;
+        }
 
-    public function store(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $client_id = $clientModel->createClient($_POST['nom'], $_POST['prenom'], $_POST['email']);
-        $clientModel->createReservation($client_id, $_POST['id_chambre'], $_POST['date_debut_reservation'], $_POST['date_fin_reservation']);
-        header("Location: /");
-    }
+        $car = $this->vehicleModel->getFullCar((int)$id);
 
-    public function storeMenu(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->storeMenu($_POST['name'], $_POST['description'], $_POST['prix_un']);
-        header("Location: /restaurant");
-    }
+        if (!$car) {
+            header('Location: index.php?page=home');
+            exit;
+        }
 
-    public function updateMenu(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->updateMenu($_POST['id_menu'], $_POST['name'], $_POST['description'], $_POST['prix_un']);
-        header("Location: /restaurant");
-    }
-
-    public function deleteMenu(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->deleteMenu($_POST['id_menu']);
-        header("Location: /restaurant");
-    }
-
-    public function storeCommande(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->storeCommande($_POST['id_client'], $_POST['id_menu'], $_POST['quantite'], $_POST['date']);
-        header("Location: /restaurant");
-    }
-
-    public function updateCommande(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->updateCommande($_POST['id_client'], $_POST['id_menu'], $_POST['date'], $_POST['quantite']);
-        header("Location: /restaurant");
-    }
-
-    public function deleteCommande(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->deleteCommande($_POST['id_client'], $_POST['id_menu'], $_POST['date']);
-        header("Location: /restaurant");
-    }
-
-    public function storeBoisson(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->storeBoisson($_POST['name'], $_POST['description'], $_POST['prix_un']);
-        header("Location: /bar");
-    }
-
-    public function updateBoisson(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->updateBoisson($_POST['id_boisson'], $_POST['name'], $_POST['description'], $_POST['prix_un']);
-        header("Location: /bar");
-    }
-
-    public function deleteBoisson(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->deleteBoisson($_POST['id_boisson']);
-        header("Location: /bar");
-    }
-
-    public function storeCommandeBar(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->storeCommandeBar($_POST['id_client'], $_POST['id_boisson'], $_POST['quantite'], $_POST['date']);
-        header("Location: /bar");
-    }
-
-    public function updateCommandeBar(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->updateCommandeBar($_POST['id_client'], $_POST['id_boisson'], $_POST['date'], $_POST['quantite']);
-        header("Location: /bar");
-    }
-
-    public function deleteCommandeBar(): void
-    {
-        require SRC . 'config/database.php';
-        $clientModel = new ClientModel($pdo);
-        $clientModel->deleteCommandeBar($_POST['id_client'], $_POST['id_boisson'], $_POST['date']);
-        header("Location: /bar");
+        include __DIR__ . '/../views/booking.php';
     }
 }
