@@ -147,3 +147,4 @@ class VehicleModel
         $stmt = $this->pdo->query("SELECT id, name FROM vehicle_type ORDER BY name");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+}
