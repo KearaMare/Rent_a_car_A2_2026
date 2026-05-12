@@ -15,7 +15,7 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
 ?>
 
 <main>
-    <section class="vehicleSelection">
+    <section id="psychedelic-wrapper" class="vehicleSelection">
         <h1>Select a vehicle group</h1>
 
         <!-- Vehicle Type Filter -->
@@ -70,7 +70,59 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
             <?php endforeach; ?>
         </div>
     </section>
-</main>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('filterForm');
+            const wrapper = document.getElementById('psychedelic-wrapper');
+            const buttons = form.querySelectorAll('button[type="submit"]');
+            const preserveFields = ['type', 'energy', 'gear'];
+            let running = false;
+
+            const currentParams = new URLSearchParams(window.location.search);
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function (event) {
+                    if (running) return;
+                    event.preventDefault();
+                    running = true;
+
+                    const clickName = button.name;
+                    const clickValue = button.value;
+
+                    // preserve current filter state, then set the clicked button value
+                    preserveFields.forEach(name => {
+                        const existing = form.querySelector('input[name="' + name + '"]');
+                        if (existing) {
+                            existing.remove();
+                        }
+                        const value = name === clickName ? clickValue : currentParams.get(name) || '';
+                        if (value !== null && value !== undefined) {
+                            const hidden = document.createElement('input');
+                            hidden.type = 'hidden';
+                            hidden.name = name;
+                            hidden.value = value;
+                            form.appendChild(hidden);
+                        }
+                    });
+
+                    document.body.classList.remove('psychedelic-active');
+                    document.body.offsetWidth;
+                    document.body.classList.add('psychedelic-active');
+                    wrapper.classList.remove('psychedelic-active');
+                    void wrapper.offsetWidth;
+                    wrapper.classList.add('psychedelic-active');
+
+                    buttons.forEach(btn => btn.disabled = true);
+
+                    setTimeout(() => {
+                        form.submit();
+                    }, 5000);
+                });
+            });
+        });
+    </script>
 
 <?php
 
