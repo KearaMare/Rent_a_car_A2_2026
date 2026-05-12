@@ -3,8 +3,58 @@ ob_start();
 ?>
 <link rel="stylesheet" href="./style/homepage.css">
 <main>
-    <h1>Véhicules</h1>
-    <section>
+    <article class="first-art">
+        <section>
+            <h1>Experience the road like never before</h1>
+            <p>Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
+            <button>View all cars</button>
+        </section>
+        <section class="sect-form">
+            <h2>Book your car</h2>
+            <form>
+                <label>
+                    <select>
+                        <option value="">Vehicule type</option>
+                    </select>
+                </label>
+                <label>
+                    <select>
+                        <option value="">Energy type</option>
+                    </select>
+                </label>
+                <label>
+                    <select>
+                        <option value="">Type of gear</option>
+                    </select>
+                </label>
+                <button type="submit">Book now</button>
+            </form>
+        </section>
+    </article>
+    <article class="sec-art">
+        <section>
+            <img src="/images/location.svg" alt="location" style="height: 64px; width: 64px;">
+            <h3>Avaibility</h3>
+            <p>A wide range of vehicles, available anytime, wherever you need them.</p>
+        </section>
+        <section>
+            <img src="/images/comfort.svg" alt="comfort" style="height: 64px; width: 64px;">
+            <h3>Comfort</h3>
+            <p>
+                Enjoy a smooth, relaxing drive with clean, modern, well-equipped cars.
+            </p>
+        </section>
+        <section>
+            <img src="/images/wallet.svg" alt="wallet" style="height: 64px; width: 64px;">
+            <h3>Savings</h3>
+            <p>Smart prices, no hidden fees — only pay when you actually drive.</p>
+        </section>
+    </article>
+    <div class="choose-div">
+        <p>Choose the car that suits you</p>
+        <a href="">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <section class="vehicule-section">
         <?php if (!empty($vehicules)): ?>
             <?php foreach ($vehicules as $vehicule): ?>
                 <div class="container">
@@ -14,18 +64,18 @@ ob_start();
                     <?php endif; ?>
                     <div class="container-name-car">
                         <div class="name-car">
-                            <p><?php echo escape($vehicule['brand']); ?></p>
-                            <p><?php echo escape($vehicule['type_name']); ?></p>
+                            <p class="title-car"><?php echo escape($vehicule['brand']); ?></p>
+                            <p class="type-car"><?php echo escape($vehicule['type_name']); ?></p>
                         </div>
                         <div class="name-car">
-                            <p><?php echo escape($vehicule['price_per_day']); ?></p>
+                            <p>$<?php echo escape($vehicule['price_per_day']); ?></p>
                             <span>per day</span>
                         </div>
                     </div>
                     <div class="specifications-div">
                         <p><img src="./images/gear-shift.svg" alt="gear-shift" class="img-height"> <?php echo escape($vehicule['transmission']); ?></p>
-                        <p><?php echo escape($vehicule['fuel_type']); ?></p>
-                        <p><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
+                        <p> <img src="./images/essence.svg" alt="essence" class="img-height"><?php echo escape($vehicule['fuel_type']); ?></p>
+                        <p> <img src="./images/air.svg" alt="air" class="img-height"><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
                     </div>
                     <a href="/vehicules/<?php echo escape($vehicule['id']); ?>">
                         <button>View Details</button>

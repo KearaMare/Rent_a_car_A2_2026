@@ -4,14 +4,118 @@ main {
 	justify-content: center;
 	width: 100%;
 }
-main h1 {
+main .first-art {
+	display: grid;
+	grid-template-columns: 0.8fr 0.5fr;
+	gap: 44px;
+	background-color: #5937e0;
+	margin: 0 72px;
+	padding: 134.5px 78px 134.5px 72px;
+	border-radius: 40px;
+}
+main .first-art section {
+	display: flex;
+	flex-direction: column;
+	text-align: left;
+}
+main .first-art section h1 {
+	padding-top: 90px;
+	color: #fff;
+	font-weight: 700;
+	font-size: 60px;
+	line-height: 100%;
+}
+main .first-art section p {
+	padding: 27px 0 0 0;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 400;
+	width: 70%;
+}
+main .first-art section button {
+	margin-top: 33px;
+	padding: 10.5px 0;
+	width: 20%;
+	font-size: 16px;
+	font-weight: 600;
+	background-color: #ff9e0c;
+}
+main .first-art .sect-form {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	text-align: center;
+	padding: 40px;
+	border-radius: 20px;
+	background-color: #fff;
+}
+main .first-art .sect-form form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+main .first-art .sect-form form label select {
+	padding: 9px 16px;
+	width: 100%;
+	background-color: #FAFAFA;
+	border: none;
+	border-radius: 12px;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 20px;
+}
+main .first-art .sect-form form button {
+	padding: 10.5px 0;
+	background-color: #ff9e0c;
+	width: 100%;
+	border-radius: 12px;
+}
+main .sec-art {
+	display: flex;
+	flex-direction: row;
+	gap: 112.5px;
+	padding: 60px 72px;
+}
+main .sec-art section {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	text-align: center;
 }
-main section {
+main .sec-art section h3 {
+	font-size: 24px;
+	font-weight: 600;
+	padding: 20px 0 29px 0;
+}
+main .sec-art section p {
+	font-size: 16px;
+	font-weight: 400;
+}
+main .choose-div {
+	display: flex;
+	flex-direction: row;
+	align-items: end;
+	justify-content: space-between;
+	padding: 60px 72px 40px 72px;
+}
+main .choose-div p {
+	font-weight: 700;
+	font-size: 50px;
+	color: #000;
+	width: 30%;
+}
+main .choose-div a {
+	color: #000;
+	font-weight: 700;
+	font-size: 20px;
+	text-decoration: none;
+	cursor: pointer;
+}
+main .vehicule-section {
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
-	gap: 2rem;
-	margin: 0 72px 60px 72px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	padding: 0 72px 60px 72px;
 }
 main section .container {
 	background-color: #fafafa;
@@ -39,13 +143,18 @@ main section .container-name-car .name-car {
 main section .specifications-div {
 	display: flex;
 	flex-direction: row;
-	justify-content: space-around;
+	justify-content: space-between;
+	margin-bottom: 40px;
+	gap: 20.5px;
 }
 main section .specifications-div p {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
 	gap: 8px;
+	font-size: 16px;
+	font-weight: 400;
+	color: #646464;
 }
 main section button {
 	width: 100%;
@@ -54,9 +163,29 @@ main section button {
 	border-radius: 12px;
 	color: #fff;
 	border: none;
-    cursor: pointer;
+	cursor: pointer;
 }
 main section .img-height {
 	height: 23.5px;
 	width: 23.5px;
+}
+.container-name-car .title-car {
+	font-size: 24px;
+	font-weight: 600;
+	color: #000;
+}
+.container-name-car .type-car {
+	color: #646464;
+	font-size: 16px;
+	font-weight: 400;
+}
+.name-car p {
+	color: #5937E0;
+	font-size: 24px;
+	font-weight: 600;
+}
+.name-car span {
+	color: #646464;
+	font-weight: 400;
+	font-size: 14px;
 }

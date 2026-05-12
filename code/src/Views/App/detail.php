@@ -7,7 +7,6 @@
             <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
             <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
         <?php endif; ?>
-
         <p>Type : <?php echo escape($vehicule['type_name']); ?></p>
         <p>Prix : <?php echo escape($vehicule['price_per_day']); ?> / jour</p>
         <p>Transmission : <?php echo escape($vehicule['transmission']); ?></p>
