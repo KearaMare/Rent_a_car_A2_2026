@@ -10,10 +10,10 @@
                 <p>25$<span>/ day</span></p>
             </div>
             <div>
-                <img src="./images/Ford-F-150.png" alt="" width="30%">
+                <img src="./images/Ford-F-150.png" alt="" width="100%">
             </div>
         </section>
-        <section>
+        <section class="sec2">
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
             <input type="text" id="myDate" />
             <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -35,7 +35,7 @@
                     <span>Total price</span>
                 </div>
 
-                <button class="book-btn">Book Now</button>
+                <button class="rent-btn">Book Now</button>
             </div>
         </section>
     </article>
