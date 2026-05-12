@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="cardVehicle.css">
     <title>Document</title>
 </head>
 
@@ -35,13 +36,13 @@
     <main>
         <section>
             <article class="artHero">
-                <div>
+                <div class="divH1">
                     <h1>Experience the road like never before</h1>
-                    <p>Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
-                    <button>View all cars</button>
+                    <p class="pH1Desc">Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
+                    <button class="btnViewAll">View all cars</button>
                 </div>
                 <form action="">
-                    <h2>Book your car</h2>
+                    <h2 class="h2Form">Book your car</h2>
                     <select name="vehiculeType" id="vehiculeType">
                         <option value="">vehicule type</option>
                         <option value="Sedan">Sedan</option>
@@ -63,7 +64,7 @@
                         <option value="Automatique">Automatique</option>
                         <option value="Manual">Manual</option>
                     </select>
-                    <input type="submit" value="Book now">
+                    <input class="inputSubmit" type="submit" value="Book now">
                 </form>
             </article>
             <article class="artAboutUs">

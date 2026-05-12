@@ -9,10 +9,10 @@ class VehicleController
 {
     private VehicleModel $vehicleModel;
 
-    public function __construct(PDO $pdo)
-    {
-        $this->vehicleModel = new VehicleModel($pdo);
-    }
+    // public function __construct(PDO $pdo)
+    // {
+    //     $this->vehicleModel = new VehicleModel($pdo);
+    // }
 
     /**
      * 1. Homepage - Affiche toutes les voitures
@@ -20,7 +20,17 @@ class VehicleController
     public function home()
     {
         $cars = $this->vehicleModel->getAllCars();
-        include __DIR__ . '/../views/home.php';
+        include __DIR__ . '/../views/Homepage.php';
+    }
+
+    public function index()
+    {
+        require VIEWS . '/Homepage.php';
+    }
+    
+        public function vehicless()
+    {
+        require VIEWS . '/Vehicles.php';
     }
 
     /**

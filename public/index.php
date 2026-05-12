@@ -12,6 +12,8 @@ use App\Router;
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $router = new Router($path);
 
-$router->get('/', 'CarController@index');
+$router->get('/', 'VehicleController@index');
+$router->get('/vehicles', 'VehicleController@vehicless');
+
 
 $router->run();

@@ -22,14 +22,71 @@ nav ul {
 }
 
 .artHero {
+  display: flex;
+  align-items: center;
+  gap: 44px;
   background-color: #5937e0;
   border-radius: 40px;
   color: #fff;
+  background-image: url("/assets/car.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 8rem 4.5rem;
+  margin: 0 4.5rem;
+}
+
+.divH1 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 h1 {
   font-size: 60px;
   font-weight: 700;
+  width: 65%;
+}
+
+.pH1Desc {
+    width: 44%;
+}
+
+.btnViewAll {
+    background-color: #FF9E0C;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 28px;
+    width: 13%;
+}
+
+form {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.h2Form {
+    color: black;
+    width: 100%;
+}
+
+form select {
+    background-color: #FAFAFA;
+    border: none;
+    padding: 9px;
+    border-radius: 999px;
+}
+
+.inputSubmit {
+    background-color: #FF9E0C;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 0;
 }
 
 .artAboutUs {
@@ -65,55 +122,4 @@ h2 {
 .view {
   font-size: 20px;
   font-weight: 700;
-}
-
-.divGridCar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, auto);
-  gap: 1rem;
-  padding: 2.5rem 4.5rem;
-}
-
-.divInfo {
-  display: flex;
-  flex-direction: column;
-  background-color: #fafafa;
-  padding: 1.5rem;
-}
-
-.divInfoName {
-  color: rgba(0, 0, 0, 6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.divAllInfoPrecis {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2.5rem 0;
-}
-
-.divInfoPrecis {
-    display: flex;
-    align-items: center;
-    gap: 2.5px;
-}
-
-.prix {
-  color: #5937e0;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.btnDetails {
-    background-color: #5937E0;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 1rem 8.5rem;
-    font-size: 16px;
-    font-weight: 600;
 }

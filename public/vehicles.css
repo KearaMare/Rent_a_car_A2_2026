@@ -1,0 +1,66 @@
+.vehicles-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.h2Select {
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-radius: 99px;
+  background: #5937e0;
+  color: #fff;
+  font-weight: 700;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.filter-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.35rem;
+  background: #f2f0ff;
+  color: #2d2d41;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: #e8e5ff;
+}
+
+.filter-btn--active {
+  background: #5937e0;
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(89, 55, 224, 0.18);
+}
+
+.divAllMarque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 2.5rem;
+  background-color: #FAFAFA;
+  border-radius: 40px;
+  width: 80%;
+  margin: auto;
+}

@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cardVehicle.css">
     <title>Document</title>
 </head>
 <header>
@@ -26,6 +28,7 @@
         </div>
     </nav>
 </header>
+
 <body>
     <main>
         <?= $content; ?>
@@ -57,7 +60,7 @@
             <p>+537 547-6401</p>
         </div>
     </div>
-    <p> © Copyright Car Rental  2024. Design by Figma. guru</p>
+    <p> © Copyright Car Rental 2024. Design by Figma. guru</p>
 </footer>
-</html>
 
+</html>
