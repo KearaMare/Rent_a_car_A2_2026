@@ -1,17 +1,30 @@
 <?php ob_start(); ?>
-<link rel="stylesheet" href="./style/detail.css">
-<link rel="stylesheet" href="./style/reservation.css">
+<link rel="stylesheet" href="/style/detail.css">
+<link rel="stylesheet" href="/style/reservation.css">
 <main>
     <h1>Reservation</h1>
     <article>
-        <section class="sec1">
-            <span>BMW</span>
-            <div>
-                <p>25$<span>/ day</span></p>
-            </div>
-            <div>
-                <img src="./images/Ford-F-150.png" alt="" width="100%">
-            </div>
+       <section class="sec1">
+            <?php if (!empty($vehicule)): ?>
+                <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
+            
+                <span><?php echo escape($vehicule['brand']); ?></span>
+            
+                <div>
+                    <p>
+                        €<?php echo escape($vehicule['price_per_day']); ?>
+                        <span>/ day</span>
+                    </p>
+                </div>
+            
+                <div>
+                    <img src="<?php echo escape($imageUrl); ?>"
+                         alt="<?php echo escape($vehicule['brand']); ?>"
+                         width="100%">
+                </div>
+            <?php else: ?>
+                <p>Aucune voiture sélectionnée.</p>
+            <?php endif; ?>
         </section>
         <section class="sec2">
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">

@@ -57,8 +57,9 @@
                     </div>
                 </div>
 
-                <a href="/reservation" class="rent-btn">Rent a car</a>
-
+                <a href="/vehicules/<?php echo escape($vehicule['id']); ?>/reservation" class="rent-btn">
+                    Rent a car
+                </a>
                 <div class="equipment">
                     <h3>Car Equipment</h3>
                     <ul>
