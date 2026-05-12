@@ -39,30 +39,33 @@
                 <div class="divH1">
                     <h1>Experience the road like never before</h1>
                     <p class="pH1Desc">Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
-                    <button class="btnViewAll">View all cars</button>
+                    <a class="btnViewAll" href="/vehicles">View all cars</a>
                 </div>
                 <form action="">
                     <h2 class="h2Form">Book your car</h2>
                     <select name="vehiculeType" id="vehiculeType">
                         <option value="">vehicule type</option>
-                        <option value="Sedan">Sedan</option>
-                        <option value="Cabriolet">Cabriolet</option>
-                        <option value="Pickup">Pickup</option>
-                        <option value="Suv">Suv</option>
-                        <option value="Minivan">Minivan</option>
+                        <?php foreach($types as $type): ?>
+                            <option value="<?php echo htmlspecialchars($type['vehicle_type_id']); ?>">
+                                <?php echo htmlspecialchars($type['vehicle_type_name']); ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                     <select name="EnergyType" id="EnergyType">
                         <option value="">Energy Type</option>
-                        <option value="Sedan">Sedan</option>
-                        <option value="Cabriolet">Cabriolet</option>
-                        <option value="Pickup">Pickup</option>
-                        <option value="Suv">Suv</option>
-                        <option value="Minivan">Minivan</option>
+                        <?php foreach($fuels as $fuel): ?>
+                            <option value="<?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>">
+                                <?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                     <select name="Type of gear" id="gear">
                         <option value="">Type of gear</option>
-                        <option value="Automatique">Automatique</option>
-                        <option value="Manual">Manual</option>
+                        <?php foreach($gears as $gear): ?>
+                            <option value="<?php echo htmlspecialchars($gear['id'] ?? ''); ?>">
+                                <?php echo htmlspecialchars($gear['name'] ?? ''); ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                     <input class="inputSubmit" type="submit" value="Book now">
                 </form>
