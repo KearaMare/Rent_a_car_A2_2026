@@ -1,5 +1,5 @@
 <?php ob_start(); ?>
-<link rel="stylesheet" href="./style/detail.css">
+<link rel="stylesheet" href="/style/detail.css">
 <main>
     <h1><?php echo escape($vehicule['brand']); ?></h1>
     <section class="detail">
