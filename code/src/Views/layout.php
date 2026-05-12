@@ -24,7 +24,7 @@
             </div>
             <div class="center-nav">
                 <a href="/">Home</a>
-                <a href="/">Vehicles</a>
+                <a href="/vehicules">Vehicles</a>
                 <a href="/">Details</a>
                 <a href="/">About Us</a>
             </div>
