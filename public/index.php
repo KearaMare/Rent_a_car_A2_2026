@@ -2,16 +2,15 @@
 
 session_start();
 
-require dirname(__DIR__) . '/vendor/autoload.php';
-require dirname(__DIR__) . '/src/config/config.php';
-require SRC . 'config/database.php';
+require '../src/config/config.php';
+require '../vendor/autoload.php';
 require SRC . 'helper.php';
 
-use App\Router;
+$router = new App\Router($_SERVER["REQUEST_URI"]);
 
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$router = new Router($path);
-
-$router->get('/', 'CarController@index');
+$router->get('/', "VehicleController@index");
+$router->get('/vehicles', "VehicleController@vehicles");
+$router->get('/detail/:id', "VehicleController@detail");
+$router->get('/booking/:id', "VehicleController@booking");
 
 $router->run();
