@@ -2,9 +2,9 @@
 -- BASE DE DONNÉES CAR RENTAL (Version Corrigée)
 -- =============================================
 
-CREATE DATABASE IF NOT EXISTS `car_rental` 
+CREATE DATABASE IF NOT EXISTS `rentcar` 
 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `car_rental`;
+USE `rentcar`;
 
 -- =============================================
 -- 1. TYPES DE VÉHICULES

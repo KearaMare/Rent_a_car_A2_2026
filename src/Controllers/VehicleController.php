@@ -3,21 +3,17 @@
 namespace App\Controllers;
 
 use App\Models\VehicleModel;
-use PDO;
 
 class VehicleController
 {
-    private VehicleModel $vehicleModel;
 
     // public function __construct(PDO $pdo)
     // {
     //     $this->vehicleModel = new VehicleModel($pdo);
     // }
 
-    /**
-     * 1. Homepage - Affiche toutes les voitures
-     */
-    public function home()
+    /* 2. Page Véhicules avec filtres */
+    public function vehicles(): void
     {
         $cars = $this->vehicleModel->getAllCars();
         include __DIR__ . '/../views/Homepage.php';
@@ -33,67 +29,59 @@ class VehicleController
         require VIEWS . '/Vehicles.php';
     }
 
-    /**
-     * 2. Page Véhicules avec filtres
-     */
-    public function vehicles()
-    {
         $vehicle_type_id = $_GET['vehicle_type_id'] ?? null;
         $fuel_type       = $_GET['fuel_type'] ?? null;
         $transmission    = $_GET['transmission'] ?? null;
 
-        $cars = $this->vehicleModel->getCarBySearch(
+        $cars = $vehicleModel->getCarBySearch(
             $vehicle_type_id ? (int)$vehicle_type_id : null,
             $fuel_type,
             $transmission
         );
 
-        include __DIR__ . '/../views/vehicles.php';
+        require VIEWS . 'vehicles.php';
     }
 
-    /**
-     * 3. Détail complet d'une voiture
-     */
-    public function carDetail()
+    /* 3. Détail d'une voiture */
+    public function detail($id): void
     {
-        $id = $_GET['id'] ?? null;
+        require SRC . 'config/database.php';
+        $vehicleModel = new VehicleModel($pdo);
 
         if (!$id || !is_numeric($id)) {
-            header('Location: index.php?page=home');
+            header('Location: /');
             exit;
         }
 
-        $car = $this->vehicleModel->getFullCar((int)$id);
+        $car = $vehicleModel->getFullCar((int)$id);
 
         if (!$car) {
             http_response_code(404);
-            include __DIR__ . '/../views/404.php';
+            require VIEWS . '404.php';
             exit;
         }
 
-        include __DIR__ . '/../views/car-detail.php';
+        require VIEWS . 'detail.php';
     }
 
-    /**
-     * 4. Page de réservation (Booking)
-     * Affiche aussi les données de la voiture (comme sur la page détail)
-     */
-    public function booking()
+    /* 4. Page de réservation */
+    public function booking($id): void
     {
-        $id = $_GET['id'] ?? null;
+        require SRC . 'config/database.php';
+        $vehicleModel = new VehicleModel($pdo);
 
         if (!$id || !is_numeric($id)) {
-            header('Location: index.php?page=home');
+            header('Location: /');
             exit;
         }
 
-        $car = $this->vehicleModel->getFullCar((int)$id);
+        $car = $vehicleModel->getFullCar((int)$id);
 
         if (!$car) {
-            header('Location: index.php?page=home');
+            header('Location: /');
             exit;
         }
 
-        include __DIR__ . '/../views/booking.php';
+        require VIEWS . 'booking.php';
     }
 }

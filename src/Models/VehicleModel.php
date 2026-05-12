@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;   // Tu peux changer en CarRental\Models si tu préfères
+namespace App\Models;
 
 use PDO;
 
@@ -13,10 +13,7 @@ class VehicleModel
         $this->pdo = $pdo;
     }
 
-    /**
-     * 1. Récupère TOUTES les voitures pour l'affichage liste (cards)
-     * Champs limités comme demandé
-     */
+    /* 1. Récupère TOUTES les voitures pour l'affichage */
     public function getAllCars(): array
     {
         $sql = "
@@ -39,10 +36,7 @@ class VehicleModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /**
-     * 2. Recherche/filtrage des voitures
-     * Tous les filtres sont optionnels
-     */
+    /* 2. Recherche/filtrage des voitures */
     public function getCarBySearch(?int $vehicle_type_id = null, ?string $fuel_type = null, ?string $transmission = null): array
     {
         $sql = "
@@ -86,9 +80,7 @@ class VehicleModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /**
-     * 3. Récupère TOUTES les informations d'une voiture + ses photos
-     */
+    /* 3. Récupère TOUTES les informations d'une voiture + ses photos */
     public function getFullCar(int $id): ?array
     {
         // Informations principales du véhicule
@@ -137,11 +129,7 @@ class VehicleModel
         return $car;
     }
 
-    // ======================== Méthodes bonus utiles ========================
-
-    /**
-     * Liste des types de véhicules (pour les filtres)
-     */
+    /* Liste des types de véhicules (pour les filtres) */
     public function getVehicleTypes(): array
     {
         $stmt = $this->pdo->query("SELECT id, name FROM vehicle_type ORDER BY name");
