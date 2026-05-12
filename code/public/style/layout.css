@@ -1,0 +1,60 @@
+nav {
+  display: flex;
+  flex-direction: row;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav img {
+  width: 25%;
+}
+
+nav a {
+  all: unset;
+  cursor: pointer;
+}
+
+.left-nav {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.center-nav {
+  display: flex;
+  text-align: center;
+  gap: 20px;
+}
+
+.right-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.right-nav div {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+
+/* Footer */
+footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+    padding: 60px 72px 40px 72px;
+}
+footer section {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+}
+footer section .div-title-footer {
+	display: flex;
+	flex-direction: row;
+}
