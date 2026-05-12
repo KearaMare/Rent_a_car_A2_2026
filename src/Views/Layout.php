@@ -33,7 +33,6 @@
         <?= $content; ?>
     </main>
     <footer>
-        <p class="truc"> © Copyright Car Rental  2024. Design by Figma. guru</p>
         <div class="footer">
             <div>
                 <img src="/assets/logo.svg" alt="logo">
