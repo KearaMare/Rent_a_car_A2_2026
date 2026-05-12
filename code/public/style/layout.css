@@ -38,3 +38,23 @@ nav a {
   flex-direction: column;
   text-align: left;
 }
+
+
+/* Footer */
+footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+    padding: 60px 72px 40px 72px;
+}
+footer section {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+}
+footer section .div-title-footer {
+	display: flex;
+	flex-direction: row;
+}

@@ -40,20 +40,41 @@
     </main>
     <footer>
         <section>
-            <div>
+            <div class="div-title-footer">
                 <img src="./images/car.svg" alt="car">
                 <p class="logo-title">Car Rental</p>
             </div>
             <div class="contact-div">
                 <div class="orange-cirlce">
-
+                    <img src="./images/map-pin.svg" alt="map-pin">
                 </div>
-                <div class="f-c"></div>
+                <div class="f-c">
+                    <p class="first-para">Address</p>
+                    <p class="bold-para">Oxford Ave. Cary, NC 27511</p>
+                </div>
             </div>
-            <div class="contact-div"></div>
-            <div class="contact-div"></div>
+            <div class="contact-div">
+                <div class="orange-cirlce">
+                    <img src="./images/mail.svg" alt="mail">
+                </div>
+                <div class="f-c">
+                    <p class="first-para">Email</p>
+                    <p class="bold-para">nwiger@yahoo.com</p>
+                </div>
+            </div>
+            <div class="contact-div">
+                <div class="orange-cirlce">
+                    <img src="./images/phone.svg" alt="phone">
+                </div>
+                <div class="f-c">
+                    <p class="first-para">Phone</p>
+                    <p class="bold-para">+537 547-6401</p>
+                </div>
+            </div>
         </section>
-        <section></section>
+        <section>
+            <p class="para-copyright"> © Copyright Car Rental 2024. Design by Figma. guru</p>
+        </section>
     </footer>
 </body>
 
