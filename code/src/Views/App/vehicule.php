@@ -15,7 +15,7 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
 ?>
 
 <main>
-    <section id="psychedelic-wrapper" class="vehicleSelection">
+    <section class="vehicleSelection">
         <h1>Select a vehicle group</h1>
 
         <!-- Vehicle Type Filter -->
@@ -69,13 +69,16 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
                 </div>
             <?php endforeach; ?>
         </div>
+        <div id="miku-overlay" class="miku-overlay">
+            <img src="https://media.tenor.com/XxQd8QPJMl8AAAAC/hatsune-miku-dance.gif" alt="Hatsune Miku dancing">
+        </div>
     </section>
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const form = document.getElementById('filterForm');
-            const wrapper = document.getElementById('psychedelic-wrapper');
+            const overlay = document.getElementById('miku-overlay');
             const buttons = form.querySelectorAll('button[type="submit"]');
             const preserveFields = ['type', 'energy', 'gear'];
             let running = false;
@@ -107,18 +110,7 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
                         }
                     });
 
-                    document.body.classList.remove('psychedelic-active');
-                    document.body.offsetWidth;
-                    document.body.classList.add('psychedelic-active');
-                    wrapper.classList.remove('psychedelic-active');
-                    void wrapper.offsetWidth;
-                    wrapper.classList.add('psychedelic-active');
-
-                    buttons.forEach(btn => btn.disabled = true);
-
-                    setTimeout(() => {
-                        form.submit();
-                    }, 5000);
+                    form.submit();
                 });
             });
         });
