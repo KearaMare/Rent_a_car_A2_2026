@@ -1,3 +1,117 @@
-.P1{
-    display: flex;
+.P1 {
+  display: flex;
+  justify-content: space-around;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+.grid button {
+  width: 100%;
+}
+
+.categori {
+  background-color: #fafafa;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+span {
+  color: #5937e0;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+button {
+  background-color: #5937e0;
+  border-radius: 12px;
+  border: none;
+  padding: 13px 28px;
+  width: 22vh;
+}
+a {
+  color: #ffffff;
+}
+
+.specif {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.equip {
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.flex {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2vh;
+}
+
+.flech {
+  display: flex;
+  align-items: center;
+}
+
+.other {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14vh;
+}
+
+.divInfoName,
+hgroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.group {
+  width: 100%;
+}
+
+.prix {
+  font-weight: 600;
+  font-size: 24px;
+  color: #5937e0;
+}
+
+.divAllInfoPrecis {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.divInfoPrecis {
+  display: flex;
+  gap: 1rem;
+}
+
+.voiture {
+  width: 80%;
+}
+
+body,
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.P2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.centre {
+  align-items: center;
 }
