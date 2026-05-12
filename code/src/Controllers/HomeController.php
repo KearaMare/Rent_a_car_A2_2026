@@ -25,13 +25,13 @@ class HomeController
 
     public function detailPage(string $slug)
     {
-        $vehicule = Vehicule::getVehicleBySlug($slug);
-
+        $vehicule = Vehicule::getVehicleById((int) $slug); 
+    
         if (!$vehicule) {
             http_response_code(404);
             die('Véhicule introuvable.');
         }
-
+    
         require VIEWS . 'App/detail.php';
     }
 

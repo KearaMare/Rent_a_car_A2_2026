@@ -87,6 +87,24 @@ class Vehicule
         }
     }
 
+    public static function getVehicleById(int $id): array|false
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare("
+                SELECT v.*, vt.name as type_name, vp.image_url as photo_url
+                FROM vehicule v
+                LEFT JOIN vehicule_type vt ON v.vehicule_type_id = vt.id
+                LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
+                WHERE v.id = :id
+            ");
+            $query->execute([':id' => $id]);
+            return $query->fetch(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
     public static function getFilteredVehicles($typeId = null, $energy = null, $gear = null, $sort = null)
     {
         try {
