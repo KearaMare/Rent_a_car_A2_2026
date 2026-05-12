@@ -54,6 +54,7 @@ main section button {
 	border-radius: 12px;
 	color: #fff;
 	border: none;
+    cursor: pointer;
 }
 main section .img-height {
 	height: 23.5px;

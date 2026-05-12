@@ -1,60 +1,67 @@
 nav {
-  display: flex;
-  flex-direction: row;
-  text-align: center;
-  justify-content: space-between;
-  align-items: center;
+	display: flex;
+	flex-direction: row;
+	text-align: center;
+	justify-content: space-between;
+	align-items: center;
 }
 
 nav img {
-  width: 25%;
+	width: 25%;
 }
 
 nav a {
-  all: unset;
-  cursor: pointer;
+	all: unset;
+	cursor: pointer;
 }
 
 .left-nav {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  gap: 20px;
+	display: flex;
+	align-items: center;
+	text-align: center;
+	gap: 20px;
 }
 
 .center-nav {
-  display: flex;
-  text-align: center;
-  gap: 20px;
+	display: flex;
+	text-align: center;
+	gap: 20px;
 }
 
 .right-nav {
-  display: flex;
-  gap: 20px;
+	display: flex;
+	gap: 20px;
 }
 
 .right-nav div {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
+	display: flex;
+	flex-direction: column;
+	text-align: left;
 }
-
 
 /* Footer */
 footer {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-    padding: 60px 72px 40px 72px;
+	padding: 60px 72px 40px 72px;
 }
-footer section {
+footer .top-footer {
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
-	align-items: center;
 	width: 100%;
+	margin-bottom: 80px;
 }
-footer section .div-title-footer {
+footer .top-footer .div-title-footer {
 	display: flex;
 	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+	padding-right: 38px;
+}
+footer .top-footer .contact-div {
+	display: flex;
+	flex-direction: row;
+	gap: 12px;
 }
