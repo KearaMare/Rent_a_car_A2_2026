@@ -7,27 +7,22 @@ use App\Models\VehicleModel;
 class VehicleController
 {
 
-    // public function __construct(PDO $pdo)
-    // {
-    //     $this->vehicleModel = new VehicleModel($pdo);
-    // }
+    /* 1. Homepage */
+    public function index(): void
+    {
+        require SRC . 'config/database.php';
+        $vehicleModel = new VehicleModel($pdo);
+
+        $cars = $vehicleModel->getAllCars();
+
+        require VIEWS . 'home.php';
+    }
 
     /* 2. Page Véhicules avec filtres */
     public function vehicles(): void
     {
-        $cars = $this->vehicleModel->getAllCars();
-        include __DIR__ . '/../views/Homepage.php';
-    }
-
-    public function index()
-    {
-        require VIEWS . '/Homepage.php';
-    }
-    
-        public function vehicless()
-    {
-        require VIEWS . '/Vehicles.php';
-    }
+        require SRC . 'config/database.php';
+        $vehicleModel = new VehicleModel($pdo);
 
         $vehicle_type_id = $_GET['vehicle_type_id'] ?? null;
         $fuel_type       = $_GET['fuel_type'] ?? null;
@@ -61,7 +56,7 @@ class VehicleController
             exit;
         }
 
-        require VIEWS . 'detail.php';
+        require VIEWS . 'car-detail.php';
     }
 
     /* 4. Page de réservation */

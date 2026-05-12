@@ -13,8 +13,5 @@ $router->get('/vehicles', "VehicleController@vehicles");
 $router->get('/detail/:id', "VehicleController@detail");
 $router->get('/booking/:id', "VehicleController@booking");
 
-$router->get('/', 'VehicleController@index');
-$router->get('/vehicles', 'VehicleController@vehicless');
-
 
 $router->run();
