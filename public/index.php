@@ -1,25 +1,17 @@
 <?php
 
+session_start();
 
-require '../src/config/config.php';
-require '../vendor/autoload.php';
-require SRC . 'Helper.php';
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$router = new App\Router(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH));
-$public_routes = [
-    "/callregister",
-    "/calllogin",
-    "/login",
-    "/register"
-];
+require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/src/config/config.php';
+require SRC . 'config/database.php';
+require SRC . 'helper.php';
 
-if (!in_array($uri, $public_routes) && !isLoggedIn()) {
-    header("Location: /calllogin");
-    exit();
-}
-if (in_array($uri, $public_routes) && isLoggedIn()) {
-    header("Location: /");
-    exit();
-}
+use App\Router;
 
-$router->get('/', "HomeController@index");
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$router = new Router($path);
+
+$router->get('/', 'CarController@index');
+
+$router->run();

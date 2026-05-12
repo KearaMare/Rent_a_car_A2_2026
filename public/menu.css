@@ -1,0 +1,119 @@
+header {
+  padding: 2rem 4.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.divLogo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.divPhoneHelp {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.artHero {
+  background-color: #5937e0;
+  border-radius: 40px;
+  color: #fff;
+}
+
+h1 {
+  font-size: 60px;
+  font-weight: 700;
+}
+
+.artAboutUs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.75rem 4.5rem;
+  gap: 7rem;
+}
+
+.artAboutUs div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20%;
+  text-align: center;
+  gap: 1rem;
+}
+
+hgroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rem0 4.5rem;
+}
+
+h2 {
+  font-size: 50px;
+  font-weight: 700;
+  width: 30%;
+}
+
+.view {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.divGridCar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 1rem;
+  padding: 2.5rem 4.5rem;
+}
+
+.divInfo {
+  display: flex;
+  flex-direction: column;
+  background-color: #fafafa;
+  padding: 1.5rem;
+}
+
+.divInfoName {
+  color: rgba(0, 0, 0, 6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.divAllInfoPrecis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5rem 0;
+}
+
+.divInfoPrecis {
+    display: flex;
+    align-items: center;
+    gap: 2.5px;
+}
+
+.prix {
+  color: #5937e0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.btnDetails {
+    background-color: #5937E0;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 8.5rem;
+    font-size: 16px;
+    font-weight: 600;
+}

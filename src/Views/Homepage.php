@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>
+                    <div class="divLogo">
+                        <img src="/assets/logo.svg" alt="logo">
+                        <p>Car Rental</p>
+                    </div>
+                </li>
+                <li>Vehicles</li>
+                <li>
+                    <div class="divPhoneHelp">
+                        <img src="/assets/phoneHelp.svg" alt="phone help">
+                        <div>
+                            <p>Need help?</p>
+                            <p>+996 247-1680</p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <article class="artHero">
+                <div>
+                    <h1>Experience the road like never before</h1>
+                    <p>Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
+                    <button>View all cars</button>
+                </div>
+                <form action="">
+                    <h2>Book your car</h2>
+                    <select name="vehiculeType" id="vehiculeType">
+                        <option value="">vehicule type</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Cabriolet">Cabriolet</option>
+                        <option value="Pickup">Pickup</option>
+                        <option value="Suv">Suv</option>
+                        <option value="Minivan">Minivan</option>
+                    </select>
+                    <select name="EnergyType" id="EnergyType">
+                        <option value="">Energy Type</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Cabriolet">Cabriolet</option>
+                        <option value="Pickup">Pickup</option>
+                        <option value="Suv">Suv</option>
+                        <option value="Minivan">Minivan</option>
+                    </select>
+                    <select name="Type of gear" id="gear">
+                        <option value="">Type of gear</option>
+                        <option value="Automatique">Automatique</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                    <input type="submit" value="Book now">
+                </form>
+            </article>
+            <article class="artAboutUs">
+                <div>
+                    <img src="/assets/loc.svg" alt="loc">
+                    <h3>Availability</h3>
+                    <p>A wide range of vehicles, available anytime, wherever you need them.</p>
+                </div>
+                <div>
+                    <img src="/assets/comfort.svg" alt="comfort">
+                    <h3>Comfort</h3>
+                    <p>Enjoy a smooth, relaxing drive with clean, modern, well-equipped cars.</p>
+                </div>
+                <div>
+                    <img src="/assets/wallet.svg" alt="wallet">
+                    <h3>Savings</h3>
+                    <p>Smart prices, no hidden fees — only pay when you actually drive.</p>
+                </div>
+            </article>
+            <article>
+                <hgroup>
+                    <h2>Choose the car that suits you</h2>
+                    <p class="view">View all -></p>
+                </hgroup>
+                <div class="divGridCar">
+
+                    <div class="divInfo">
+                        <img src="" alt="voiture">
+                        <div>
+                            <hgroup>
+                                <h3>Mercedes</h3>
+                                <p class="prix">$25</p>
+                            </hgroup>
+                            <div class="divInfoName">
+                                <p>Sedan</p>
+                                <p>per day</p>
+                            </div>
+                        </div>
+                        <div class="divAllInfoPrecis">
+                            <div class="divInfoPrecis">
+                                <img src="/assets/gear.svg" alt="gear">
+                                <p>automat</p>
+                            </div>
+                            <div class="divInfoPrecis">
+                                <img src="/assets/essence.svg" alt="essence">
+                                <p>PB 95</p>
+                            </div>
+                            <div class="divInfoPrecis">
+                                <img src="/assets/glacon.svg" alt="glacon">
+                                <p>Air Conditioner</p>
+                            </div>
+                        </div>
+                        <button class="btnDetails">View Details</button>
+                    </div>
+
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer>
+        <div>
+            <img src="" alt="">
+            <p>Car Rental</p>
+        </div>
+        <div>
+            <img src="" alt="">
+            <div>
+                <p>Address</p>
+                <p>Oxford Ave. Cary, NC 27511</p>
+            </div>
+        </div>
+        <div>
+            <img src="" alt="">
+            <div>
+                <p>Email</p>
+                <p>cfvg@yahoo.com</p>
+            </div>
+        </div>
+        <div>
+            <img src="" alt="">
+            <div>
+                <p>Phone</p>
+                <p>+537 547-6401</p>
+            </div>
+        </div>
+        <p> © Copyright Car Rental 2024. Design by Figma. guru</p>
+    </footer>
+</body>
+
+</html>
