@@ -134,7 +134,19 @@ class VehicleModel
     /* Liste des types de véhicules (pour les filtres) */
     public function getVehicleTypes(): array
     {
-        $stmt = $this->pdo->query("SELECT id, name FROM vehicle_type ORDER BY name");
+        $stmt = $this->pdo->query("SELECT id AS vehicle_type_id, name AS vehicle_type_name FROM vehicle_type ORDER BY name");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getGears(): array
+    {
+        $stmt = $this->pdo->query("SELECT id, name FROM equipment ORDER BY name");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getFuels(): array
+    {
+        $stmt = $this->pdo->query("SELECT DISTINCT fuel_type FROM vehicle ORDER BY fuel_type");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

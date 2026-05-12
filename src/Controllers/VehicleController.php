@@ -14,6 +14,9 @@ class VehicleController
         $vehicleModel = new VehicleModel($pdo);
 
         $cars = $vehicleModel->getAllCars();
+        $types = $vehicleModel->getVehicleTypes();
+        $gears = $vehicleModel->getGears();
+        $fuels = $vehicleModel->getFuels();
 
         require VIEWS . 'homepage.php';
     }
