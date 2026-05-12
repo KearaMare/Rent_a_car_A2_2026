@@ -20,7 +20,7 @@
 - Daris : Front, homepage
 - Hugo : Front, detail.php
 - Eden : Back-end entier
-- Chiara : README.md, test user du site et bug finder
+- Chiara : README.md, tests unitaires du site et bug finder
 
 ## Avis de l'équipe sur le projet
 

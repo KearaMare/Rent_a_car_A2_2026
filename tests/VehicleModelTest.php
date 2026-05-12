@@ -1,26 +1,16 @@
 <?php
 use PHPUnit\Framework\TestCase;
+use App\Models\VehicleModel; // <--- On ajoute \Models ici
 
 class VehicleModelTest extends TestCase
 {
-    private $pdo;
-    private $model;
-
-    protected function setUp(): void
+    public function testCarExists(): void
     {
-        $this->pdo = new PDO('sqlite::memory:');
-        $this->pdo->exec("CREATE TABLE vehicle (id INTEGER PRIMARY KEY)");
-        $this->model = new VehicleModel($this->pdo);
-    }
+        $pdo = new PDO('mysql:host=localhost;dbname=rentcar', 'root', '');
+        $model = new VehicleModel($pdo);
 
-    public function testCarExistsReturnsTrueWhenFound(): void
-    {
-        $this->pdo->exec("INSERT INTO vehicle (id) VALUES (42)");
-        $this->assertTrue($this->model->carExists(42));
-    }
+        $this->assertTrue($model->carExists(1));
 
-    public function testCarExistsReturnsFalseWhenNotFound(): void
-    {
-        $this->assertFalse($this->model->carExists(1));
+        $this->assertFalse($model->carExists(999999));
     }
 }
