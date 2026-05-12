@@ -57,7 +57,7 @@
                     </div>
                 </div>
 
-                <a href="#" class="rent-btn">Rent a car</a>
+                <a href="/reservation" class="rent-btn">Rent a car</a>
 
                 <div class="equipment">
                     <h3>Car Equipment</h3>
@@ -74,20 +74,20 @@
 </main>
 
 <script>
-(() => {
-  const main = document.querySelector('.main-image');
-  const thumbs = document.querySelectorAll('.thumb');
-  if (!main || !thumbs.length) return;
+    (() => {
+        const main = document.querySelector('.main-image');
+        const thumbs = document.querySelectorAll('.thumb');
+        if (!main || !thumbs.length) return;
 
-  thumbs.forEach(thumb => {
-    thumb.addEventListener('click', () => {
-      thumbs.forEach(t => t.classList.remove('active'));
-      thumb.classList.add('active');
-      main.src = thumb.src;
-      main.alt = thumb.alt || main.alt;
-    });
-  });
-})();
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbs.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                main.src = thumb.src;
+                main.alt = thumb.alt || main.alt;
+            });
+        });
+    })();
 </script>
 
 <?php
