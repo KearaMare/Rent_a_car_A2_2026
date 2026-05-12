@@ -140,7 +140,7 @@ class VehicleModel
 
     public function getGears(): array
     {
-        $stmt = $this->pdo->query("SELECT id, name FROM equipment ORDER BY name");
+        $stmt = $this->pdo->query("SELECT DISTINCT transmission FROM vehicle ORDER BY transmission");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -148,5 +148,17 @@ class VehicleModel
     {
         $stmt = $this->pdo->query("SELECT DISTINCT fuel_type FROM vehicle ORDER BY fuel_type");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Vérifie si un véhicule existe
+    public function carExists(int $id): bool
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT COUNT(*) FROM vehicle WHERE id = :id"
+        );
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetchColumn() > 0;
     }
 }

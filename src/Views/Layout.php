@@ -17,10 +17,8 @@
                 <p>Car Rental</p>
             </div>
             <div class="page">
-                <a href="">Home</a>
-                <a href="">Vehicles</a>
-                <a href="">Details</a>
-                <a href="">About Us</a>
+                <a href="/">Home</a>
+                <a href="/vehicles">Vehicles</a>
             </div>
             <div class="tel">
                 <img src="/assets/phoneHelp.svg" alt="phone">
@@ -35,6 +33,7 @@
         <?= $content; ?>
     </main>
     <footer>
+        <p class="truc"> © Copyright Car Rental  2024. Design by Figma. guru</p>
         <div class="footer">
             <div>
                 <img src="/assets/logo.svg" alt="logo">
