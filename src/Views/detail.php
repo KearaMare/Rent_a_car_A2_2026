@@ -1,56 +1,61 @@
 <?php ob_start(); ?>
-
-<div>
+<link rel="stylesheet" href="/detail.css">
+<div class="P1">
     <div>
         <div>
             <div>
-                <h2>BMW</h2>
+                <h1>BMW</h1>
                 <p><span>$25</span>/ day</p>
             </div>
-            <img src="" alt="">
+            <img src="/assets/Img.svg" alt="">
         </div>
-        <!-- list image -->
+        <div>
+            <!-- list image --> 
+             <img src="/assets/test.svg" alt="">
+             <img src="/assets/test.svg" alt="">
+             <img src="/assets/test.svg" alt="">
+        </div>
     </div>
     <div>
-        <p>Technical Specification</p>
+        <h2>Technical Specification</h2>
         <div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/gear.svg" alt="">
                 <div>
                     <p>Gear Box</p>
                     <p>Automat</p>
                 </div>
             </div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/energy.svg" alt="">
                 <div>
                     <p>Energy type</p>
                     <p>Essence</p>
                 </div>
             </div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/.svg" alt="">
                 <div>
                     <p>Type</p>
                     <p>SUV</p>
                 </div>
             </div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/doors.svg" alt="">
                 <div>
                     <p>Doors</p>
                     <p>2</p>
                 </div>
             </div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/gear.svg" alt="">
                 <div>
                     <p>Air Conditioner</p>
                     <p>Yes</p>
                 </div>
             </div>
             <div>
-                <img src="" alt="">
+                <img src="/assets/seats.svg" alt="">
                 <div>
                     <p>Seats</p>
                     <p>5</p>
@@ -99,32 +104,33 @@
             <img src="" alt="">
         </div>
     </div>
-    <div>
-        <img src="" alt="">
+    <div class="divInfo">
+        <img src="" alt="voiture">
         <div>
-            <div>
-                <p>Mercedes</p>
-                <p>SUV</p>
-            </div>
-            <div>
-                <p>$25</p>
+            <hgroup>
+                <h3>Mercedes</h3>
+                <p class="prix">$25</p>
+            </hgroup>
+            <div class="divInfoName">
+                <p>Sedan</p>
                 <p>per day</p>
             </div>
         </div>
-        <div>
-            <div>
-                <img src="" alt="">
-                <p>Automat</p>
+        <div class="divAllInfoPrecis">
+            <div class="divInfoPrecis">
+                <img src="/assets/gear.svg" alt="gear">
+                <p>automat</p>
             </div>
-            <div>
-                <img src="" alt="">
+            <div class="divInfoPrecis">
+                <img src="/assets/essence.svg" alt="essence">
                 <p>PB 95</p>
             </div>
-            <div>
-                <img src="" alt="">
+            <div class="divInfoPrecis">
+                <img src="/assets/glacon.svg" alt="glacon">
                 <p>Air Conditioner</p>
             </div>
         </div>
+        <button class="btnDetails">View Details</button>
     </div>
 </div>
 
