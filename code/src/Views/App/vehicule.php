@@ -100,6 +100,7 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
                         if (existing) {
                             existing.remove();
                         }
+                        
                         const value = name === clickName ? clickValue : currentParams.get(name) || '';
                         if (value !== null && value !== undefined) {
                             const hidden = document.createElement('input');

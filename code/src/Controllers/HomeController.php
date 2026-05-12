@@ -25,18 +25,29 @@ class HomeController
 
     public function detailPage(string $slug)
     {
-        $vehicule = Vehicule::getVehicleById((int) $slug); 
-    
+        $vehicule = Vehicule::getVehicleById((int) $slug);
+
         if (!$vehicule) {
             http_response_code(404);
             die('Véhicule introuvable.');
         }
-    
+
         require VIEWS . 'App/detail.php';
     }
 
-    public function reservationPage()
+    public function reservationPage(string $slug = null)
     {
+        $vehicule = null;
+    
+        if ($slug !== null) {
+            $vehicule = Vehicule::getVehicleById((int) $slug);
+    
+            if (!$vehicule) {
+                http_response_code(404);
+                die('Véhicule introuvable.');
+            }
+        }
+    
         require VIEWS . 'App/reservation.php';
     }
 }

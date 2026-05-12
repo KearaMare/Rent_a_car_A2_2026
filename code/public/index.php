@@ -11,5 +11,8 @@ $router->get('/', "HomeController@index");
 $router->get('/vehicules', "HomeController@vehiculePage");
 $router->get('/vehicules/:slug', "HomeController@detailPage");
 $router->get('/vehicules/:slug/reservation', "HomeController@reservationPage");
+$router->post('/vehicules/:slug/reservation', "HomeController@reservationSubmit");
+$router->get('/rechercher', "HomeController@searchPage");
+$router->get('/reservation', "HomeController@reservationPage");
 
 $router->run();
