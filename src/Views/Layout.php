@@ -8,7 +8,7 @@
 <header>
     <nav>
         <div>
-            <img src="" alt="">
+            <img src="/assets/logo.svg" alt="logo">
             <p>Car Rental</p>
         </div>
         <div>
@@ -18,7 +18,7 @@
             <a href="">About Us</a>
         </div>
         <div>
-            <img src="" alt="">
+            <img src="/assets/phoneHelp.svg" alt="phone">
             <div>
                 <p>Need help?</p>
                 <p>+996 247-1680</p>
@@ -33,25 +33,25 @@
 </body>
 <footer>
     <div>
-        <img src="" alt="">
+        <img src="/assets/logo.svg" alt="logo">
         <p>Car Rental</p>
     </div>
     <div>
-        <img src="" alt="">
+        <img src="/assets/local.svg" alt="local">
         <div>
             <p>Address</p>
             <p>Oxford Ave. Cary, NC 27511</p>
         </div>
     </div>
     <div>
-        <img src="" alt="">
+        <img src="/assets/email.svg" alt="email">
         <div>
             <p>Email</p>
             <p>nwiger@yahoo.com</p>
         </div>
     </div>
     <div>
-        <img src="" alt="">
+        <img src="/assets/tel.svg" alt="tel">
         <div>
             <p>Phone</p>
             <p>+537 547-6401</p>
