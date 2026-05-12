@@ -26,8 +26,9 @@ ob_start();
                         <p><?php echo escape($vehicule['fuel_type']); ?></p>
                         <p><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
                     </div>
-                    <button>View Details</button>
-                </div>
+                    <a href="/vehicules/<?php echo escape($vehicule['id']); ?>">
+                        <button>View Details</button>
+                    </a>                </div>
             <?php endforeach; ?>
         <?php else: ?>
             <p>Aucun véhicule disponible.</p>

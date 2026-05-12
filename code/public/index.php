@@ -9,7 +9,7 @@ require SRC . 'helper.php';
 $router = new MVC\Router($_SERVER["REQUEST_URI"]);
 $router->get('/', "HomeController@index");
 $router->get('/vehicules', "HomeController@vehiculePage");
+$router->get('/vehicules/:slug', "HomeController@detailPage");
 $router->get('/vehicules/:slug/reservation', "HomeController@reservationPage");
-
 
 $router->run();
