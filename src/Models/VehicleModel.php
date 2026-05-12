@@ -25,6 +25,7 @@ class VehicleModel
                 v.image_url,
                 v.fuel_type,
                 v.transmission,
+                v.air_conditioning,
                 v.vehicle_type_id,
                 vt.name AS vehicle_type_name
             FROM vehicle v
@@ -48,6 +49,7 @@ class VehicleModel
                 v.image_url,
                 v.fuel_type,
                 v.transmission,
+                v.air_conditioning,
                 v.vehicle_type_id,
                 vt.name AS vehicle_type_name
             FROM vehicle v

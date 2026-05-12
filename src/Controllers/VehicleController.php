@@ -15,7 +15,7 @@ class VehicleController
 
         $cars = $vehicleModel->getAllCars();
 
-        require VIEWS . 'home.php';
+        require VIEWS . 'homepage.php';
     }
 
     /* 2. Page Véhicules avec filtres */
@@ -56,7 +56,7 @@ class VehicleController
             exit;
         }
 
-        require VIEWS . 'car-detail.php';
+        require VIEWS . 'detail.php';
     }
 
     /* 4. Page de réservation */

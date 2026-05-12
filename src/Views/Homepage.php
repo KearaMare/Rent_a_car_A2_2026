@@ -91,35 +91,37 @@
                 </hgroup>
                 <div class="divGridCar">
 
+
+                <?php foreach($cars as $car):?>
                     <div class="divInfo">
-                        <img src="" alt="voiture">
+                        <img src="<?php echo htmlspecialchars($car['image_url']); ?>" alt="voiture image">
                         <div>
                             <hgroup>
-                                <h3>Mercedes</h3>
-                                <p class="prix">$25</p>
+                                <h3><?php echo htmlspecialchars($car['brand']); ?></h3>
+                                <p class="prix">$<?php echo htmlspecialchars($car['price_per_day']); ?></p>
                             </hgroup>
                             <div class="divInfoName">
-                                <p>Sedan</p>
+                                <p><?php echo htmlspecialchars($car['model']); ?></p>
                                 <p>per day</p>
                             </div>
                         </div>
                         <div class="divAllInfoPrecis">
                             <div class="divInfoPrecis">
                                 <img src="/assets/gear.svg" alt="gear">
-                                <p>automat</p>
+                                <p><?php echo htmlspecialchars($car['transmission']); ?></p>
                             </div>
                             <div class="divInfoPrecis">
                                 <img src="/assets/essence.svg" alt="essence">
-                                <p>PB 95</p>
+                                <p><?php echo htmlspecialchars($car['fuel_type']); ?></p>
                             </div>
                             <div class="divInfoPrecis">
                                 <img src="/assets/glacon.svg" alt="glacon">
-                                <p>Air Conditioner</p>
+                                <p><?php echo htmlspecialchars(isset($car['air_conditioning']) ? ($car['air_conditioning'] ? 'Air Conditioning' : 'No Air Conditioning') : 'N/A'); ?></p>
                             </div>
                         </div>
-                        <button class="btnDetails">View Details</button>
+                        <a class="btnDetails" href="/detail/<?php echo htmlspecialchars($car['id']); ?>">View Details</a>
                     </div>
-
+                    <?php endforeach; ?>
                 </div>
             </article>
         </section>
