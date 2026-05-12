@@ -221,6 +221,7 @@
         </div>
     </div>
 </div>
+<p class="truc"> © Copyright Car Rental  2024. Design by Figma. guru</p>
 
 <?php
 $content = ob_get_clean();

@@ -1,22 +1,25 @@
 <?php ob_start(); ?>
-
+<link rel="stylesheet" href="/booking.css">
 <h1>Reservation</h1>
-<div>
+<div class="grid">
     <div>
         <div>
-            <div>
-                <h2>BMW</h2>
-                <p><span>$25</span>/ day</p>
-            </div>
-            <img src="/assets/Img.svg" alt="voiture">
+            <h2>BMW</h2>
+            <p><span>$25</span>/ day</p>
         </div>
-        <!-- list image -->
+        <img src="/assets/Img.svg" alt="voiture">
+        <div>
+            <!-- list image --> 
+             <img src="/assets/test.svg" alt="">
+             <img src="/assets/test.svg" alt="">
+             <img src="/assets/test.svg" alt="">
+        </div>
     </div>
-    <input type="date"/>
+    <input type="date" class="date"/>
     <form action="" method="POST">
-        <input type="text" placeholder="Select a start Date">
-        <input type="text" placeholder="Select a return Date">
-        <input type="text" placeholder="Email">
+        <input class="textinput" type="text" placeholder="Select a start Date">
+        <input class="textinput" type="text" placeholder="Select a return Date">
+        <input class="textinput" type="text" placeholder="Email">
         <div>
             <input type="radio" id="Cruise_Control" checked/>
             <label for="Cruise_Control">Total price</label>
@@ -24,17 +27,14 @@
         <button>Book Now</button>
     </form>
 </div>
-<div>
-    <div>
-        <div>
+    <div class="divLooking">
+        <div class="court">
             <h2>Looking for a car?</h2>
             <h3>+537 547-6401</h3>
             <p>Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien bibendum ullamcorper in...</p>
         </div>
         <button><a href="">Book now</a></button>
     </div>
-    <img src="" alt="">
-</div>
 <?php
 $content = ob_get_clean();
 require VIEWS . 'layout.php';
