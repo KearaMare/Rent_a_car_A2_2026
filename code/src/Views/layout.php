@@ -9,8 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./style/style.css">
-    <link rel="stylesheet" href="./style/layout.css">
+    <link rel="stylesheet" href="/style/style.css">
 </head>
 
 <body>
@@ -28,9 +27,7 @@
                 <div class="orange-cirlce">
 
                 </div>
-                <div class="f-c">
-                    
-                </div>
+                <div class="f-c"></div>
             </div>
             <div class="contact-div"></div>
             <div class="contact-div"></div>
