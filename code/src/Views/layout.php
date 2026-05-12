@@ -14,7 +14,28 @@
 
 <body>
     <main>
-        <?php // echo $content; 
+
+        <nav>
+            <div class="left-nav">
+                <img src="./images/car(3) 1.svg" alt="">
+                <a href="/">Car Rental</a>
+
+            </div>
+            <div class="center-nav">
+                <a href="/">Home</a>
+                <a href="/">Vehicles</a>
+                <a href="/">Details</a>
+                <a href="/">About Us</a>
+            </div>
+            <div class="right-nav">
+                <img src="./images/Icon+bg.svg" alt="">
+                <div>
+                    <span>Need help?</span>
+                    <a href="tel:+996 247-1680">+996 247-1680</a>
+                </div>
+            </div>
+        </nav>
+        <?php echo $content;
         ?>
     </main>
     <footer>
