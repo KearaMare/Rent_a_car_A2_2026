@@ -1,226 +1,173 @@
-<?php ob_start(); ?>
+<?php
+ob_start();
+require SRC . 'config/database.php';
+
+$vehicleModel = new App\Models\VehicleModel($pdo);
+
+$car = $vehicleModel->getFullCar((int)$id);
+$otherCars = $vehicleModel->getAllCars();
+?>
+
+<link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/detail.css">
-<div class="P1">
-    <div>
+
+<section class="detail-section">
+
+    <div class="P1">
         <div>
             <div>
-                <h1>BMW</h1>
-                <p><span>$25</span>/ day</p>
+                <div class="main-info">
+                    <h1><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h1>
+                    <p><span class="prix-big">$<?= number_format($car['price_per_day'], 0) ?></span> / day</p>
+                </div>
+                <img src="<?= htmlspecialchars($car['image_url']) ?>" 
+                     alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>" 
+                     class="main-image">
             </div>
-            <img src="/assets/Img.svg" alt="">
+
+            <!-- Galerie miniatures -->
+            <div class="thumbnails">
+                <?php if (!empty($car['photos'])): ?>
+                    <?php foreach ($car['photos'] as $photo): ?>
+                        <img src="<?= htmlspecialchars($photo['image_url']) ?>" 
+                             alt="Photo <?= htmlspecialchars($car['brand']) ?>" 
+                             class="thumbnail">
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
+                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
+                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
+                <?php endif; ?>
+            </div>
         </div>
-        <div>
-            <!-- list image --> 
-             <img src="/assets/test.svg" alt="">
-             <img src="/assets/test.svg" alt="">
-             <img src="/assets/test.svg" alt="">
+
+        <div class="specif">
+            <h2>Technical Specification</h2>
+            
+            <div class="grid">
+                <div class="categori">
+                    <img src="/assets/gear.svg" alt="">
+                    <div>
+                        <p>Gear Box</p>
+                        <p><?= htmlspecialchars(ucfirst($car['transmission'])) ?></p>
+                    </div>
+                </div>
+                <div class="categori">
+                    <img src="/assets/energy.svg" alt="">
+                    <div>
+                        <p>Energy type</p>
+                        <p><?= htmlspecialchars(ucfirst($car['fuel_type'])) ?></p>
+                    </div>
+                </div>
+                <div class="categori">
+                    <img src="/assets/car-type.svg" alt="">
+                    <div>
+                        <p>Type</p>
+                        <p><?= htmlspecialchars($car['vehicle_type_name']) ?></p>
+                    </div>
+                </div>
+                <div class="categori">
+                    <img src="/assets/doors.svg" alt="">
+                    <div>
+                        <p>Doors</p>
+                        <p><?= htmlspecialchars($car['doors']) ?></p>
+                    </div>
+                </div>
+                <div class="categori">
+                    <img src="/assets/glacon.svg" alt="">
+                    <div>
+                        <p>Air Conditioner</p>
+                        <p><?= $car['air_conditioning'] ? 'Yes' : 'No' ?></p>
+                    </div>
+                </div>
+                <div class="categori">
+                    <img src="/assets/seats.svg" alt="">
+                    <div>
+                        <p>Seats</p>
+                        <p><?= htmlspecialchars($car['seats']) ?></p>
+                    </div>
+                </div>
+            </div>
+
+            <button>
+                <a href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
+            </button>
+
+            <div>
+                <p class="equip">Car Equipment</p>
+                <div class="flex">
+                    <?php if (!empty($car['equipments'])): ?>
+                        <?php foreach (array_chunk($car['equipments'], 3) as $chunk): ?>
+                            <div>
+                                <?php foreach ($chunk as $equip): ?>
+                                    <div>
+                                        <input type="checkbox" checked disabled>
+                                        <label><?= htmlspecialchars($equip) ?></label>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p>Aucun équipement disponible.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="specif">
-        <h2>Technical Specification</h2>
+
+    <!-- Other Cars -->
+    <div class="P2">
+        <div class="other">
+            <h2>Other cars you may like</h2>
+            <a href="/vehicles" class="flech">
+                View All 
+                <img src="/assets/arrow-right.svg" alt="">
+            </a>
+        </div>
+
         <div class="grid">
-            <div class="categori">
-                <img src="/assets/gear.svg" alt="">
-                <div>
-                    <p>Gear Box</p>
-                    <p>Automat</p>
-                </div>
-            </div>
-            <div class="categori">
-                <img src="/assets/energy.svg" alt="">
-                <div>
-                    <p>Energy type</p>
-                    <p>Essence</p>
-                </div>
-            </div>
-            <div class="categori">
-                <img src="/assets/.svg" alt="">
-                <div>
-                    <p>Type</p>
-                    <p>SUV</p>
-                </div>
-            </div>
-            <div class="categori">
-                <img src="/assets/doors.svg" alt="">
-                <div>
-                    <p>Doors</p>
-                    <p>2</p>
-                </div>
-            </div>
-            <div class="categori">
-                <img src="/assets/gear.svg" alt="">
-                <div>
-                    <p>Air Conditioner</p>
-                    <p>Yes</p>
-                </div>
-            </div>
-            <div class="categori">
-                <img src="/assets/seats.svg" alt="">
-                <div>
-                    <p>Seats</p>
-                    <p>5</p>
-                </div>
-            </div>
-        </div>
-        <button><a href="">Rent a car</a></button>
-        <div>
-            <p class="equip">Car Equipment</p>
-            <div  class="flex">
-                <div>
-                    <div>
-                        <input type="radio" id="ABS" checked/>
-                        <label for="ABS">ABS</label>
+            <?php 
+            $count = 0;
+            foreach ($otherCars as $other): 
+                if ((int)$other['id'] === (int)$car['id']) continue;
+                if ($count >= 4) break;
+                $count++;
+            ?>
+                <div class="categori centre">
+                    <img src="<?= htmlspecialchars($other['image_url']) ?>" alt="" class="voiture">
+                    <div class="group">
+                        <hgroup>
+                            <h3><?= htmlspecialchars($other['brand']) ?></h3>
+                            <p class="prix">$<?= number_format($other['price_per_day'], 0) ?></p>
+                        </hgroup>
+                        <div class="divInfoName">
+                            <p><?= htmlspecialchars($other['model']) ?></p>
+                            <p>per day</p>
+                        </div>
                     </div>
-                    <div>
-                        <input type="radio" id="Air_Bags" checked/>
-                        <label for="Air_Bags">Air Bags</label>
+                    <div class="divAllInfoPrecis">
+                        <div class="divInfoPrecis">
+                            <img src="/assets/gear.svg" alt="gear">
+                            <p><?= htmlspecialchars($other['transmission']) ?></p>
+                        </div>
+                        <div class="divInfoPrecis">
+                            <img src="/assets/essence.svg" alt="essence">
+                            <p><?= htmlspecialchars($other['fuel_type']) ?></p>
+                        </div>
+                        <?php if (!empty($other['air_conditioning'])): ?>
+                        <div class="divInfoPrecis">
+                            <img src="/assets/glacon.svg" alt="glacon">
+                            <p>Air Conditioner</p>
+                        </div>
+                        <?php endif; ?>
                     </div>
-                    <div>
-                        <input type="radio" id="Cruise_Control" checked/>
-                        <label for="Cruise_Control">Cruise Control</label>
-                    </div>
+                    <a href="/detail/<?= (int)$other['id'] ?>" class="btnDetails">View Details</a>
                 </div>
-                <div>
-                    <div>
-                        <input type="radio" id="ABS" checked/>
-                        <label for="ABS">ABS</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="Air_Bags" checked/>
-                        <label for="Air_Bags">Air Bags</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="Air_Conditioner" checked/>
-                        <label for="Air_Conditioner">Air Conditioner</label>
-                    </div>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
     </div>
-</div>
-<div class="P2">
-    <div class="other">
-        <h2>Other cars</h2>
-        <div class="flech">
-            <p>View All</p>
-            <img src="/assets/arrow-right.svg" alt="">
-        </div>
-    </div>
-    <div class="grid"><!--  boucle  -->
-        <div class="categori centre">
-            <img src="/assets/Img.svg" alt="voiture" class="voiture">
-            <div class="group">
-                <hgroup>
-                    <h3>Mercedes</h3>
-                    <p class="prix">$25</p>
-                </hgroup>
-                <div class="divInfoName">
-                    <p>Sedan</p>
-                    <p>per day</p>
-                </div>
-            </div>
-            <div class="divAllInfoPrecis">
-                <div class="divInfoPrecis">
-                    <img src="/assets/gear.svg" alt="gear">
-                    <p>automat</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/essence.svg" alt="essence">
-                    <p>PB 95</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/glacon.svg" alt="glacon">
-                    <p>Air Conditioner</p>
-                </div>
-            </div>
-            <button class="btnDetails"><a href="">View Details</a></button>
-        </div>
-        <div class="categori centre">
-            <img src="/assets/Img.svg" alt="voiture" class="voiture">
-            <div class="group">
-                <hgroup>
-                    <h3>Mercedes</h3>
-                    <p class="prix">$25</p>
-                </hgroup>
-                <div class="divInfoName">
-                    <p>Sedan</p>
-                    <p>per day</p>
-                </div>
-            </div>
-            <div class="divAllInfoPrecis">
-                <div class="divInfoPrecis">
-                    <img src="/assets/gear.svg" alt="gear">
-                    <p>automat</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/essence.svg" alt="essence">
-                    <p>PB 95</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/glacon.svg" alt="glacon">
-                    <p>Air Conditioner</p>
-                </div>
-            </div>
-            <button class="btnDetails"><a href="">View Details</a></button>
-        </div>
-        <div class="categori centre">
-            <img src="/assets/Img.svg" alt="voiture" class="voiture">
-            <div class="group">
-                <hgroup>
-                    <h3>Mercedes</h3>
-                    <p class="prix">$25</p>
-                </hgroup>
-                <div class="divInfoName">
-                    <p>Sedan</p>
-                    <p>per day</p>
-                </div>
-            </div>
-            <div class="divAllInfoPrecis">
-                <div class="divInfoPrecis">
-                    <img src="/assets/gear.svg" alt="gear">
-                    <p>automat</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/essence.svg" alt="essence">
-                    <p>PB 95</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/glacon.svg" alt="glacon">
-                    <p>Air Conditioner</p>
-                </div>
-            </div>
-            <button class="btnDetails"><a href="">View Details</a></button>
-        </div>
-        <div class="categori centre">
-            <img src="/assets/Img.svg" alt="voiture" class="voiture">
-            <div class="group">
-                <hgroup>
-                    <h3>Mercedes</h3>
-                    <p class="prix">$25</p>
-                </hgroup>
-                <div class="divInfoName">
-                    <p>Sedan</p>
-                    <p>per day</p>
-                </div>
-            </div>
-            <div class="divAllInfoPrecis">
-                <div class="divInfoPrecis">
-                    <img src="/assets/gear.svg" alt="gear">
-                    <p>automat</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/essence.svg" alt="essence">
-                    <p>PB 95</p>
-                </div>
-                <div class="divInfoPrecis">
-                    <img src="/assets/glacon.svg" alt="glacon">
-                    <p>Air Conditioner</p>
-                </div>
-            </div>
-            <button class="btnDetails"><a href="">View Details</a></button>
-        </div>
-    </div>
-</div>
+
+</section>
 
 <?php
 $content = ob_get_clean();

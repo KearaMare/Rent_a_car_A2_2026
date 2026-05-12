@@ -22,30 +22,32 @@ class VehicleController
     }
 
     /* 2. Page Véhicules avec filtres */
-    public function vehicles(): void
-    {
-        require SRC . 'config/database.php';
-        $vehicleModel = new VehicleModel($pdo);
+public function vehicles($type = null, $fuel = null, $transmission = null): void
+{
+    require SRC . 'config/database.php';
+    $vehicleModel = new VehicleModel($pdo);
 
-        $types = $vehicleModel->getVehicleTypes();
-        $gears = $vehicleModel->getGears();
-        $fuels = $vehicleModel->getFuels();
+    // Conversion des "All" en null
+    if ($type === 'all' || $type === 'All') $type = null;
+    if ($fuel === 'all' || $fuel === 'All') $fuel = null;
+    if ($transmission === 'all' || $transmission === 'All') $transmission = null;
 
-        $vehicle_type_id = $_GET['vehicle_type_id'] ?? null;
-        $fuel_type       = $_GET['fuel_type'] ?? null;
-        $transmission    = $_GET['transmission'] ?? null;
+    $cars = $vehicleModel->getCarBySearch(
+        $type ? (int)$type : null,        // vehicle_type_id
+        $fuel,                            // fuel_type
+        $transmission                     // transmission
+    );
 
-        $cars = $vehicleModel->getCarBySearch(
-            $vehicle_type_id ? (int)$vehicle_type_id : null,
-            $fuel_type,
-            $transmission
-        );
+    // Données pour les boutons filtres
+    $vehicleTypes = $vehicleModel->getVehicleTypes();
+    $gears        = $vehicleModel->getGears();
+    $fuels        = $vehicleModel->getFuels();
 
-        require VIEWS . 'vehicles.php';
-    }
+    require VIEWS . 'vehicles.php';
+}
 
     /* 3. Détail d'une voiture */
-    public function detail($id): void
+  public function detail($id): void
     {
         require SRC . 'config/database.php';
         $vehicleModel = new VehicleModel($pdo);
@@ -62,6 +64,9 @@ class VehicleController
             require VIEWS . '404.php';
             exit;
         }
+
+        // Déclaration de toutes les variables pour la vue
+        $otherCars = $vehicleModel->getAllCars();
 
         require VIEWS . 'detail.php';
     }

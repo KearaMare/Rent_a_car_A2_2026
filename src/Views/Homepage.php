@@ -9,6 +9,10 @@ $types = $vehicleModel->getVehicleTypes();
 $gears = $vehicleModel->getGears();
 $fuels = $vehicleModel->getFuels();
 ?>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="cardVehicle.css">
         <section>
             <article class="artHero">
                 <div class="divH1">
@@ -20,7 +24,7 @@ $fuels = $vehicleModel->getFuels();
                     <h2 class="h2Form">Book your car</h2>
                     <select name="vehiculeType" id="vehiculeType">
                         <option value="">vehicule type</option>
-                        <?php foreach ($types as $type): ?>
+                        <?php foreach($types as $type): ?>
                             <option value="<?php echo htmlspecialchars($type['vehicle_type_id']); ?>">
                                 <?php echo htmlspecialchars($type['vehicle_type_name']); ?>
                             </option>
@@ -28,7 +32,7 @@ $fuels = $vehicleModel->getFuels();
                     </select>
                     <select name="EnergyType" id="EnergyType">
                         <option value="">Energy Type</option>
-                        <?php foreach ($fuels as $fuel): ?>
+                        <?php foreach($fuels as $fuel): ?>
                             <option value="<?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>">
                                 <?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>
                             </option>
@@ -70,35 +74,35 @@ $fuels = $vehicleModel->getFuels();
                 <div class="divGridCar">
 
 
-                    <?php foreach ($cars as $car): ?>
-                        <div class="divInfo">
-                            <img src="<?php echo htmlspecialchars($car['image_url']); ?>" alt="voiture image">
-                            <div>
-                                <hgroup>
-                                    <h3><?php echo htmlspecialchars($car['brand']); ?></h3>
-                                    <p class="prix">$<?php echo htmlspecialchars($car['price_per_day']); ?></p>
-                                </hgroup>
-                                <div class="divInfoName">
-                                    <p><?php echo htmlspecialchars($car['model']); ?></p>
-                                    <p>per day</p>
-                                </div>
+                <?php foreach($cars as $car):?>
+                    <div class="divInfo">
+                        <img src="<?php echo htmlspecialchars($car['image_url']); ?>" alt="voiture image">
+                        <div>
+                            <hgroup>
+                                <h3><?php echo htmlspecialchars($car['brand']); ?></h3>
+                                <p class="prix">$<?php echo htmlspecialchars($car['price_per_day']); ?></p>
+                            </hgroup>
+                            <div class="divInfoName">
+                                <p><?php echo htmlspecialchars($car['model']); ?></p>
+                                <p>per day</p>
                             </div>
-                            <div class="divAllInfoPrecis">
-                                <div class="divInfoPrecis">
-                                    <img src="/assets/gear.svg" alt="gear">
-                                    <p><?php echo htmlspecialchars($car['transmission']); ?></p>
-                                </div>
-                                <div class="divInfoPrecis">
-                                    <img src="/assets/essence.svg" alt="essence">
-                                    <p><?php echo htmlspecialchars($car['fuel_type']); ?></p>
-                                </div>
-                                <div class="divInfoPrecis">
-                                    <img src="/assets/glacon.svg" alt="glacon">
-                                    <p><?php echo htmlspecialchars(isset($car['air_conditioning']) ? ($car['air_conditioning'] ? 'Air Conditioning' : 'No Air Conditioning') : 'N/A'); ?></p>
-                                </div>
-                            </div>
-                            <a class="btnDetails" href="/detail/<?php echo htmlspecialchars($car['id']); ?>">View Details</a>
                         </div>
+                        <div class="divAllInfoPrecis">
+                            <div class="divInfoPrecis">
+                                <img src="/assets/gear.svg" alt="gear">
+                                <p><?php echo htmlspecialchars($car['transmission']); ?></p>
+                            </div>
+                            <div class="divInfoPrecis">
+                                <img src="/assets/essence.svg" alt="essence">
+                                <p><?php echo htmlspecialchars($car['fuel_type']); ?></p>
+                            </div>
+                            <div class="divInfoPrecis">
+                                <img src="/assets/glacon.svg" alt="glacon">
+                                <p><?php echo htmlspecialchars(isset($car['air_conditioning']) ? ($car['air_conditioning'] ? 'Air Conditioning' : 'No Air Conditioning') : 'N/A'); ?></p>
+                            </div>
+                        </div>
+                        <a class="btnDetails" href="/detail/<?php echo htmlspecialchars($car['id']); ?>">View Details</a>
+                    </div>
                     <?php endforeach; ?>
                 </div>
             </article>
