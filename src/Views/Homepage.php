@@ -1,39 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+ob_start();
+require SRC . 'config/database.php';
+$vehicleModel = new App\Models\VehicleModel($pdo);
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="menu.css">
-    <link rel="stylesheet" href="cardVehicle.css">
-    <title>Document</title>
-</head>
-
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li>
-                    <div class="divLogo">
-                        <img src="/assets/logo.svg" alt="logo">
-                        <p>Car Rental</p>
-                    </div>
-                </li>
-                <li>Vehicles</li>
-                <li>
-                    <div class="divPhoneHelp">
-                        <img src="/assets/phoneHelp.svg" alt="phone help">
-                        <div>
-                            <p>Need help?</p>
-                            <p>+996 247-1680</p>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-    </header>
-    <main>
+// Récupération a parti du controller pour les données
+$cars = $vehicleModel->getAllCars();
+$types = $vehicleModel->getVehicleTypes();
+$gears = $vehicleModel->getGears();
+$fuels = $vehicleModel->getFuels();
+?>
         <section>
             <article class="artHero">
                 <div class="divH1">
@@ -62,8 +37,8 @@
                     <select name="Type of gear" id="gear">
                         <option value="">Type of gear</option>
                         <?php foreach($gears as $gear): ?>
-                            <option value="<?php echo htmlspecialchars($gear['id'] ?? ''); ?>">
-                                <?php echo htmlspecialchars($gear['name'] ?? ''); ?>
+                            <option value="<?php echo htmlspecialchars($gear['transmission'] ?? ''); ?>">
+                                <?php echo htmlspecialchars($gear['transmission'] ?? ''); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -128,35 +103,7 @@
                 </div>
             </article>
         </section>
-    </main>
-    <footer>
-        <div>
-            <img src="" alt="">
-            <p>Car Rental</p>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Address</p>
-                <p>Oxford Ave. Cary, NC 27511</p>
-            </div>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Email</p>
-                <p>cfvg@yahoo.com</p>
-            </div>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Phone</p>
-                <p>+537 547-6401</p>
-            </div>
-        </div>
-        <p> © Copyright Car Rental 2024. Design by Figma. guru</p>
-    </footer>
-</body>
-
-</html>
+<?php
+$content = ob_get_clean();
+require VIEWS . 'layout.php';
+?>

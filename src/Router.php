@@ -1,8 +1,6 @@
 <?php
-namespace App;
 
-use App\Controllers\VehicleController;
-/** Class Router **/
+namespace App;
 
 class Router {
 
@@ -10,7 +8,9 @@ class Router {
     private $routes = [];
 
     public function __construct($url){
-        $this->url = $url;
+        // Nettoyage : on garde seulement le path sans les ?paramètres (debug ia, je ne comprenais pas trop le probleme de la route qui ne marchait pas)
+        $this->url = parse_url($url, PHP_URL_PATH);
+        $this->url = trim($this->url, '/');
     }
 
     public function get($path, $callable) {
@@ -29,13 +29,14 @@ class Router {
         if(!isset($this->routes[$_SERVER['REQUEST_METHOD']])){
             throw new \Exception('REQUEST_METHOD does not exist');
         }
+
         foreach($this->routes[$_SERVER['REQUEST_METHOD']] as $route){
             if($route->match($this->url)){
                 return $route->call();
             }
         }
-        // throw new \Exception('No matching routes');
+
+        // 404
         require VIEWS . '404.php';
     }
-
 }
