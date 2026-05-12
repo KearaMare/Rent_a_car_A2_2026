@@ -1,21 +1,28 @@
-# hotelManagerLyon_2026
+# RentACar Projet
 
+### Le temps fixé est de 2 semaines ( 3 + 5 jours )
 
-Le temps fixer - 2 semaine ( 3 + 5 jour)
+## Fonctionnalité du site RentACar
 
+- Louer des voitures
+- Voir les différents modèles de voiture
+- Pouvoir trier les différents modèles
 
+## L'équipe sur le Projet
 
-(use of project and the basic of it, what is the purpose of project, who are our target ect...)
+- Eden
+- Daris
+- Hugo
+- Chiara
 
+## Répartition des tâches
 
+- Daris : Front, homepage
+- Hugo : Front, detail.php
+- Eden : Back-end entier
+- Chiara : README.md, tests unitaires du site et bug finder
 
-The team - moi toi lui lui
+## Avis de l'équipe sur le projet
 
-Qui a fait quoi / repartition des tache du jira (voir le jira et comparer qui a fait quoi, Daris et Hugo -> front, hugo a fait detail.php, daris a fait homepage... back -> eden, a fait TOUS le back, chiara -> readme.md + test user du site et bug finder)
-
-
-Avis de la team sur le projet,
-
-Hugo -> Porjet simple
-
-Daris -> Très dur, front sur la page home dur du au form qui sert de filtre pour rediriger sur la page vehicles
+- Hugo : Le projet assez dur
+- Daris : Très dur, front sur la homepage difficile dû au form qui sert de filtre pour rediriger sur la page véhicules
