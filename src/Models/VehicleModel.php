@@ -140,7 +140,7 @@ class VehicleModel
 
     public function getGears(): array
     {
-        $stmt = $this->pdo->query("SELECT id, name FROM equipment ORDER BY name");
+        $stmt = $this->pdo->query("SELECT DISTINCT transmission FROM vehicle ORDER BY transmission");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

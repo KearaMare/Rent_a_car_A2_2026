@@ -1,4 +1,4 @@
-nav {
+.navLayout {
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -41,7 +41,7 @@ nav {
 }
 .truc {
   text-align: center;
-  margin-top: 10vh;
+  margin: 10vh 0vh 10vh 0vh;
 }
 
 .text {
@@ -52,4 +52,8 @@ nav {
   align-items: flex-start;
   width: 100%;
   gap: 0;
+}
+
+nav {
+  padding: 2rem 4.5rem;
 }

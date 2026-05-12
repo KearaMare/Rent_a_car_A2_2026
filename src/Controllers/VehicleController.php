@@ -27,6 +27,10 @@ class VehicleController
         require SRC . 'config/database.php';
         $vehicleModel = new VehicleModel($pdo);
 
+        $types = $vehicleModel->getVehicleTypes();
+        $gears = $vehicleModel->getGears();
+        $fuels = $vehicleModel->getFuels();
+
         $vehicle_type_id = $_GET['vehicle_type_id'] ?? null;
         $fuel_type       = $_GET['fuel_type'] ?? null;
         $transmission    = $_GET['transmission'] ?? null;

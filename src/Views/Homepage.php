@@ -1,39 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+ob_start();
+require SRC . 'config/database.php';
+$vehicleModel = new App\Models\VehicleModel($pdo);
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="menu.css">
-    <link rel="stylesheet" href="cardVehicle.css">
-    <title>Document</title>
-</head>
-
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li>
-                    <div class="divLogo">
-                        <img src="/assets/logo.svg" alt="logo">
-                        <p>Car Rental</p>
-                    </div>
-                </li>
-                <li>Vehicles</li>
-                <li>
-                    <div class="divPhoneHelp">
-                        <img src="/assets/phoneHelp.svg" alt="phone help">
-                        <div>
-                            <p>Need help?</p>
-                            <p>+996 247-1680</p>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-    </header>
-    <main>
+// Récupération a parti du controller pour les données
+$cars = $vehicleModel->getAllCars();
+$types = $vehicleModel->getVehicleTypes();
+$gears = $vehicleModel->getGears();
+$fuels = $vehicleModel->getFuels();
+?>
         <section>
             <article class="artHero">
                 <div class="divH1">
@@ -45,7 +20,7 @@
                     <h2 class="h2Form">Book your car</h2>
                     <select name="vehiculeType" id="vehiculeType">
                         <option value="">vehicule type</option>
-                        <?php foreach($types as $type): ?>
+                        <?php foreach ($types as $type): ?>
                             <option value="<?php echo htmlspecialchars($type['vehicle_type_id']); ?>">
                                 <?php echo htmlspecialchars($type['vehicle_type_name']); ?>
                             </option>
@@ -53,7 +28,7 @@
                     </select>
                     <select name="EnergyType" id="EnergyType">
                         <option value="">Energy Type</option>
-                        <?php foreach($fuels as $fuel): ?>
+                        <?php foreach ($fuels as $fuel): ?>
                             <option value="<?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>">
                                 <?php echo htmlspecialchars($fuel['fuel_type'] ?? ''); ?>
                             </option>
@@ -62,8 +37,8 @@
                     <select name="Type of gear" id="gear">
                         <option value="">Type of gear</option>
                         <?php foreach($gears as $gear): ?>
-                            <option value="<?php echo htmlspecialchars($gear['id'] ?? ''); ?>">
-                                <?php echo htmlspecialchars($gear['name'] ?? ''); ?>
+                            <option value="<?php echo htmlspecialchars($gear['transmission'] ?? ''); ?>">
+                                <?php echo htmlspecialchars($gear['transmission'] ?? ''); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -95,68 +70,40 @@
                 <div class="divGridCar">
 
 
-                <?php foreach($cars as $car):?>
-                    <div class="divInfo">
-                        <img src="<?php echo htmlspecialchars($car['image_url']); ?>" alt="voiture image">
-                        <div>
-                            <hgroup>
-                                <h3><?php echo htmlspecialchars($car['brand']); ?></h3>
-                                <p class="prix">$<?php echo htmlspecialchars($car['price_per_day']); ?></p>
-                            </hgroup>
-                            <div class="divInfoName">
-                                <p><?php echo htmlspecialchars($car['model']); ?></p>
-                                <p>per day</p>
+                    <?php foreach ($cars as $car): ?>
+                        <div class="divInfo">
+                            <img src="<?php echo htmlspecialchars($car['image_url']); ?>" alt="voiture image">
+                            <div>
+                                <hgroup>
+                                    <h3><?php echo htmlspecialchars($car['brand']); ?></h3>
+                                    <p class="prix">$<?php echo htmlspecialchars($car['price_per_day']); ?></p>
+                                </hgroup>
+                                <div class="divInfoName">
+                                    <p><?php echo htmlspecialchars($car['model']); ?></p>
+                                    <p>per day</p>
+                                </div>
                             </div>
+                            <div class="divAllInfoPrecis">
+                                <div class="divInfoPrecis">
+                                    <img src="/assets/gear.svg" alt="gear">
+                                    <p><?php echo htmlspecialchars($car['transmission']); ?></p>
+                                </div>
+                                <div class="divInfoPrecis">
+                                    <img src="/assets/essence.svg" alt="essence">
+                                    <p><?php echo htmlspecialchars($car['fuel_type']); ?></p>
+                                </div>
+                                <div class="divInfoPrecis">
+                                    <img src="/assets/glacon.svg" alt="glacon">
+                                    <p><?php echo htmlspecialchars(isset($car['air_conditioning']) ? ($car['air_conditioning'] ? 'Air Conditioning' : 'No Air Conditioning') : 'N/A'); ?></p>
+                                </div>
+                            </div>
+                            <a class="btnDetails" href="/detail/<?php echo htmlspecialchars($car['id']); ?>">View Details</a>
                         </div>
-                        <div class="divAllInfoPrecis">
-                            <div class="divInfoPrecis">
-                                <img src="/assets/gear.svg" alt="gear">
-                                <p><?php echo htmlspecialchars($car['transmission']); ?></p>
-                            </div>
-                            <div class="divInfoPrecis">
-                                <img src="/assets/essence.svg" alt="essence">
-                                <p><?php echo htmlspecialchars($car['fuel_type']); ?></p>
-                            </div>
-                            <div class="divInfoPrecis">
-                                <img src="/assets/glacon.svg" alt="glacon">
-                                <p><?php echo htmlspecialchars(isset($car['air_conditioning']) ? ($car['air_conditioning'] ? 'Air Conditioning' : 'No Air Conditioning') : 'N/A'); ?></p>
-                            </div>
-                        </div>
-                        <a class="btnDetails" href="/detail/<?php echo htmlspecialchars($car['id']); ?>">View Details</a>
-                    </div>
                     <?php endforeach; ?>
                 </div>
             </article>
         </section>
-    </main>
-    <footer>
-        <div>
-            <img src="" alt="">
-            <p>Car Rental</p>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Address</p>
-                <p>Oxford Ave. Cary, NC 27511</p>
-            </div>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Email</p>
-                <p>cfvg@yahoo.com</p>
-            </div>
-        </div>
-        <div>
-            <img src="" alt="">
-            <div>
-                <p>Phone</p>
-                <p>+537 547-6401</p>
-            </div>
-        </div>
-        <p> © Copyright Car Rental 2024. Design by Figma. guru</p>
-    </footer>
-</body>
-
-</html>
+<?php
+$content = ob_get_clean();
+require VIEWS . 'layout.php';
+?>
