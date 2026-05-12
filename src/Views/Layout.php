@@ -11,7 +11,7 @@
 </head>
 <body>
     <header>
-        <nav>
+        <nav class="navLayout">
             <div class="car">
                 <img src="/assets/logo.svg" alt="logo">
                 <p>Car Rental</p>
@@ -51,7 +51,7 @@
                 <img src="/assets/email.svg" alt="email">
                 <div class="text">
                     <p>Email</p>
-                    <p>nwiger@yahoo.com</p>
+                    <p>wiger@yahoo.com</p>
                 </div>
             </div>
             <div>
