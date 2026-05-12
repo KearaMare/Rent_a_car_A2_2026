@@ -87,7 +87,6 @@
         <p class="truc"> © Copyright Car Rental  2024. Design by Figma. guru</p>
     </footer>
 </body>
-<<<<<<< Updated upstream
 <footer>
     <div>
         <img src="/assets/logo.svg" alt="logo">
@@ -116,8 +115,5 @@
     </div>
     <p> © Copyright Car Rental 2024. Design by Figma. guru</p>
 </footer>
-=======
-</html>
->>>>>>> Stashed changes
 
 </html>
