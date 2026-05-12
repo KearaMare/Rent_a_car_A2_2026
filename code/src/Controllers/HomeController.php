@@ -14,8 +14,12 @@ class HomeController
         require VIEWS . 'App/homepage.php';
     }
 
-    public function vehiculePage()
+    public function vehiculePage($sort = null)
     {
+        // If sort is provided via route, set it in GET for the view
+        if ($sort) {
+            $_GET['sort'] = $sort;
+        }
         require VIEWS . 'App/vehicule.php';
     }
 

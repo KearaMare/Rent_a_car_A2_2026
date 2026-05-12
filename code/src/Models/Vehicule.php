@@ -33,7 +33,7 @@ class Vehicule
         }
     }
 
-    public static function getVehicleBySlug(string $slug): ?array
+    public static function getVehiclesByType($typeId)
     {
         try {
             $pdo = self::getConnection();
@@ -42,12 +42,128 @@ class Vehicule
                 FROM vehicule v
                 LEFT JOIN vehicule_type vt ON v.vehicule_type_id = vt.id
                 LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
-                WHERE v.id = :slug
+                WHERE v.vehicule_type_id = :typeId
             ");
-            $query->execute([':slug' => $slug]);
-            return $query->fetch(PDO::FETCH_ASSOC) ?: null;
+            $query->execute([':typeId' => $typeId]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
         } catch (\PDOException $e) {
             die('Erreur : ' . $e->getMessage());
         }
+    }
+
+    public static function getVehiclesByEnergy($energy)
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare("
+                SELECT v.*, vt.name as type_name, vp.image_url as photo_url
+                FROM vehicule v
+                LEFT JOIN vehicule_type vt ON v.vehicule_type_id = vt.id
+                LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
+                WHERE v.fuel_type = :energy
+            ");
+            $query->execute([':energy' => $energy]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function getVehiclesByGear($gear)
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare("
+                SELECT v.*, vt.name as type_name, vp.image_url as photo_url
+                FROM vehicule v
+                LEFT JOIN vehicule_type vt ON v.vehicule_type_id = vt.id
+                LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
+                WHERE v.transmission = :gear
+            ");
+            $query->execute([':gear' => $gear]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function getFilteredVehicles($typeId = null, $energy = null, $gear = null, $sort = null)
+    {
+        try {
+            $pdo = self::getConnection();
+            $sql = "
+                SELECT v.*, vt.name as type_name, vp.image_url as photo_url
+                FROM vehicule v
+                LEFT JOIN vehicule_type vt ON v.vehicule_type_id = vt.id
+                LEFT JOIN vehicule_photo vp ON v.id = vp.vehicule_id AND vp.display_order = 0
+                WHERE 1=1
+            ";
+
+            $params = [];
+
+            if ($typeId) {
+                $sql .= " AND v.vehicule_type_id = :typeId";
+                $params[':typeId'] = $typeId;
+            }
+
+            if ($energy) {
+                $sql .= " AND v.fuel_type = :energy";
+                $params[':energy'] = $energy;
+            }
+
+            if ($gear) {
+                $sql .= " AND v.transmission = :gear";
+                $params[':gear'] = $gear;
+            }
+
+            if ($sort) {
+                switch ($sort) {
+                    case 'price_asc':
+                        $sql .= " ORDER BY v.price_per_day ASC";
+                        break;
+                    case 'price_desc':
+                        $sql .= " ORDER BY v.price_per_day DESC";
+                        break;
+                    case 'name_asc':
+                        $sql .= " ORDER BY v.brand ASC";
+                        break;
+                    case 'name_desc':
+                        $sql .= " ORDER BY v.brand DESC";
+                        break;
+                    default:
+                        $sql .= " ORDER BY v.id ASC";
+                }
+            } else {
+                $sql .= " ORDER BY v.id ASC";
+            }
+
+            $query = $pdo->prepare($sql);
+            $query->execute($params);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function getVehicleTypes()
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare("SELECT id, name FROM vehicule_type");
+            $query->execute();
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function getEnergyTypes()
+    {
+        return ['essence', 'diesel', 'électrique', 'hybride'];
+    }
+
+    public static function getGearTypes()
+    {
+        return ['automatique', 'manuelle'];
     }
 }
