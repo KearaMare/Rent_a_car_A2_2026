@@ -4,7 +4,8 @@
     <h1><?php echo escape($vehicule['brand']); ?></h1>
     <section class="detail">
         <?php if (!empty($vehicule['photo_url'])): ?>
-            <img src="<?php echo escape($vehicule['photo_url']); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
+            <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
+            <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
         <?php endif; ?>
 
         <p>Type : <?php echo escape($vehicule['type_name']); ?></p>
@@ -15,5 +16,5 @@
     </section>
 </main>
 <?php
-$content = ob_get_clean();  
+$content = ob_get_clean();
 require VIEWS . 'layout.php';

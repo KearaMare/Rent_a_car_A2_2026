@@ -9,7 +9,8 @@ ob_start();
             <?php foreach ($vehicules as $vehicule): ?>
                 <div class="container">
                     <?php if (!empty($vehicule['photo_url']) || !empty($vehicule['image_url'])): ?>
-                        <img src="<?php echo escape($vehicule['photo_url'] ?? $vehicule['image_url']); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
+                        <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url'] ?? $vehicule['image_url']); ?>
+                        <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
                     <?php endif; ?>
                     <div class="container-name-car">
                         <div class="name-car">
@@ -28,7 +29,8 @@ ob_start();
                     </div>
                     <a href="/vehicules/<?php echo escape($vehicule['id']); ?>">
                         <button>View Details</button>
-                    </a>                </div>
+                    </a>
+                </div>
             <?php endforeach; ?>
         <?php else: ?>
             <p>Aucun véhicule disponible.</p>
