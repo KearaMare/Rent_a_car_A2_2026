@@ -68,7 +68,7 @@
             </div>
         </section>
         <section class="bottom-footer">
-            <p class="para-copyright"> © Copyright Car Rental 2024. Design by Figma. guru</p>
+            <p class="para-copyright"> © Copyright Car Rental 2026. Developped for Olivier Rollet 😘</p>
         </section>
     </footer>
 </body>
