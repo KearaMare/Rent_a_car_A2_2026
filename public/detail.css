@@ -7,6 +7,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1rem;
+  width: 95%;
 }
 .grid button {
   width: 100%;
@@ -59,12 +60,14 @@ a {
 .flech {
   display: flex;
   align-items: center;
+  color: black;
 }
 
 .other {
   display: flex;
   justify-content: space-between;
   padding: 0 14vh;
+  width: 100%;
 }
 
 .divInfoName,
@@ -113,8 +116,17 @@ main {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  width: 100%;
+  align-items: center;
 }
 
 .centre {
   align-items: center;
+}
+
+.detail-section {
+  gap: 2rem;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
 }
