@@ -1,5 +1,6 @@
 <?php
 ob_start();
+
 use MVC\Models\Vehicule;
 
 $selectedType = $_GET['type'] ?? null;
@@ -69,53 +70,62 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
                 </div>
             <?php endforeach; ?>
         </div>
+        <section class="logo-brands">
+            <img src="/images/Logo.svg" alt="">
+            <img src="/images/Logo-1.svg" alt="">
+            <img src="/images/Logo-2.svg" alt="">
+            <img src="/images/Logo-3.svg" alt="">
+            <img src="/images/Logo-4.svg" alt="">
+            <img src="/images/Logo-5.svg" alt="">
+        </section>
         <div id="miku-overlay" class="miku-overlay">
             <img src="https://media.tenor.com/XxQd8QPJMl8AAAAC/hatsune-miku-dance.gif" alt="Hatsune Miku dancing">
         </div>
     </section>
-    </main>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const form = document.getElementById('filterForm');
-            const overlay = document.getElementById('miku-overlay');
-            const buttons = form.querySelectorAll('button[type="submit"]');
-            const preserveFields = ['type', 'energy', 'gear'];
-            let running = false;
+</main>
 
-            const currentParams = new URLSearchParams(window.location.search);
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('filterForm');
+        const overlay = document.getElementById('miku-overlay');
+        const buttons = form.querySelectorAll('button[type="submit"]');
+        const preserveFields = ['type', 'energy', 'gear'];
+        let running = false;
 
-            buttons.forEach(button => {
-                button.addEventListener('click', function (event) {
-                    if (running) return;
-                    event.preventDefault();
-                    running = true;
+        const currentParams = new URLSearchParams(window.location.search);
 
-                    const clickName = button.name;
-                    const clickValue = button.value;
+        buttons.forEach(button => {
+            button.addEventListener('click', function(event) {
+                if (running) return;
+                event.preventDefault();
+                running = true;
 
-                    // preserve current filter state, then set the clicked button value
-                    preserveFields.forEach(name => {
-                        const existing = form.querySelector('input[name="' + name + '"]');
-                        if (existing) {
-                            existing.remove();
-                        }
-                        
-                        const value = name === clickName ? clickValue : currentParams.get(name) || '';
-                        if (value !== null && value !== undefined) {
-                            const hidden = document.createElement('input');
-                            hidden.type = 'hidden';
-                            hidden.name = name;
-                            hidden.value = value;
-                            form.appendChild(hidden);
-                        }
-                    });
+                const clickName = button.name;
+                const clickValue = button.value;
 
-                    form.submit();
+                // preserve current filter state, then set the clicked button value
+                preserveFields.forEach(name => {
+                    const existing = form.querySelector('input[name="' + name + '"]');
+                    if (existing) {
+                        existing.remove();
+                    }
+
+                    const value = name === clickName ? clickValue : currentParams.get(name) || '';
+                    if (value !== null && value !== undefined) {
+                        const hidden = document.createElement('input');
+                        hidden.type = 'hidden';
+                        hidden.name = name;
+                        hidden.value = value;
+                        form.appendChild(hidden);
+                    }
                 });
+
+                form.submit();
             });
         });
-    </script>
+    });
+</script>
 
 <?php
 

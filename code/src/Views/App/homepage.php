@@ -7,7 +7,7 @@ ob_start();
         <section>
             <h1>Experience the road like never before</h1>
             <p>Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
-            <button>View all cars</button>
+            <button><a href="/vehicules">View all cars</a></button>
         </section>
         <section class="sect-form">
             <h2>Book your car</h2>
@@ -52,7 +52,7 @@ ob_start();
     </article>
     <div class="choose-div">
         <p>Choose the car that suits you</p>
-        <a href="">View All <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/vehicules">View All <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <section class="vehicule-section">
         <?php if (!empty($vehicules)): ?>
