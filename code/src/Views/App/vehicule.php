@@ -14,7 +14,8 @@ $gearTypes = Vehicule::getGearTypes();
 
 $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selectedGear, $selectedSort);
 ?>
-
+<link rel="stylesheet" href="./style/vehicule.css">
+<link rel="stylesheet" href="./style/vehicules.css">
 <main>
     <section class="vehicleSelection">
         <h1>Select a vehicle group</h1>
@@ -60,16 +61,38 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
         </div>
 
         <!-- Display Vehicles -->
-        <div class="vehicles-container">
-            <?php foreach ($vehicles as $vehicle): ?>
-                <div class="vehicle-card">
-                    <?php if ($vehicle['photo_url']): ?>
-                        <img src="<?php echo htmlspecialchars($vehicle['photo_url']); ?>" alt="<?php echo htmlspecialchars($vehicle['type_name']); ?>" class="vehicle-image">
-                    <?php endif; ?>
-                    <h3><?php echo htmlspecialchars($vehicle['type_name']); ?></h3>
-                </div>
-            <?php endforeach; ?>
-        </div>
+        <section class="vehicule-section">
+            <?php if (!empty($vehicules2)): ?>
+                <?php foreach ($vehicules2 as $vehicule): ?>
+                    <div class="container">
+                        <?php if (!empty($vehicule['photo_url']) || !empty($vehicule['image_url'])): ?>
+                            <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url'] ?? $vehicule['image_url']); ?>
+                            <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
+                        <?php endif; ?>
+                        <div class="container-name-car">
+                            <div class="name-car">
+                                <p class="title-car"><?php echo escape($vehicule['brand']); ?></p>
+                                <p class="type-car"><?php echo escape($vehicule['type_name']); ?></p>
+                            </div>
+                            <div class="name-car">
+                                <p>$<?php echo escape($vehicule['price_per_day']); ?></p>
+                                <span>per day</span>
+                            </div>
+                        </div>
+                        <div class="specifications-div">
+                            <p><img src="./images/gear-shift.svg" alt="gear-shift" class="img-height"> <?php echo escape($vehicule['transmission']); ?></p>
+                            <p> <img src="./images/essence.svg" alt="essence" class="img-height"><?php echo escape($vehicule['fuel_type']); ?></p>
+                            <p> <img src="./images/air.svg" alt="air" class="img-height"><?php echo escape($vehicule['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
+                        </div>
+                        <a href="/vehicules/<?php echo escape($vehicule['id']); ?>">
+                            <button>View Details</button>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>Aucun véhicule disponible.</p>
+            <?php endif; ?>
+        </section>
         <section class="logo-brands">
             <img src="/images/Logo.svg" alt="">
             <img src="/images/Logo-1.svg" alt="">
