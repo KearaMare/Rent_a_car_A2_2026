@@ -4,23 +4,24 @@ require SRC . 'config/database.php';
 
 $vehicleModel = new App\Models\VehicleModel($pdo);
 
-// Récupération des filtres depuis l'URL (format /vehicles/:type/:fuel/:transmission)
-$type         = $type ?? null;           // vehicle_type_id
+// Récupération des filtres depuis l'URL (/vehicles/:type/:fuel/:transmission)
+$type         = $type ?? null;
 $fuel         = $fuel ?? null;
 $transmission = $transmission ?? null;
 
-// Conversion "all" en null
+// "all" = pas de filtre
 if ($type === 'all' || $type === 'All') $type = null;
 if ($fuel === 'all' || $fuel === 'All') $fuel = null;
 if ($transmission === 'all' || $transmission === 'All') $transmission = null;
 
+// Véhicules filtrés
 $cars = $vehicleModel->getCarBySearch(
     $type ? (int)$type : null,
     $fuel,
     $transmission
 );
 
-// Données pour les filtres
+// Données pour les boutons de filtre
 $vehicleTypes = $vehicleModel->getVehicleTypes();
 $gears        = $vehicleModel->getGears();
 $fuels        = $vehicleModel->getFuels();
@@ -31,18 +32,19 @@ $fuels        = $vehicleModel->getFuels();
 <link rel="stylesheet" href="/cardVehicle.css">
 
 <section class="vehicles-section">
+
     <article class="vehicles-header">
         <h2 class="h2Select">Select a vehicle group</h2>
     </article>
 
-    <!-- ==================== FILTRES ==================== -->
+    <!-- Filtre par type de véhicule -->
     <div class="filter-row">
         <div class="filter-buttons">
-            <a href="/vehicles/all/<?= $fuel ?? 'all' ?>/<?= $transmission ?? 'all' ?>" 
+            <a href="/vehicles/all/<?= $fuel ?? 'all' ?>/<?= $transmission ?? 'all' ?>"
                class="filter-btn <?= !$type ? 'filter-btn--active' : '' ?>">All vehicles</a>
-            
+
             <?php foreach ($vehicleTypes as $vt): ?>
-                <a href="/vehicles/<?= $vt['vehicle_type_id'] ?>/<?= $fuel ?? 'all' ?>/<?= $transmission ?? 'all' ?>" 
+                <a href="/vehicles/<?= $vt['vehicle_type_id'] ?>/<?= $fuel ?? 'all' ?>/<?= $transmission ?? 'all' ?>"
                    class="filter-btn <?= ($type == $vt['vehicle_type_id']) ? 'filter-btn--active' : '' ?>">
                     <?= htmlspecialchars($vt['vehicle_type_name']) ?>
                 </a>
@@ -50,13 +52,14 @@ $fuels        = $vehicleModel->getFuels();
         </div>
     </div>
 
+    <!-- Filtre par carburant -->
     <div class="filter-row">
         <div class="filter-buttons">
-            <a href="/vehicles/<?= $type ?? 'all' ?>/all/<?= $transmission ?? 'all' ?>" 
+            <a href="/vehicles/<?= $type ?? 'all' ?>/all/<?= $transmission ?? 'all' ?>"
                class="filter-btn <?= !$fuel ? 'filter-btn--active' : '' ?>">All Energy type</a>
-            
+
             <?php foreach ($fuels as $f): ?>
-                <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $f['fuel_type'] ?>/<?= $transmission ?? 'all' ?>" 
+                <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $f['fuel_type'] ?>/<?= $transmission ?? 'all' ?>"
                    class="filter-btn <?= ($fuel === $f['fuel_type']) ? 'filter-btn--active' : '' ?>">
                     <?= ucfirst(htmlspecialchars($f['fuel_type'])) ?>
                 </a>
@@ -64,13 +67,14 @@ $fuels        = $vehicleModel->getFuels();
         </div>
     </div>
 
+    <!-- Filtre par boîte de vitesse -->
     <div class="filter-row">
         <div class="filter-buttons">
-            <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $fuel ?? 'all' ?>/all" 
+            <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $fuel ?? 'all' ?>/all"
                class="filter-btn <?= !$transmission ? 'filter-btn--active' : '' ?>">All Type of gear</a>
-            
+
             <?php foreach ($gears as $g): ?>
-                <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $fuel ?? 'all' ?>/<?= $g['transmission'] ?>" 
+                <a href="/vehicles/<?= $type ?? 'all' ?>/<?= $fuel ?? 'all' ?>/<?= $g['transmission'] ?>"
                    class="filter-btn <?= ($transmission === $g['transmission']) ? 'filter-btn--active' : '' ?>">
                     <?= ucfirst(htmlspecialchars($g['transmission'])) ?>
                 </a>
@@ -78,18 +82,22 @@ $fuels        = $vehicleModel->getFuels();
         </div>
     </div>
 
-    <!-- ==================== LISTE DES VOITURES ==================== -->
+    <!-- Grille des véhicules -->
     <div class="divGridCar">
+
         <?php if (empty($cars)): ?>
             <p style="text-align:center; padding:60px; font-size:1.2rem;">
                 Aucune voiture ne correspond à vos filtres.
             </p>
+
         <?php else: ?>
             <?php foreach ($cars as $car): ?>
                 <div class="divInfo">
-                    <img src="<?php echo htmlspecialchars($car['image_url']) ?>" 
-                         alt="<?php echo htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
 
+                    <img src="<?= htmlspecialchars($car['image_url']) ?>"
+                         alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
+
+                    <!-- Marque, modèle et prix -->
                     <div>
                         <hgroup>
                             <h3><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h3>
@@ -101,6 +109,7 @@ $fuels        = $vehicleModel->getFuels();
                         </div>
                     </div>
 
+                    <!-- Boîte, carburant, clim -->
                     <div class="divAllInfoPrecis">
                         <div class="divInfoPrecis">
                             <img src="/assets/gear.svg" alt="gear">
@@ -119,10 +128,13 @@ $fuels        = $vehicleModel->getFuels();
                     </div>
 
                     <a href="/detail/<?= (int)$car['id'] ?>" class="btnDetails">View Details</a>
+
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>
+
     </div>
+
 </section>
 
 <?php
