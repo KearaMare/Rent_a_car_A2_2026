@@ -1,26 +1,27 @@
 <?php ob_start(); ?>
 <link rel="stylesheet" href="/style/detail.css">
 <link rel="stylesheet" href="/style/reservation.css">
+
 <main>
     <h1>Reservation</h1>
-    <article>
-       <section class="sec1">
+    <article class="a">
+        <section class="sec1">
             <?php if (!empty($vehicule)): ?>
                 <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
-            
+
                 <span><?php echo escape($vehicule['brand']); ?></span>
-            
+
                 <div>
                     <p>
                         €<?php echo escape($vehicule['price_per_day']); ?>
                         <span>/ day</span>
                     </p>
                 </div>
-            
+
                 <div>
                     <img src="<?php echo escape($imageUrl); ?>"
-                         alt="<?php echo escape($vehicule['brand']); ?>"
-                         width="100%">
+                        alt="<?php echo escape($vehicule['brand']); ?>"
+                        width="100%">
                 </div>
             <?php else: ?>
                 <p>Aucune voiture sélectionnée.</p>
@@ -50,6 +51,13 @@
                 <button class="rent-btn">Book Now</button>
             </div>
         </section>
+
+    </article>
+    <article class="info">
+        <h1 class="title">Looking for a car?</h1>
+        <span class="tel">+537 547-6401</span>
+        <p class="p">Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien bibendum ullamcorper in...</p>
+        <button class="book">Book now</button>
     </article>
 </main>
 
