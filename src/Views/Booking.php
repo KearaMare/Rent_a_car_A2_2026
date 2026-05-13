@@ -17,14 +17,14 @@
     </div>
     <input type="date" class="date"/>
     <form action="" method="POST">
-        <input class="textinput" type="text" placeholder="Select a start Date">
-        <input class="textinput" type="text" placeholder="Select a return Date">
-        <input class="textinput" type="text" placeholder="Email">
+        <input class="textinput" type="date" placeholder="Select a start Date">
+        <input class="textinput" type="date" placeholder="Select a return Date">
+        <input class="textinput" type="email" placeholder="Email">
         <div>
             <input type="radio" id="Cruise_Control" checked/>
             <label for="Cruise_Control">Total price</label>
         </div>
-        <button>Book Now</button>
+        <button type="submit"><a href="/">Book Now</a></button>
     </form>
 </div>
     <div class="divLooking">
@@ -33,7 +33,7 @@
             <h3>+537 547-6401</h3>
             <p>Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien bibendum ullamcorper in...</p>
         </div>
-        <button><a href="">Book now</a></button>
+        <button><a href="/">Book now</a></button>
     </div>
 <?php
 $content = ob_get_clean();
