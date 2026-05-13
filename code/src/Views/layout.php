@@ -27,7 +27,7 @@
                 <a href="/">Details</a>
             </div>
             <div class="right-nav">
-                <img src="/images/nav-phone.svg" alt="">
+                <img src="/images/nav-phone.svg" alt="" style="height: 40px; width: 40px;">
                 <div>
                     <span>Need help?</span>
                     <a href="tel:+996 247-1680">+996 247-1680</a>
@@ -44,21 +44,21 @@
                 <p class="logo-title">Car Rental</p>
             </div>
             <div class="contact-div">
-                <img src="/images/address.svg" alt="address">
+                <img src="/images/address.svg" alt="address" style="height: 40px; width: 40px;">
                 <div class="f-c">
                     <p class="first-para">Address</p>
                     <p class="bold-para">Oxford Ave. Cary, NC 27511</p>
                 </div>
             </div>
             <div class="contact-div">
-                <img src="/images/mail.svg" alt="mail">
+                <img src="/images/mail.svg" alt="mail" style="height: 40px; width: 40px;">
                 <div class="f-c">
                     <p class="first-para">Email</p>
                     <p class="bold-para">nwiger@yahoo.com</p>
                 </div>
             </div>
             <div class="contact-div">
-                <img src="/images/phone.svg" alt="phone">
+                <img src="/images/phone.svg" alt="phone" style="height: 40px; width: 40px;">
                 <div class="f-c">
                     <p class="first-para">Phone</p>
                     <p class="bold-para">+537 547-6401</p>
