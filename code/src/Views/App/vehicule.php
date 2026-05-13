@@ -60,18 +60,6 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
             </form>
         </div>
 
-        <!-- Display Vehicles -->
-        <div class="vehicles-container">
-            <?php foreach ($vehicles as $vehicle): ?>
-                <div class="vehicle-card">
-                    <?php if ($vehicle['photo_url']): ?>
-                        <img src="<?php echo htmlspecialchars($vehicle['photo_url']); ?>" alt="<?php echo htmlspecialchars($vehicle['type_name']); ?>" class="vehicle-image">
-                    <?php endif; ?>
-                    <h3><?php echo htmlspecialchars($vehicle['type_name']); ?></h3>
-                </div>
-            <?php endforeach; ?>
-        </div>
-
         <section class="vehicule-section">
             <?php if (!empty($vehicules2)): ?>
                 <?php foreach ($vehicules2 as $vehicule): ?>
