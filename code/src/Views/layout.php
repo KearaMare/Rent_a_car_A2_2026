@@ -26,7 +26,6 @@
                 <a href="/">Home</a>
                 <a href="/vehicules">Vehicles</a>
                 <a href="/">Details</a>
-                <a href="/">About Us</a>
             </div>
             <div class="right-nav">
                 <img src="/images/nav-phone.svg" alt="">
