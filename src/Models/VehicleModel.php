@@ -22,14 +22,15 @@ class VehicleModel
                 v.brand,
                 v.model,
                 v.price_per_day,
-                v.image_url,
+                vp.image_url,
                 v.fuel_type,
                 v.transmission,
                 v.air_conditioning,
                 v.vehicle_type_id,
                 vt.name AS vehicle_type_name
             FROM vehicle v
-            JOIN vehicle_type vt ON v.vehicle_type_id = vt.id
+            JOIN vehicle_type vt ON v.vehicle_type_id = vt.id 
+            JOIN vehicle_photo vp ON v.id = vp.vehicle_id
             ORDER BY v.brand ASC, v.model ASC
         ";
 
