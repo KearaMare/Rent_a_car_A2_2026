@@ -33,6 +33,12 @@ class HomeController
             die('Véhicule introuvable.');
         }
 
+        $allVehicules = Vehicule::getAllVehicles();
+        $vehicules = array_slice(
+            array_filter($allVehicules, fn($v) => $v['id'] !== $vehicule['id']),
+            0, 6
+        );
+
         require VIEWS . 'App/detail.php';
     }
 
