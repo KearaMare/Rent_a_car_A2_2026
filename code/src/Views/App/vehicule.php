@@ -69,11 +69,13 @@ $vehicles = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selec
                 </div>
             <?php endforeach; ?>
         </div>
+
         <div id="miku-overlay" class="miku-overlay">
             <img src="https://media.tenor.com/XxQd8QPJMl8AAAAC/hatsune-miku-dance.gif" alt="Hatsune Miku dancing">
         </div>
+
     </section>
-    </main>
+   </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
