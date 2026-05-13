@@ -3,6 +3,7 @@ ob_start();
 
 // Connexion BDD et modèle
 require SRC . 'config/database.php';
+
 $vehicleModel = new App\Models\VehicleModel($pdo);
 
 // Données de la page
@@ -65,6 +66,13 @@ $fuels = $vehicleModel->getFuels();
 
     </article>
 
+<section>
+    <article class="artHero">
+        <div class="divH1">
+            <h1>Experience the road like never before</h1>
+            <p class="pH1Desc">Rent a car in just a few taps. Fast, flexible, and affordable, your next ride is always ready, wherever and whenever you need it.</p>
+            <a class="btnViewAll" href="/vehicles">View all cars</a>
+        </div>
 
     <!-- 3 arguments clés -->
     <article class="artAboutUs">

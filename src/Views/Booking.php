@@ -20,7 +20,7 @@
         <input class="textinput" type="date" placeholder="Select a start Date">
         <input class="textinput" type="date" placeholder="Select a return Date">
         <input class="textinput" type="email" placeholder="Email">
-        <div>
+        <div class="label">
             <input type="radio" id="Cruise_Control" checked/>
             <label for="Cruise_Control">Total price</label>
         </div>
