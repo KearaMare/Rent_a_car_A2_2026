@@ -1,6 +1,7 @@
 <?php ob_start(); ?>
 <link rel="stylesheet" href="/booking.css">
 <h1>Reservation</h1>
+<!-- liste des dates pour la réservation -->
 <div class="grid">
     <div>
         <div>
@@ -16,14 +17,16 @@
         </div>
     </div>
     <input type="date" class="date"/>
-    <form action="" method="POST">
+    <form action="" method="POST"> 
+        <!-- inputs pour la réservation -->
         <input class="textinput" type="date" placeholder="Select a start Date">
         <input class="textinput" type="date" placeholder="Select a return Date">
         <input class="textinput" type="email" placeholder="Email">
         <div class="label">
-            <input type="radio" id="Cruise_Control" checked/>
-            <label for="Cruise_Control">Total price</label>
+            <input type="radio" id="Cruise_control" checked/>
+            <label for="Cruise_control">Total price</label>
         </div>
+        <!-- resever la voiture -->
         <button type="submit"><a href="/">Book Now</a></button>
     </form>
 </div>
@@ -33,6 +36,7 @@
             <h3>+537 547-6401</h3>
             <p>Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien bibendum ullamcorper in...</p>
         </div>
+        <!-- redirect vers la page de home -->
         <button><a href="/">Book now</a></button>
     </div>
 <?php
