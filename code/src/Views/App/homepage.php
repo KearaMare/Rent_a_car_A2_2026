@@ -2,6 +2,7 @@
 ob_start();
 ?>
 <link rel="stylesheet" href="./style/homepage.css">
+<link rel="stylesheet" href="./style/vehicule.css">
 <main>
     <article class="first-art">
         <section>
