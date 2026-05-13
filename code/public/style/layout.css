@@ -4,7 +4,7 @@ nav {
 	text-align: center;
 	justify-content: space-between;
 	align-items: center;
-	padding: 0 72px;
+	padding: 28px 72px;
 }
 
 nav img {
@@ -23,6 +23,17 @@ nav a {
   gap: 20px;
 }
 
+.left-nav a, .center-nav a, .right-nav div span {
+	font-weight: 700;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.right-nav div a {
+	font-size: 16px;
+	font-weight: 600;
+}
+
 .center-nav {
   display: flex;
   text-align: center;
@@ -38,6 +49,7 @@ nav a {
   display: flex;
   flex-direction: column;
   text-align: left;
+  gap: 12px;
 }
 
 /* Footer */
@@ -60,9 +72,26 @@ footer .top-footer .div-title-footer {
   align-items: center;
   gap: 12px;
   padding-right: 38px;
+  font-size: 16px;
+  font-weight: 700;
 }
 footer .top-footer .contact-div {
   display: flex;
   flex-direction: row;
   gap: 12px;
+  align-items: center;
+}
+.contact-div .f-c {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	font-size: 16px;
+}
+.contact-div .f-c .bold-para {
+	font-weight: 600;
+}
+.bottom-footer .para-copyright {
+	color: #808080;
+	font-size: 14px;
+	font-weight: 400;
 }

@@ -52,11 +52,12 @@ main .first-art section button {
 	width: 20%;
 	margin-top: 33px;
 	padding: 10.5px 0;
-
+	border-radius: 12px;
 	font-size: 16px;
 	font-weight: 600;
 
 	background-color: #ff9e0c;
+	color: #fff;
 }
 
 /* =========================
@@ -159,119 +160,9 @@ main .choose-div a {
 	font-size: 20px;
 	font-weight: 700;
 	text-decoration: none;
-
 	cursor: pointer;
 }
 
-/* =========================
-   VEHICLE GRID
-========================= */
-
-main .vehicule-section {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px;
-
-	padding: 0 72px 60px;
-}
-
-main section .container {
-	padding: 24px;
-
-	background-color: #fafafa;
-	border-radius: 12px;
-}
-
-main section img {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-	width: 368px;
-	height: 240px;
-}
-
-/* =========================
-   CARD HEADER
-========================= */
-
-main section .container-name-car {
-	display: flex;
-	justify-content: space-between;
-
-	width: 100%;
-	margin-bottom: 1rem;
-}
-
-main section .container-name-car .name-car {
-	display: flex;
-	flex-direction: column;
-}
-
-.container-name-car .title-car {
-	color: #000;
-	font-size: 24px;
-	font-weight: 600;
-}
-
-.container-name-car .type-car {
-	color: #646464;
-	font-size: 16px;
-	font-weight: 400;
-}
-
-.name-car p {
-	color: #5937e0;
-	font-size: 24px;
-	font-weight: 600;
-}
-
-.name-car span {
-	color: #646464;
-	font-size: 14px;
-	font-weight: 400;
-}
-
-/* =========================
-   SPECIFICATIONS
-========================= */
-
-main section .specifications-div {
-	display: flex;
-	justify-content: space-between;
-	gap: 20.5px;
-
-	margin-bottom: 40px;
-}
-
-main section .specifications-div p {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-
-	color: #646464;
-	font-size: 16px;
-	font-weight: 400;
-}
-
-main section .img-height {
-	width: 23.5px;
-	height: 23.5px;
-}
-
-/* =========================
-   BUTTONS
-========================= */
-
-main section button {
-	width: 100%;
-	padding: 13px 0;
-
-	color: #fff;
-
-	background-color: #5937e0;
-	border: none;
-	border-radius: 12px;
-
-	cursor: pointer;
+a {
+	all: unset;
 }

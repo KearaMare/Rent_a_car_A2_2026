@@ -72,6 +72,40 @@
             </aside>
         </div>
     </section>
+    <div>
+        <h2>Other cars</h2>
+        <a href="/vehicules">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <?php if (!empty($vehicules)): ?>
+        <?php foreach ($vehicules as $v): ?>
+            <div class="container">
+                <?php if (!empty($v['photo_url']) || !empty($v['image_url'])): ?>
+                    <?php $imageUrl = preg_replace('/^\.\//', '/', $v['photo_url'] ?? $v['image_url']); ?>
+                    <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($v['brand']); ?>">
+                <?php endif; ?>
+                <div class="container-name-car">
+                    <div class="name-car">
+                        <p class="title-car"><?php echo escape($v['brand']); ?></p>
+                        <p class="type-car"><?php echo escape($v['type_name']); ?></p>
+                    </div>
+                    <div class="name-car">
+                        <p>$<?php echo escape($v['price_per_day']); ?></p>
+                        <span>per day</span>
+                    </div>
+                </div>
+                <div class="specifications-div">
+                    <p><img src="./images/gear-shift.svg" alt="gear-shift" class="img-height"> <?php echo escape($v['transmission']); ?></p>
+                    <p><img src="./images/essence.svg" alt="essence" class="img-height"> <?php echo escape($v['fuel_type']); ?></p>
+                    <p><img src="./images/air.svg" alt="air" class="img-height"> <?php echo escape($v['air_conditioning'] ? 'Air Conditioner' : 'no'); ?></p>
+                </div>
+                <a href="/vehicules/<?php echo escape($v['id']); ?>">
+                    <button>View Details</button>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>Aucun véhicule disponible.</p>
+    <?php endif; ?>
 </main>
 
 <script>
