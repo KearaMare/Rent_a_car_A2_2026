@@ -43,12 +43,11 @@
                 <input type="date" id="startDate" placeholder="Select a start Date" />
                 <input type="date" id="returnDate" placeholder="Select a return Date" />
                 <input type="email" id="email" placeholder="Email" />
-
-                <div class="total-price">
-                    <input type="radio">
+                <div class="total-price" id="totalPriceToggle" style="cursor:pointer;">
+                    <input type="radio" id="totalPriceRadio">
                     <span>Total price</span>
+                    <span id="totalPriceDisplay" style="display:none; margin-left: 10px; font-weight: bold;"></span>
                 </div>
-
                 <button class="rent-btn">Book Now</button>
             </div>
         </section>
@@ -61,6 +60,45 @@
         <button class="book">Book now</button>
     </article>
 </main>
+
+<script>
+    const pricePerDay = <?php echo json_encode((float) ($vehicule['price_per_day'] ?? 0)); ?>;
+
+    function updateTotalPrice() {
+        const startDate = document.getElementById('startDate').value;
+        const returnDate = document.getElementById('returnDate').value;
+        const display = document.getElementById('totalPriceDisplay');
+        const radio = document.getElementById('totalPriceRadio');
+
+        if (!startDate || !returnDate) {
+            display.textContent = '';
+            display.style.display = 'none';
+            radio.checked = false;
+            return;
+        }
+
+        const start = new Date(startDate);
+        const end = new Date(returnDate);
+
+        if (end <= start) {
+            display.textContent = 'Return date must be after start date.';
+            display.style.display = 'inline';
+            radio.checked = false;
+            return;
+        }
+
+        const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+        const total = (days * pricePerDay).toFixed(2);
+
+        display.textContent = `€${total} (${days} day${days > 1 ? 's' : ''})`;
+        display.style.display = 'inline';
+        radio.checked = true;
+    }
+
+    document.getElementById('startDate').addEventListener('change', updateTotalPrice);
+    document.getElementById('returnDate').addEventListener('change', updateTotalPrice);
+</script>
+
 <?php
 $content = ob_get_clean();
 require VIEWS . 'layout.php';
