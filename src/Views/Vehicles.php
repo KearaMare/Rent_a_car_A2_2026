@@ -87,8 +87,8 @@ $fuels        = $vehicleModel->getFuels();
         <?php else: ?>
             <?php foreach ($cars as $car): ?>
                 <div class="divInfo">
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>" 
-                         alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
+                    <img src="<?php echo htmlspecialchars($car['image_url']) ?>" 
+                         alt="<?php echo htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
 
                     <div>
                         <hgroup>

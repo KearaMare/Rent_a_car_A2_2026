@@ -40,8 +40,8 @@ public function vehicles($type = null, $fuel = null, $transmission = null): void
 
     // Données pour les boutons filtres
     $vehicleTypes = $vehicleModel->getVehicleTypes();
-    $gears        = $vehicleModel->getGears();
-    $fuels        = $vehicleModel->getFuels();
+    $gears = $vehicleModel->getGears();
+    $fuels = $vehicleModel->getFuels();
 
     require VIEWS . 'vehicles.php';
 }

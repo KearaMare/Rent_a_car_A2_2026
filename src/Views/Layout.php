@@ -27,7 +27,7 @@
                 <div>
                     <p>Need help?</p>
                     <p class="gras">+996 247-1680</p>
-                </div>
+                </div>  
             </div>
         </nav>
     </header>
