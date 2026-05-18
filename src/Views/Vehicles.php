@@ -94,7 +94,39 @@ $fuels        = $vehicleModel->getFuels();
             <?php foreach ($cars as $car): ?>
                 <div class="divInfo">
 
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>"
+                    <?php
+                    $imageUrl = $car['image_url'] ?? '';
+                    $basePath = defined('BASE_PATH') ? BASE_PATH : dirname(__DIR__, 2);
+                    $publicPath = rtrim($basePath, '/\\') . '/public/';
+
+                    $webPath = '/assets/test.png'; // default fallback
+
+                    if (!empty($imageUrl)) {
+                        $candidate = ltrim($imageUrl, '/\\');
+                        // direct path from DB (e.g. images/foo.jpg)
+                        if (file_exists($publicPath . $candidate)) {
+                            $webPath = '/' . $candidate;
+                        } else {
+                            // try in /assets with same basename and common extensions
+                            $basename = basename($candidate);
+                            $nameOnly = pathinfo($basename, PATHINFO_FILENAME);
+                            $tryPaths = [
+                                'assets/' . $basename,
+                                'assets/' . $nameOnly . '.svg',
+                                'assets/' . $nameOnly . '.png',
+                                'assets/' . $nameOnly . '.jpg'
+                            ];
+                            foreach ($tryPaths as $p) {
+                                if (file_exists($publicPath . $p)) {
+                                    $webPath = '/' . $p;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    ?>
+
+                    <img src="<?= htmlspecialchars($webPath) ?>"
                          alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
 
                     <!-- Marque, modèle et prix -->
