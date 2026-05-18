@@ -16,7 +16,6 @@ class HomeController
 
     public function vehiculePage($sort = null)
     {
-        $vehicules2 = Vehicule::getAllVehicles();
         // If sort is provided via route, set it in GET for the view
         if ($sort) {
             $_GET['sort'] = $sort;
