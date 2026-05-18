@@ -115,11 +115,11 @@ hgroup {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6rem0 4.5rem;
+  padding: 2rem 5.5rem;
 }
 
 h2 {
-  font-size: 25px;
+  font-size: 50px;
   font-weight: 700;
   width: 30%;
 }
