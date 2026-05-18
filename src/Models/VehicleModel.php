@@ -47,7 +47,16 @@ class VehicleModel
                 v.brand,
                 v.model,
                 v.price_per_day,
-                v.image_url,
+                COALESCE(
+                    (
+                        SELECT image_url
+                        FROM vehicle_photo vp
+                        WHERE vp.vehicle_id = v.id
+                        ORDER BY vp.display_order ASC, vp.id ASC
+                        LIMIT 1
+                    ),
+                    v.image_url
+                ) AS image_url,
                 v.fuel_type,
                 v.transmission,
                 v.air_conditioning,
@@ -115,6 +124,10 @@ class VehicleModel
         $stmt = $this->pdo->prepare($sqlPhotos);
         $stmt->execute(['vehicle_id' => $id]);
         $car['photos'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!empty($car['photos'])) {
+            $car['image_url'] = $car['photos'][0]['image_url'];
+        }
 
         // Optionnel : équipements
         $sqlEquip = "

@@ -20,7 +20,7 @@ $otherCars = $vehicleModel->getAllCars();
                     <h1><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h1>
                     <p><span class="prix-big">$<?= number_format($car['price_per_day'], 0) ?></span> / day</p>
                 </div>
-                <img src="<?= htmlspecialchars($car['image_url']) ?>" 
+                <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" 
                      alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>" 
                      class="main-image">
             </div>
@@ -29,14 +29,14 @@ $otherCars = $vehicleModel->getAllCars();
             <div class="thumbnails">
                 <?php if (!empty($car['photos'])): ?>
                     <?php foreach ($car['photos'] as $photo): ?>
-                        <img src="<?= htmlspecialchars($photo['image_url']) ?>" 
+                        <img src="<?= htmlspecialchars('/' . ltrim($photo['image_url'], '/')) ?>" 
                              alt="Photo <?= htmlspecialchars($car['brand']) ?>" 
                              class="thumbnail">
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="" class="thumbnail">
+                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
+                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
+                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
                 <?php endif; ?>
             </div>
         </div>

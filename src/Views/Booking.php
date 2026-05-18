@@ -1,19 +1,37 @@
 <?php ob_start(); ?>
 <link rel="stylesheet" href="/booking.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <h1>Reservation</h1>
 <!-- liste des dates pour la réservation -->
 <div class="grid">
-    <div>
+    <div class="booking-card">
         <div>
-            <h2>BMW</h2>
-            <p><span>$25</span>/ day</p>
+            <h2><?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?></h2>
+            <p><span>$<?= number_format($car['price_per_day'], 0) ?></span>/ day</p>
         </div>
-        <img src="/assets/Img.svg" alt="voiture">
-        <div>
-            <!-- list image --> 
-             <img src="/assets/test.svg" alt="">
-             <img src="/assets/test.svg" alt="">
-             <img src="/assets/test.svg" alt="">
+        <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>" class="main-image">
+        <div class="booking-thumbnails">
+            <?php
+            $thumbnails = [];
+            if (!empty($car['photos'])) {
+                foreach ($car['photos'] as $photo) {
+                    $thumbnails[] = $photo['image_url'];
+                    if (count($thumbnails) >= 3) {
+                        break;
+                    }
+                }
+            }
+            if (empty($thumbnails)) {
+                $thumbnails = [
+                    $car['image_url'],
+                    $car['image_url'],
+                    $car['image_url'],
+                ];
+            }
+            foreach ($thumbnails as $thumb): ?>
+                <img src="<?= htmlspecialchars('/' . ltrim($thumb, '/')) ?>" alt="Thumbnail <?= htmlspecialchars($car['brand']) ?>" class="thumbnail">
+            <?php endforeach; ?>
         </div>
     </div>
     <input type="date" class="date"/>

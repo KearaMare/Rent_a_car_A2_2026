@@ -23,6 +23,18 @@
   align-items: flex-start;
 }
 
+.thumbnails {
+  display: flex;
+  gap: 1rem;
+}
+
+.thumbnails .thumbnail {
+  width: calc((100% - 2rem) / 3);
+  border-radius: 14px;
+  filter: blur(2px);
+  opacity: 0.85;
+}
+
 span {
   color: #5937e0;
   font-size: 40px;
@@ -131,6 +143,6 @@ main {
   margin-bottom: 2rem;
 }
 
-h1{
+h1 {
   width: 100%;
 }

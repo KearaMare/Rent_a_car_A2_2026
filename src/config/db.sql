@@ -41,15 +41,15 @@ CREATE TABLE vehicle (
 -- =============================================
 -- 3. PHOTOS DES VÉHICULES
 -- =============================================
-CREATE TABLE vehicle_photo (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    vehicle_id INT NOT NULL,
-    image_url VARCHAR(255) NOT NULL,
-    display_order INT NOT NULL DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    
-    FOREIGN KEY (vehicle_id) REFERENCES vehicle(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS `vehicle_photo` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `vehicle_id` int NOT NULL,
+  `image_url` varchar(255) NOT NULL,
+  `display_order` int NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `vehicle_id` (`vehicle_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =============================================
 -- 4. UTILISATEURS
@@ -119,27 +119,28 @@ INSERT INTO users (name, email, password, is_admin) VALUES
 
 -- Véhicules (corrigé)
 INSERT INTO vehicle (brand, model, year, price_per_day, doors, fuel_type, air_conditioning, seats, transmission, vehicle_type_id, image_url) VALUES
-('Toyota', 'Corolla', 2021, 40.00, 4, 'essence', TRUE, 5, 'automatique', 1, 'images/toyota_corolla_1.jpg'),
-('Honda', 'Odyssey', 2022, 65.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'images/honda_odyssey_1.jpg'),
-('Jeep', 'Wrangler', 2023, 80.00, 3, 'diesel', TRUE, 5, 'manuelle', 3, 'images/jeep_wrangler_1.jpg'),
-('Mazda', 'CX-5', 2022, 55.00, 5, 'essence', TRUE, 5, 'automatique', 4, 'images/mazda_cx5_1.jpg'),
-('Ford', 'F-150', 2021, 75.00, 4, 'diesel', TRUE, 5, 'automatique', 5, 'images/ford_f150_1.jpg'),
-('BMW', '4 Series Cabriolet', 2023, 95.00, 2, 'essence', TRUE, 4, 'automatique', 6, 'images/bmw_4series_cab_1.jpg'),
-('Hyundai', 'Tucson', 2022, 50.00, 5, 'hybride', TRUE, 5, 'automatique', 4, 'images/hyundai_tucson_1.jpg'),
-('Mercedes', 'E-Class', 2023, 90.00, 4, 'diesel', TRUE, 5, 'automatique', 1, 'images/mercedes_eclass_1.jpg'),
-('Volkswagen', 'Multivan', 2021, 70.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'images/vw_multivan_1.jpg');
+('Toyota', 'Corolla', 2021, 40.00, 4, 'essence', TRUE, 5, 'automatique', 1, 'assets/toyota_corolla_1.jpg'),
+('Honda', 'Odyssey', 2022, 65.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'assets/honda_odyssey_1.jpg'),
+('Jeep', 'Wrangler', 2023, 80.00, 3, 'diesel', TRUE, 5, 'manuelle', 3, 'assets/jeep_wrangler_1.jpg'),
+('Mazda', 'CX-5', 2022, 55.00, 5, 'essence', TRUE, 5, 'automatique', 4, 'assets/mazda_cx5_1.jpg'),
+('Ford', 'F-150', 2021, 75.00, 4, 'diesel', TRUE, 5, 'automatique', 5, 'assets/ford_f150_1.jpg'),
+('BMW', '4 Series Cabriolet', 2023, 95.00, 2, 'essence', TRUE, 4, 'automatique', 6, 'assets/bmw_4series_cab_1.jpg'),
+('Hyundai', 'Tucson', 2022, 50.00, 5, 'hybride', TRUE, 5, 'automatique', 4, 'assets/hyundai_tucson_1.jpg'),
+('Mercedes', 'E-Class', 2023, 90.00, 4, 'diesel', TRUE, 5, 'automatique', 1, 'assets/mercedes_eclass_1.jpg'),
+('Volkswagen', 'Multivan', 2021, 70.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'assets/vw_multivan_1.jpg');
 
 -- Photos
-INSERT INTO vehicle_photo (vehicle_id, image_url, display_order) VALUES
-(1, 'images/toyota_corolla_1.jpg', 0),
-(2, 'images/honda_odyssey_1.jpg', 0),
-(3, 'images/jeep_wrangler_1.jpg', 0),
-(4, 'images/mazda_cx5_1.jpg', 0),
-(5, 'images/ford_f150_1.jpg', 0),
-(6, 'images/bmw_4series_cab_1.jpg', 0),
-(7, 'images/hyundai_tucson_1.jpg', 0),
-(8, 'images/mercedes_eclass_1.jpg', 0),
-(9, 'images/vw_multivan_1.jpg', 0);
+INSERT INTO `vehicle_photo` (`id`, `vehicle_id`, `image_url`, `display_order`, `created_at`) VALUES
+(1, 1, 'assets/toyota_corolla_1.svg', 0, '2026-05-12 07:25:37'),
+(2, 2, 'assets/honda_odyssey_1.svg', 0, '2026-05-12 07:25:37'),
+(3, 3, 'assets/jeep_wrangler_1.svg', 0, '2026-05-12 07:25:37'),
+(4, 4, 'assets/mazda_cx5_1.svg', 0, '2026-05-12 07:25:37'),
+(5, 5, 'assets/ford_f150_1.svg', 0, '2026-05-12 07:25:37'),
+(6, 6, 'assets/bmw_4series_cab_1.svg', 0, '2026-05-12 07:25:37'),
+(7, 7, 'assets/hyundai_tucson_1.svg', 0, '2026-05-12 07:25:37'),
+(8, 8, 'assets/imgmercedes_eclass_1.svg', 0, '2026-05-12 07:25:37'),
+(9, 9, 'assets/vw_multivan_1.svg', 0, '2026-05-12 07:25:37');
+
 
 -- Associations équipements
 INSERT INTO vehicle_equipment (vehicle_id, equipment_id) VALUES
