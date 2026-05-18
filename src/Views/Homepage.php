@@ -28,7 +28,7 @@ $fuels = $vehicleModel->getFuels();
             <a class="btnViewAll" href="/vehicles">View all cars</a>
         </div>
 
-        <form action="">
+        <form id="vehicleSearchForm" action="/vehicles" method="get">
             <h2 class="h2Form">Book your car</h2>
 
             <!-- Type de véhicule -->
@@ -63,6 +63,17 @@ $fuels = $vehicleModel->getFuels();
 
             <input class="inputSubmit" type="submit" value="Book now">
         </form>
+        <script>
+            document.getElementById('vehicleSearchForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const type = document.getElementById('vehiculeType').value || 'all';
+                const fuel = document.getElementById('EnergyType').value || 'all';
+                const transmission = document.getElementById('gear').value || 'all';
+
+                window.location.href = '/vehicles/' + encodeURIComponent(type) + '/' + encodeURIComponent(fuel) + '/' + encodeURIComponent(transmission);
+            });
+        </script>
 
     </article>
 

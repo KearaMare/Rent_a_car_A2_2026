@@ -91,7 +91,7 @@ $otherCars = $vehicleModel->getAllCars();
 
             <button>
                 <!-- redirect vers la page de booking -->
-                <a href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
+                <a class="aBooking" href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
             </button>
 
             <div>
@@ -137,14 +137,14 @@ $otherCars = $vehicleModel->getAllCars();
                 $count++;
             ?>
                 <div class="categori centre">
-                    <img src="<?= htmlspecialchars($other['image_url']) ?>" alt="" class="voiture">
+                    <img src="<?= htmlspecialchars('/' . ltrim($other['image_url'], '/')) ?>" alt="<?= htmlspecialchars($other['brand'] . ' ' . $other['model']) ?>" class="voiture">
                     <div class="group">
                         <hgroup>
-                            <h3><?= htmlspecialchars($other['brand']) ?></h3>
+                            <h3><?= htmlspecialchars($other['brand']) ?> <?= htmlspecialchars($other['model']) ?></h3>
                             <p class="prix">$<?= number_format($other['price_per_day'], 0) ?></p>
                         </hgroup>
                         <div class="divInfoName">
-                            <p><?= htmlspecialchars($other['model']) ?></p>
+                            <p><?= htmlspecialchars($other['vehicle_type_name']) ?></p>
                             <p>per day</p>
                         </div>
                     </div>

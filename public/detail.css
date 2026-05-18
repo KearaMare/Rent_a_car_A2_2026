@@ -48,9 +48,6 @@ button {
   padding: 13px 28px;
   width: 22vh;
 }
-a {
-  color: #ffffff;
-}
 
 .specif {
   display: flex;
@@ -145,4 +142,24 @@ main {
 
 h1 {
   width: 100%;
+}
+
+.btnDetails {
+  color: white;
+  background-color: #5937e0;
+  width: 368px;
+  height: 50px;
+  padding-top: 13px;
+  padding-right: 28px;
+  padding-bottom: 13px;
+  padding-left: 28px;
+  gap: 10px;
+  opacity: 1;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 10%;
+}
+
+.aBooking {
+  color: white;
 }
