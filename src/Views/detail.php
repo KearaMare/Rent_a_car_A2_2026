@@ -12,7 +12,7 @@ $otherCars = $vehicleModel->getAllCars();
 <link rel="stylesheet" href="/detail.css">
 
 <section class="detail-section">
-
+<!-- information sur la voiture -->
     <div class="P1">
         <div>
             <div>
@@ -90,10 +90,12 @@ $otherCars = $vehicleModel->getAllCars();
             </div>
 
             <button>
+                <!-- redirect vers la page de booking -->
                 <a href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
             </button>
 
             <div>
+                <!-- liste des équipements -->
                 <p class="equip">Car Equipment</p>
                 <div class="flex">
                     <?php if (!empty($car['equipments'])): ?>
@@ -126,6 +128,7 @@ $otherCars = $vehicleModel->getAllCars();
         </div>
 
         <div class="grid">
+            <!-- liste des autres voitures -->
             <?php 
             $count = 0;
             foreach ($otherCars as $other): 
