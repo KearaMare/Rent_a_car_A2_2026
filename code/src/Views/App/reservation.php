@@ -70,6 +70,11 @@
         const display = document.getElementById('totalPriceDisplay');
         const radio = document.getElementById('totalPriceRadio');
 
+        // Reset display if dates are not selected or invalid 
+        // Validate that both dates are selected
+        // Validate that return date is after start date 
+        // Calculate total price based on number of days and price per day
+        
         if (!startDate || !returnDate) {
             display.textContent = '';
             display.style.display = 'none';
@@ -79,6 +84,8 @@
 
         const start = new Date(startDate);
         const end = new Date(returnDate);
+
+// Validate that return date is after start date
 
         if (end <= start) {
             display.textContent = 'Return date must be after start date.';
@@ -90,6 +97,7 @@
         const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
         const total = (days * pricePerDay).toFixed(2);
 
+        // Display total price with correct pluralization
         display.textContent = `€${total} (${days} day${days > 1 ? 's' : ''})`;
         display.style.display = 'inline';
         radio.checked = true;
