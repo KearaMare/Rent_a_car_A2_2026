@@ -1,5 +1,11 @@
 <?php
 ob_start();
+
+use MVC\Models\Vehicule;
+
+$vehicleTypes = Vehicule::getVehicleTypes();
+$energyTypes = Vehicule::getEnergyTypes();
+$gearTypes = Vehicule::getGearTypes();
 ?>
 <link rel="stylesheet" href="./style/homepage.css">
 <link rel="stylesheet" href="./style/vehicule.css">
@@ -16,16 +22,25 @@ ob_start();
                 <label>
                     <select>
                         <option value="">Vehicule type</option>
+                        <?php foreach($vehicleTypes as $type): ?>
+                            <option value="<?php echo htmlspecialchars($type['name']) ?>"><?php echo htmlspecialchars($type['name']) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <label>
                     <select>
                         <option value="">Energy type</option>
+                        <?php foreach($energyTypes as $energy): ?>
+                            <option value="<?php echo htmlspecialchars($energy) ?>"><?php echo htmlspecialchars($energy) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <label>
                     <select>
                         <option value="">Type of gear</option>
+                        <?php foreach($gearTypes as $gear): ?>
+                            <option value="<?php echo htmlspecialchars($gear) ?>"><?php echo htmlspecialchars($gear) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <button type="submit">Book now</button>
