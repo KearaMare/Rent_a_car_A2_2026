@@ -124,7 +124,7 @@ $fuels        = $vehicleModel->getFuels();
                     }
                     ?>
 
-                    <img src="<?= htmlspecialchars($webPath) ?>"
+                    <img class="imgVoiture" src="<?= htmlspecialchars($webPath) ?>"
                          alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
 
                     <!-- Marque, modèle et prix -->
