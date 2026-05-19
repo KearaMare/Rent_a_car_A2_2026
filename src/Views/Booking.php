@@ -26,8 +26,8 @@
     <div id="inlineCalendar"></div>
 
     <form action="" method="POST">
-        <input id="startDate" name="startDate" type="hidden">
-        <input id="endDate"   name="endDate"   type="hidden">
+        <input class="textinput" id="startDate" type="date" name="startDate">
+        <input class="textinput" id="endDate" type="date" name="endDate">
         <input class="textinput" type="email" placeholder="Email">
         <div class="label">
             <input type="radio" id="totalPriceRadio" />
