@@ -77,6 +77,6 @@ class HomeController
             $email
         );
 
-        echo "Réservation ajoutée";
+        echo "You reservation is confirmed";
     }
 }
