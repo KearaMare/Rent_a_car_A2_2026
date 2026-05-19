@@ -115,7 +115,7 @@ $fuels = $vehicleModel->getFuels();
 
                 <div class="divInfo">
 
-                    <img src="<?= htmlspecialchars($car['image_url']) ?>" alt="Photo du véhicule">
+                    <img class="imgVoiture" src="<?= htmlspecialchars($car['image_url']) ?>" alt="Photo du véhicule">
 
                     <!-- Marque, modèle et prix -->
                     <div>
