@@ -47,16 +47,7 @@ class VehicleModel
                 v.brand,
                 v.model,
                 v.price_per_day,
-                COALESCE(
-                    (
-                        SELECT image_url
-                        FROM vehicle_photo vp
-                        WHERE vp.vehicle_id = v.id
-                        ORDER BY vp.display_order ASC, vp.id ASC
-                        LIMIT 1
-                    ),
-                    v.image_url
-                ) AS image_url,
+                v.image_url,
                 v.fuel_type,
                 v.transmission,
                 v.air_conditioning,
@@ -125,10 +116,6 @@ class VehicleModel
         $stmt->execute(['vehicle_id' => $id]);
         $car['photos'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        if (!empty($car['photos'])) {
-            $car['image_url'] = $car['photos'][0]['image_url'];
-        }
-
         // Optionnel : équipements
         $sqlEquip = "
             SELECT e.name
@@ -174,5 +161,35 @@ class VehicleModel
         $stmt->execute(['id' => $id]);
 
         return $stmt->fetchColumn() > 0;
+    }
+
+    /**
+     * Retourne toutes les plages de dates réservées (confirmed ou pending)
+     * pour un véhicule donné, afin de les désactiver dans le calendrier.
+     */
+    public function getReservedDates(int $vehicleId): array
+    {
+        $sql = "
+            SELECT start_date, end_date
+            FROM reservation
+            WHERE vehicle_id = :vehicle_id
+              AND status IN ('pending', 'confirmed')
+              AND end_date >= CURDATE()
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['vehicle_id' => $vehicleId]);
+        $rows = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        // Retourne un tableau de ranges : [["from" => "2025-04-20", "to" => "2025-04-23"], ...]
+        $ranges = [];
+        foreach ($rows as $row) {
+            $ranges[] = [
+                'from' => $row['start_date'],
+                'to'   => $row['end_date'],
+            ];
+        }
+
+        return $ranges;
     }
 }

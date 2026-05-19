@@ -7,10 +7,15 @@
 <div class="grid">
     <div>
         <div>
-            <h2>BMW</h2>
-            <p><span>$25</span>/ day</p>
+            <h2><?php echo escape($vehicule['brand'] ?? 'BMW'); ?></h2>
+            <p><span>€<?php echo escape($vehicule['price_per_day'] ?? '25'); ?></span> / day</p>
         </div>
-        <img src="/assets/Img.svg" alt="voiture">
+        <?php
+            $imageUrl = isset($vehicule['photo_url'])
+                ? preg_replace('/^\.\//', '/', $vehicule['photo_url'])
+                : '/assets/Img.svg';
+        ?>
+        <img src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand'] ?? 'voiture'); ?>" width="100%">
         <div>
             <img src="/assets/test.svg" alt="">
             <img src="/assets/test.svg" alt="">
@@ -18,13 +23,16 @@
         </div>
     </div>
 
+    <div id="inlineCalendar"></div>
+
     <form action="" method="POST">
-        <input id="startDate" class="textinput" type="text" placeholder="Select a start Date">
-        <input id="endDate" class="textinput" type="text" placeholder="Select a return Date">
+        <input id="startDate" name="startDate" type="hidden">
+        <input id="endDate"   name="endDate"   type="hidden">
         <input class="textinput" type="email" placeholder="Email">
         <div class="label">
-            <input type="radio" id="Cruise_control" checked />
-            <label for="Cruise_control">Total price</label>
+            <input type="radio" id="totalPriceRadio" />
+            <label for="totalPriceRadio">Total price</label>
+            <span id="totalPriceDisplay" style="display:none; font-weight:bold; color:#5937e0;"></span>
         </div>
         <button type="submit"><a href="/">Book Now</a></button>
     </form>
@@ -40,15 +48,57 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/rangePlugin.js"></script>
 <script>
-    flatpickr("#startDate", {
-        minDate: "today",
-        dateFormat: "Y-m-d",
-        plugins: [new rangePlugin({ input: "#endDate" })]
+    document.addEventListener("DOMContentLoaded", function () {
+        const pricePerDay = <?php echo json_encode((float) ($vehicule['price_per_day'] ?? 25)); ?>;
+
+        function updateTotalPrice(selectedDates) {
+            const display = document.getElementById('totalPriceDisplay');
+            const radio   = document.getElementById('totalPriceRadio');
+
+            if (selectedDates.length < 2) {
+                display.textContent = '';
+                display.style.display = 'none';
+                radio.checked = false;
+                return;
+            }
+
+            const start = selectedDates[0];
+            const end   = selectedDates[1];
+            const days  = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+            const total = (days * pricePerDay).toFixed(2);
+
+            display.textContent = `€${total} (${days} day${days > 1 ? 's' : ''})`;
+            display.style.display = 'inline';
+            radio.checked = true;
+        }
+
+        // Plages de dates déjà réservées (venant du controller PHP)
+        const reservedRanges = <?php echo json_encode($reservedDates ?? []); ?>;
+
+        flatpickr("#inlineCalendar", {
+            inline: true,
+            mode: "range",
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            disableMobile: true,
+            // Désactive chaque date incluse dans une réservation existante
+            disable: reservedRanges.map(function(range) {
+                return { from: range.from, to: range.to };
+            }),
+            onChange: function(selectedDates, dateStr) {
+                if (selectedDates[0]) {
+                    document.getElementById('startDate').value = selectedDates[0].toISOString().split('T')[0];
+                }
+                if (selectedDates[1]) {
+                    document.getElementById('endDate').value = selectedDates[1].toISOString().split('T')[0];
+                }
+                updateTotalPrice(selectedDates);
+            }
+        });
     });
 </script>
 
 <?php
 $content = ob_get_clean();
-require VIEWS . 'layout.php';
+require VIEWS . 'Layout.php';
