@@ -112,9 +112,7 @@ $fuels        = $vehicleModel->getFuels();
                             $nameOnly = pathinfo($basename, PATHINFO_FILENAME);
                             $tryPaths = [
                                 'assets/' . $basename,
-                                'assets/' . $nameOnly . '.svg',
-                                'assets/' . $nameOnly . '.png',
-                                'assets/' . $nameOnly . '.jpg'
+                                'assets/' . $nameOnly . '.svg'
                             ];
                             foreach ($tryPaths as $p) {
                                 if (file_exists($publicPath . $p)) {
