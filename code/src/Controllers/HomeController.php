@@ -35,7 +35,8 @@ class HomeController
         $allVehicules = Vehicule::getAllVehicles();
         $vehicules = array_slice(
             array_filter($allVehicules, fn($v) => $v['id'] !== $vehicule['id']),
-            0, 6
+            0,
+            6
         );
 
         require VIEWS . 'App/detail.php';
@@ -55,5 +56,27 @@ class HomeController
         }
 
         require VIEWS . 'App/reservation.php';
+    }
+    public function reservationSubmit(int $slug)
+    {
+        $data = json_decode(file_get_contents("php://input"), true);
+
+        $startDate = $data["startDate"] ?? null;
+        $endDate = $data["endDate"] ?? null;
+        $email = $data["email"] ?? null;
+
+        if (!$startDate || !$endDate || !$email) {
+            echo "Champs manquants";
+            return;
+        }
+
+        \MVC\Models\Vehicule::setReservation(
+            (int)$slug,
+            $startDate,
+            $endDate,
+            $email
+        );
+
+        echo "Réservation ajoutée";
     }
 }
