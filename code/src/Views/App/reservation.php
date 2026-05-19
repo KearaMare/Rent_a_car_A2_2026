@@ -1,4 +1,25 @@
-<?php ob_start(); ?>
+<?php
+ob_start();
+
+require_once __DIR__ . "/../../Models/Vehicule.php";
+
+use MVC\Models\Vehicule;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $startDate = $_POST["startDate"] ?? null;
+    $endDate = $_POST["endDate"] ?? null;
+    $email = $_POST["email"] ?? null;
+
+    if (!$startDate || !$endDate || !$email) {
+        die("Champs manquants");
+    }
+
+    Vehicule::setReservation($startDate, $endDate, $email);
+
+    echo "You reservation is confirmed";
+}
+?>
 <link rel="stylesheet" href="/style/detail.css">
 <link rel="stylesheet" href="/style/reservation.css">
 
@@ -48,7 +69,7 @@
                     <span>Total price</span>
                     <span id="totalPriceDisplay" style="display:none; margin-left: 10px; font-weight: bold;"></span>
                 </div>
-                <button class="rent-btn">Book Now</button>
+                <button class="rent-btn" type="button" id="bookBtn">Book Now</button>
             </div>
         </section>
 
@@ -70,6 +91,11 @@
         const display = document.getElementById('totalPriceDisplay');
         const radio = document.getElementById('totalPriceRadio');
 
+        // Reset display if dates are not selected or invalid 
+        // Validate that both dates are selected
+        // Validate that return date is after start date 
+        // Calculate total price based on number of days and price per day
+
         if (!startDate || !returnDate) {
             display.textContent = '';
             display.style.display = 'none';
@@ -79,6 +105,8 @@
 
         const start = new Date(startDate);
         const end = new Date(returnDate);
+
+        // Validate that return date is after start date
 
         if (end <= start) {
             display.textContent = 'Return date must be after start date.';
@@ -90,6 +118,7 @@
         const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
         const total = (days * pricePerDay).toFixed(2);
 
+        // Display total price with correct pluralization
         display.textContent = `€${total} (${days} day${days > 1 ? 's' : ''})`;
         display.style.display = 'inline';
         radio.checked = true;
@@ -97,6 +126,30 @@
 
     document.getElementById('startDate').addEventListener('change', updateTotalPrice);
     document.getElementById('returnDate').addEventListener('change', updateTotalPrice);
+</script>
+<script>
+    document.getElementById("bookBtn").addEventListener("click", async function() {
+
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("returnDate").value;
+        const email = document.getElementById("email").value;
+
+        const response = await fetch(window.location.pathname, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                startDate: startDate,
+                endDate: endDate,
+                email: email
+            })
+        });
+
+        const result = await response.text();
+
+        alert(result);
+    });
 </script>
 
 <?php

@@ -184,4 +184,29 @@ class Vehicule
     {
         return ['automatique', 'manuelle'];
     }
+
+    public static function setReservation(
+        int $vehiculeId,
+        string $startDate,
+        string $endDate,
+        string $email
+    ) {
+        $pdo = self::getConnection();
+
+        $sql = "INSERT INTO reservation
+            (email, vehicule_id, start_date, end_date, status, total_price)
+            VALUES
+            (:email, :vehicule_id, :start_date, :end_date, :status, :total_price)";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            ':email' => $email,
+            ':vehicule_id' => $vehiculeId,
+            ':start_date' => $startDate,
+            ':end_date' => $endDate,
+            ':status' => 'pending',
+            ':total_price' => 0
+        ]);
+    }
 }
