@@ -14,7 +14,7 @@ $vehicleTypes = Vehicule::getVehicleTypes();
 $energyTypes = Vehicule::getEnergyTypes();
 $gearTypes = Vehicule::getGearTypes();
 
-$vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selectedGear, $selectedSort);
+$vehicules2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $selectedGear, $selectedSort);
 ?>
 <link rel="stylesheet" href="./style/vehicule.css">
 <link rel="stylesheet" href="./style/vehicules.css">
