@@ -77,6 +77,8 @@ class HomeController
             $email
         );
 
-        echo "You reservation is confirmed";
+        $this->sendReservationMail($email, $startDate, $endDate);
+
+        echo "Your reservation is confirmed";
     }
 }

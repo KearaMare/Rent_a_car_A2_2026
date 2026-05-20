@@ -209,4 +209,22 @@ class Vehicule
             ':total_price' => 0
         ]);
     }
+    public static function sendReservationMail($email, $startDate, $endDate)
+    {
+        $subject = "Reservation confirmée";
+
+        $message = "
+        Votre réservation est confirmée ✅
+
+        Début : $startDate
+        Fin : $endDate
+
+        Merci pour votre confiance !
+    ";
+
+        $headers = "From: no-reply@tonsite.com\r\n";
+        $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+
+        mail($email, $subject, $message, $headers);
+    }
 }

@@ -4,21 +4,6 @@ ob_start();
 require_once __DIR__ . "/../../Models/Vehicule.php";
 
 use MVC\Models\Vehicule;
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    $startDate = $_POST["startDate"] ?? null;
-    $endDate = $_POST["endDate"] ?? null;
-    $email = $_POST["email"] ?? null;
-
-    if (!$startDate || !$endDate || !$email) {
-        die("Champs manquants");
-    }
-
-    Vehicule::setReservation($startDate, $endDate, $email);
-
-    echo "You reservation is confirmed";
-}
 ?>
 <link rel="stylesheet" href="/style/detail.css">
 <link rel="stylesheet" href="/style/reservation.css">
