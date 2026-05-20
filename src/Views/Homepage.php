@@ -104,9 +104,9 @@ $fuels = $vehicleModel->getFuels();
 
     <!-- Grille des véhicules -->
     <article>
-        <hgroup>
+        <hgroup class="hgroupChoose">
             <h2>Choose the car that suits you</h2>
-            <p class="view">View all -></p>
+            <a href="/vehicles" class="view">View all <img src="/assets/arrow-right.svg" alt="arrow right"></a>
         </hgroup>
 
         <div class="divGridCar">

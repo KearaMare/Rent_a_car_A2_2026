@@ -66,6 +66,18 @@ button {
   margin-top: 2vh;
 }
 
+.divAllCheck {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.divCheck {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .flech {
   display: flex;
   align-items: center;

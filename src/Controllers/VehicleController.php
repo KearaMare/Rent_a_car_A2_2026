@@ -24,7 +24,7 @@ class VehicleController
         require SRC . 'config/database.php';
         $vehicleModel = new VehicleModel($pdo);
         if ($type === 'all' || $type === 'All') $type = null;
-        if ($fuel === 'all' || $fuel === 'All') $fuel = null;
+        if ($fuel  === 'all' || $fuel  === 'All') $fuel  = null;
         if ($transmission === 'all' || $transmission === 'All') $transmission = null;
         $cars         = $vehicleModel->getCarBySearch($type ? (int)$type : null, $fuel, $transmission);
         $vehicleTypes = $vehicleModel->getVehicleTypes();
