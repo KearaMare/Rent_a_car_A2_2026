@@ -1,5 +1,11 @@
 <?php
 ob_start();
+
+use MVC\Models\Vehicule;
+
+$vehicleTypes = Vehicule::getVehicleTypes();
+$energyTypes = Vehicule::getEnergyTypes();
+$gearTypes = Vehicule::getGearTypes();
 ?>
 <link rel="stylesheet" href="./style/homepage.css">
 <link rel="stylesheet" href="./style/vehicule.css">
@@ -14,18 +20,30 @@ ob_start();
             <h2>Book your car</h2>
             <form>
                 <label>
+                    <!-- Vehicle type -->
                     <select>
                         <option value="">Vehicule type</option>
+                        <?php foreach($vehicleTypes as $type): ?>
+                            <option value="<?php echo htmlspecialchars($type['name']) ?>"><?php echo htmlspecialchars($type['name']) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <label>
+                    <!-- Energy type -->
                     <select>
                         <option value="">Energy type</option>
+                        <?php foreach($energyTypes as $energy): ?>
+                            <option value="<?php echo htmlspecialchars($energy) ?>"><?php echo htmlspecialchars($energy) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <label>
+                    <!-- Gear type -->
                     <select>
                         <option value="">Type of gear</option>
+                        <?php foreach($gearTypes as $gear): ?>
+                            <option value="<?php echo htmlspecialchars($gear) ?>"><?php echo htmlspecialchars($gear) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </label>
                 <button type="submit">Book now</button>
@@ -56,6 +74,7 @@ ob_start();
         <a href="/vehicules">View All <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <section class="vehicule-section">
+        <!-- Vehicle cards -->
         <?php if (!empty($vehicules)): ?>
             <?php foreach ($vehicules as $vehicule): ?>
                 <div class="container">
