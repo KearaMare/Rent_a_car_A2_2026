@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS rentacar;
-USE rentacar;
-
 -- TABLE : Type de véhicule
 CREATE TABLE vehicule_type (
     id INT AUTO_INCREMENT PRIMARY KEY,

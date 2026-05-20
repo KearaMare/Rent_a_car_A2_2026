@@ -22,23 +22,22 @@ INSERT INTO vehicule (brand, model, year, price_per_day, doors, fuel_type, air_c
 ('Jeep', 'Wrangler', 2023, 80.00, 3, 'diesel', TRUE, 5, 'manuelle', 3),
 ('Mazda', 'CX-5', 2022, 55.00, 5, 'essence', TRUE, 5, 'automatique', 4),
 ('Ford', 'F-150', 2021, 75.00, 4, 'diesel', TRUE, 5, 'automatique', 5),
--- Remplacez la ligne de la BMW par celle-ci :
-('BMW', '4 Series Cabriolet', 2023, 95.00, 2, 'essence', TRUE, 4, 'automatique', 6),
+('BMW', '4 Series Cabriolet', 2023, 95.00 2, 'essence', TRUE, 4, 'automatique', 6),
 ('Hyundai', 'Tucson', 2022, 50.00, 5, 'hybride', TRUE, 5, 'automatique', 4),
 ('Mercedes', 'E-Class', 2023, 90.00,  4, 'diesel', TRUE, 5, 'automatique', 1),
 ('Volkswagen', 'Multivan', 2021, 70.00,  5, 'essence', TRUE, 7, 'automatique', 2);
 
 -- 📸 Vehicle Photos (1 per vehicle for now)
 INSERT INTO vehicule_photo (vehicule_id, image_url, display_order) VALUES
-(1, './images/Honda-Odyssey.png', 0),
-(2, './images/Toyota-Corolla.png', 0),
-(3, './images/Jeep-Wrangler.png', 0),
-(4, './images/Ford-F-150.png', 0),
-(5, './images/Mazda-CX-5.png', 0),
-(6, './images/Bmw-4-Series-Cabriolet.png', 0),
-(7, './images/Mercedes-E-Class.png', 0),
-(8, './images/Hyundai-Tucson.png', 0),
-(9, './images/Volksvagen-Multivan.png', 0);
+(1, 'images/toyota_corolla_1.jpg', 0),
+(2, 'images/honda_odyssey_1.jpg', 0),
+(3, 'images/jeep_wrangler_1.jpg', 0),
+(4, 'images/mazda_cx5_1.jpg', 0),
+(5, 'images/ford_f150_1.jpg', 0),
+(6, 'images/bmw_4series_cab_1.jpg', 0),
+(7, 'images/hyundai_tucson_1.jpg', 0),
+(8, 'images/mercedes_eclass_1.jpg', 0),
+(9, 'images/vw_multivan_1.jpg', 0);
 
 -- 🔧 Equipments per vehicle (some sample associations)
 INSERT INTO vehicule_equipment (vehicule_id, equipment_id) VALUES
