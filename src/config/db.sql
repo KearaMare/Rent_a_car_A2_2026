@@ -1,8 +1,8 @@
 -- =============================================
--- BASE DE DONNÉES CAR RENTAL (Version Corrigée)
+-- BASE DE DONNÉES CAR RENTAL 
 -- =============================================
 
-CREATE DATABASE IF NOT EXISTS `rentcar` 
+CREATE DATABASE IF NOT EXISTS `rentcar`
 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `rentcar`;
 
@@ -30,26 +30,25 @@ CREATE TABLE vehicle (
     seats TINYINT NOT NULL,
     transmission ENUM('manuelle', 'automatique') NOT NULL,
     vehicle_type_id INT NOT NULL,
-    
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    
-    FOREIGN KEY (vehicle_type_id) REFERENCES vehicle_type(id) 
+    FOREIGN KEY (vehicle_type_id) REFERENCES vehicle_type(id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
 -- 3. PHOTOS DES VÉHICULES
 -- =============================================
-CREATE TABLE IF NOT EXISTS `vehicle_photo` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `vehicle_id` int NOT NULL,
-  `image_url` varchar(255) NOT NULL,
-  `display_order` int NOT NULL DEFAULT '0',
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `vehicle_id` (`vehicle_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+CREATE TABLE vehicle_photo (
+    id INT NOT NULL AUTO_INCREMENT,
+    vehicle_id INT NOT NULL,
+    image_url VARCHAR(255) NOT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY vehicle_id (vehicle_id),
+    FOREIGN KEY (vehicle_id) REFERENCES vehicle(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
 -- 4. UTILISATEURS
@@ -78,13 +77,12 @@ CREATE TABLE reservation (
     status ENUM('pending', 'confirmed', 'cancelled', 'completed') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (vehicle_id) REFERENCES vehicle(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
--- 6. ÉQUIPEMENTS (tu les avais, on les garde)
+-- 6. ÉQUIPEMENTS
 -- =============================================
 CREATE TABLE equipment (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -100,55 +98,65 @@ CREATE TABLE vehicle_equipment (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
--- DONNÉES DE TEST
+-- DONNÉES
 -- =============================================
 
--- Types de véhicules
-INSERT INTO vehicle_type (name) VALUES 
+INSERT INTO vehicle_type (name) VALUES
 ('Sedan'), ('Minivan'), ('SUV'), ('Crossover'), ('Pickup'), ('Cabriolet');
 
--- Équipements
-INSERT INTO equipment (name) VALUES 
-('GPS'), ('Bluetooth'), ('Sièges chauffants'), 
+INSERT INTO equipment (name) VALUES
+('GPS'), ('Bluetooth'), ('Sièges chauffants'),
 ('Caméra de recul'), ('Toit ouvrant');
 
--- Utilisateurs (pour les réservations)
 INSERT INTO users (name, email, password, is_admin) VALUES
-('Alice Dupont', 'alice@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0), -- password = password
-('Bob Martin', 'bob@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0);
+('Alice Dupont', 'alice@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0),
+('Bob Martin',   'bob@example.com',   '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0);
 
--- Véhicules (corrigé)
+-- vehicle.image_url = image _1 (principale)
 INSERT INTO vehicle (brand, model, year, price_per_day, doors, fuel_type, air_conditioning, seats, transmission, vehicle_type_id, image_url) VALUES
-('Toyota', 'Corolla', 2021, 40.00, 4, 'essence', TRUE, 5, 'automatique', 1, 'assets/toyota_corolla_1.jpg'),
-('Honda', 'Odyssey', 2022, 65.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'assets/honda_odyssey_1.jpg'),
-('Jeep', 'Wrangler', 2023, 80.00, 3, 'diesel', TRUE, 5, 'manuelle', 3, 'assets/jeep_wrangler_1.jpg'),
-('Mazda', 'CX-5', 2022, 55.00, 5, 'essence', TRUE, 5, 'automatique', 4, 'assets/mazda_cx5_1.jpg'),
-('Ford', 'F-150', 2021, 75.00, 4, 'diesel', TRUE, 5, 'automatique', 5, 'assets/ford_f150_1.jpg'),
-('BMW', '4 Series Cabriolet', 2023, 95.00, 2, 'essence', TRUE, 4, 'automatique', 6, 'assets/bmw_4series_cab_1.jpg'),
-('Hyundai', 'Tucson', 2022, 50.00, 5, 'hybride', TRUE, 5, 'automatique', 4, 'assets/hyundai_tucson_1.jpg'),
-('Mercedes', 'E-Class', 2023, 90.00, 4, 'diesel', TRUE, 5, 'automatique', 1, 'assets/mercedes_eclass_1.jpg'),
-('Volkswagen', 'Multivan', 2021, 70.00, 5, 'essence', TRUE, 7, 'automatique', 2, 'assets/vw_multivan_1.jpg');
+('Toyota',     'Corolla',           2021, 40.00, 4, 'essence',    TRUE, 5, 'automatique', 1, 'assets/toyota_corolla_1.svg'),
+('Honda',      'Odyssey',           2022, 65.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/honda_odyssey_1.svg'),
+('Jeep',       'Wrangler',          2023, 80.00, 3, 'diesel',     TRUE, 5, 'manuelle',    3, 'assets/jeep_wrangler_1.svg'),
+('Mazda',      'CX-5',              2022, 55.00, 5, 'essence',    TRUE, 5, 'automatique', 4, 'assets/mazda_cx5_1.svg'),
+('Ford',       'F-150',             2021, 75.00, 4, 'diesel',     TRUE, 5, 'automatique', 5, 'assets/ford_f150_1.svg'),
+('BMW',        '4 Series Cabriolet',2023, 95.00, 2, 'essence',    TRUE, 4, 'automatique', 6, 'assets/bmw_4series_cab_1.svg'),
+('Hyundai',    'Tucson',            2022, 50.00, 5, 'hybride',    TRUE, 5, 'automatique', 4, 'assets/hyundai_tucson_1.svg'),
+('Mercedes',   'E-Class',           2023, 90.00, 4, 'diesel',     TRUE, 5, 'automatique', 1, 'assets/mercedes_eclass_1.svg'),
+('Volkswagen', 'Multivan',          2021, 70.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/vw_multivan_1.svg');
 
--- Photos
-INSERT INTO `vehicle_photo` (`id`, `vehicle_id`, `image_url`, `display_order`, `created_at`) VALUES
-(1, 1, 'assets/toyota_corolla_1.svg', 0, '2026-05-12 07:25:37'),
-(2, 2, 'assets/honda_odyssey_1.svg', 0, '2026-05-12 07:25:37'),
-(3, 3, 'assets/jeep_wrangler_1.svg', 0, '2026-05-12 07:25:37'),
-(4, 4, 'assets/mazda_cx5_1.svg', 0, '2026-05-12 07:25:37'),
-(5, 5, 'assets/ford_f150_1.svg', 0, '2026-05-12 07:25:37'),
-(6, 6, 'assets/bmw_4series_cab_1.svg', 0, '2026-05-12 07:25:37'),
-(7, 7, 'assets/hyundai_tucson_1.svg', 0, '2026-05-12 07:25:37'),
-(8, 8, 'assets/imgmercedes_eclass_1.svg', 0, '2026-05-12 07:25:37'),
-(9, 9, 'assets/vw_multivan_1.svg', 0, '2026-05-12 07:25:37');
+-- vehicle_photo : _2 et _3 par véhicule (miniatures)
+INSERT INTO vehicle_photo (vehicle_id, image_url, display_order) VALUES
+(1, 'assets/toyota_corolla_2.svg',   1),
+(1, 'assets/toyota_corolla_3.svg',   2),
+(2, 'assets/honda_odyssey_2.svg',    1),
+(2, 'assets/honda_odyssey_3.svg',    2),
+(3, 'assets/jeep_wrangler_2.svg',    1),
+(3, 'assets/jeep_wrangler_3.svg',    2),
+(4, 'assets/mazda_cx5_2.svg',        1),
+(4, 'assets/mazda_cx5_3.svg',        2),
+(5, 'assets/ford_f150_2.svg',        1),
+(5, 'assets/ford_f150_3.svg',        2),
+(6, 'assets/bmw_4series_cab_2.svg',  1),
+(6, 'assets/bmw_4series_cab_3.svg',  2),
+(7, 'assets/hyundai_tucson_2.svg',   1),
+(7, 'assets/hyundai_tucson_3.svg',   2),
+(8, 'assets/mercedes_eclass_2.svg',  1),
+(8, 'assets/mercedes_eclass_3.svg',  2),
+(9, 'assets/vw_multivan_2.svg',      1),
+(9, 'assets/vw_multivan_3.svg',      2);
 
-
--- Associations équipements
 INSERT INTO vehicle_equipment (vehicle_id, equipment_id) VALUES
-(1,1),(1,2),(2,1),(2,4),(3,2),(3,3),(4,1),(4,5),
-(5,3),(5,4),(6,1),(6,5),(7,2),(7,3),(8,1),(8,4),(8,5),(9,1),(9,2),(9,3);
+(1,1),(1,2),
+(2,1),(2,4),
+(3,2),(3,3),
+(4,1),(4,5),
+(5,3),(5,4),
+(6,1),(6,5),
+(7,2),(7,3),
+(8,1),(8,4),(8,5),
+(9,1),(9,2),(9,3);
 
--- Réservations (adaptées avec user_id)
 INSERT INTO reservation (user_id, vehicle_id, start_date, end_date, total_price, status) VALUES
-(1, 1, '2025-04-20', '2025-04-23', 120.00, 'confirmed'),
-(2, 1, '2025-05-10', '2025-05-13', 120.00, 'pending'),
-(1, 2, '2025-04-25', '2025-04-30', 325.00, 'confirmed');
+(1, 1, '2026-06-01', '2026-06-04', 120.00, 'confirmed'),
+(2, 1, '2026-06-10', '2026-06-13', 120.00, 'pending'),
+(1, 2, '2026-06-05', '2026-06-10', 325.00, 'confirmed');

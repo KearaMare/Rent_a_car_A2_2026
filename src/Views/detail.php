@@ -1,18 +1,23 @@
 <?php
 ob_start();
 require SRC . 'config/database.php';
-
 $vehicleModel = new App\Models\VehicleModel($pdo);
-
-$car = $vehicleModel->getFullCar((int)$id);
+$car       = $vehicleModel->getFullCar((int)$id);
 $otherCars = $vehicleModel->getAllCars();
+
+// Image principale (vehicle.image_url)
+$mainImage = '/' . ltrim($car['image_url'] ?? '', '/');
+// 2 miniatures (vehicle_photo)
+$thumbs = array_slice($car['photos'] ?? [], 0, 2);
 ?>
 
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/detail.css">
+<style>
+.active-thumb { filter: none !important; opacity: 1 !important; outline: 2px solid #5937e0; }
+</style>
 
 <section class="detail-section">
-<!-- information sur la voiture -->
     <div class="P1">
         <div>
             <div>
@@ -20,97 +25,78 @@ $otherCars = $vehicleModel->getAllCars();
                     <h1><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h1>
                     <p><span class="prix-big">$<?= number_format($car['price_per_day'], 0) ?></span> / day</p>
                 </div>
-                <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" 
-                     alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>" 
+                <!-- Grande image principale -->
+                <img id="mainCarImg"
+                     src="<?= htmlspecialchars($mainImage) ?>"
+                     alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>"
                      class="main-image">
             </div>
 
-            <!-- Galerie miniatures -->
+            <!-- Miniatures : 1ère = image principale, 2e et 3e = vehicle_photo -->
             <div class="thumbnails">
-                <?php if (!empty($car['photos'])): ?>
-                    <?php foreach ($car['photos'] as $photo): ?>
-                        <img src="<?= htmlspecialchars('/' . ltrim($photo['image_url'], '/')) ?>" 
-                             alt="Photo <?= htmlspecialchars($car['brand']) ?>" 
-                             class="thumbnail">
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
-                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
-                    <img src="<?= htmlspecialchars('/' . ltrim($car['image_url'], '/')) ?>" alt="" class="thumbnail">
-                <?php endif; ?>
+                <img src="<?= htmlspecialchars($mainImage) ?>"
+                     alt="principal"
+                     class="thumbnail active-thumb"
+                     onclick="switchImg(this, '<?= htmlspecialchars($mainImage) ?>')">
+                <?php foreach ($thumbs as $photo): ?>
+                    <?php $thumbUrl = '/' . ltrim($photo['image_url'], '/'); ?>
+                    <img src="<?= htmlspecialchars($thumbUrl) ?>"
+                         alt="photo"
+                         class="thumbnail"
+                         onclick="switchImg(this, '<?= htmlspecialchars($thumbUrl) ?>')">
+                <?php endforeach; ?>
             </div>
         </div>
 
         <div class="specif">
             <h2>Technical Specification</h2>
-            
             <div class="grid">
                 <div class="categori">
                     <img src="/assets/gear.svg" alt="">
-                    <div>
-                        <p>Gear Box</p>
-                        <p><?= htmlspecialchars(ucfirst($car['transmission'])) ?></p>
-                    </div>
+                    <div><p>Gear Box</p><p><?= htmlspecialchars(ucfirst($car['transmission'])) ?></p></div>
                 </div>
                 <div class="categori">
                     <img src="/assets/energy.svg" alt="">
-                    <div>
-                        <p>Energy type</p>
-                        <p><?= htmlspecialchars(ucfirst($car['fuel_type'])) ?></p>
-                    </div>
+                    <div><p>Energy type</p><p><?= htmlspecialchars(ucfirst($car['fuel_type'])) ?></p></div>
                 </div>
                 <div class="categori">
                     <img src="/assets/car-type.svg" alt="">
-                    <div>
-                        <p>Type</p>
-                        <p><?= htmlspecialchars($car['vehicle_type_name']) ?></p>
-                    </div>
+                    <div><p>Type</p><p><?= htmlspecialchars($car['vehicle_type_name']) ?></p></div>
                 </div>
                 <div class="categori">
                     <img src="/assets/doors.svg" alt="">
-                    <div>
-                        <p>Doors</p>
-                        <p><?= htmlspecialchars($car['doors']) ?></p>
-                    </div>
+                    <div><p>Doors</p><p><?= htmlspecialchars($car['doors']) ?></p></div>
                 </div>
                 <div class="categori">
                     <img src="/assets/glacon.svg" alt="">
-                    <div>
-                        <p>Air Conditioner</p>
-                        <p><?= $car['air_conditioning'] ? 'Yes' : 'No' ?></p>
-                    </div>
+                    <div><p>Air Conditioner</p><p><?= $car['air_conditioning'] ? 'Yes' : 'No' ?></p></div>
                 </div>
                 <div class="categori">
                     <img src="/assets/seats.svg" alt="">
-                    <div>
-                        <p>Seats</p>
-                        <p><?= htmlspecialchars($car['seats']) ?></p>
-                    </div>
+                    <div><p>Seats</p><p><?= htmlspecialchars($car['seats']) ?></p></div>
                 </div>
             </div>
 
             <button>
-                <!-- redirect vers la page de booking -->
                 <a class="aBooking" href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
             </button>
 
             <div>
-                <!-- liste des équipements -->
                 <p class="equip">Car Equipment</p>
                 <div class="flex">
                     <?php if (!empty($car['equipments'])): ?>
                         <?php foreach (array_chunk($car['equipments'], 3) as $chunk): ?>
-                            <div>
+                            <div class="divAllCheck">
                                 <?php foreach ($chunk as $equip): ?>
-                                    <div>
-                                        <input type="checkbox" checked disabled>
+                                    <div class="divCheck">
+                                        <img src="/assets/checkbox.svg" alt="checkbox">
                                         <label><?= htmlspecialchars($equip) ?></label>
                                     </div>
                                 <?php endforeach; ?>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <p>Aucun équipement disponible.</p>
+                        <p>Aucun equipement disponible.</p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -121,23 +107,19 @@ $otherCars = $vehicleModel->getAllCars();
     <div class="P2">
         <div class="other">
             <h2>Other cars you may like</h2>
-            <a href="/vehicles" class="flech">
-                View All 
-                <img src="/assets/arrow-right.svg" alt="">
-            </a>
+            <a href="/vehicles" class="flech">View All <img src="/assets/arrow-right.svg" alt=""></a>
         </div>
-
         <div class="grid">
-            <!-- liste des autres voitures -->
-            <?php 
+            <?php
             $count = 0;
-            foreach ($otherCars as $other): 
+            foreach ($otherCars as $other):
                 if ((int)$other['id'] === (int)$car['id']) continue;
                 if ($count >= 4) break;
                 $count++;
+                $otherImg = '/' . ltrim($other['image_url'] ?? '', '/');
             ?>
                 <div class="categori centre">
-                    <img src="<?= htmlspecialchars('/' . ltrim($other['image_url'], '/')) ?>" alt="<?= htmlspecialchars($other['brand'] . ' ' . $other['model']) ?>" class="voiture">
+                    <img src="<?= htmlspecialchars($otherImg) ?>" alt="<?= htmlspecialchars($other['brand'] . ' ' . $other['model']) ?>" class="voiture">
                     <div class="group">
                         <hgroup>
                             <h3><?= htmlspecialchars($other['brand']) ?> <?= htmlspecialchars($other['model']) ?></h3>
@@ -169,8 +151,17 @@ $otherCars = $vehicleModel->getAllCars();
             <?php endforeach; ?>
         </div>
     </div>
-
 </section>
+
+<script>
+function switchImg(thumb, url) {
+    document.getElementById('mainCarImg').src = url;
+    document.querySelectorAll('.thumbnail').forEach(function(t) {
+        t.classList.remove('active-thumb');
+    });
+    thumb.classList.add('active-thumb');
+}
+</script>
 
 <?php
 $content = ob_get_clean();

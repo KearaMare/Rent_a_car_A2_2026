@@ -13,6 +13,6 @@ $router->get('/vehicles', "VehicleController@vehicles");
 $router->get('/vehicles/:type/:fuel/:transmission', "VehicleController@vehicles");
 $router->get('/detail/:id', "VehicleController@detail");
 $router->get('/booking/:id', "VehicleController@booking");
-
+$router->post('/booking/:id', "VehicleController@bookingStore");
 
 $router->run();
