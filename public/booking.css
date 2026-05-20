@@ -38,7 +38,7 @@ span {
 }
 
 .booking-thumbnails .thumbnail {
-  width: 40%;
+  width: calc((100% - 2rem) / 3);
   border-radius: 14px;
   filter: blur(2px);
   opacity: 0.85;
