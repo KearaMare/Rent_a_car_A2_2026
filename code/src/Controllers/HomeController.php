@@ -77,7 +77,7 @@ class HomeController
             $email
         );
 
-        $this->sendReservationMail($email, $startDate, $endDate);
+        Vehicule::sendReservationMail($email, $startDate, $endDate);
 
         echo "Your reservation is confirmed";
     }
