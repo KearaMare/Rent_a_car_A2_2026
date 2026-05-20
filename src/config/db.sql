@@ -114,36 +114,36 @@ INSERT INTO users (name, email, password, is_admin) VALUES
 
 -- vehicle.image_url = image _1 (principale)
 INSERT INTO vehicle (brand, model, year, price_per_day, doors, fuel_type, air_conditioning, seats, transmission, vehicle_type_id, image_url) VALUES
-('Toyota',     'Corolla',           2021, 40.00, 4, 'essence',    TRUE, 5, 'automatique', 1, 'assets/toyota_corolla_1.svg'),
-('Honda',      'Odyssey',           2022, 65.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/honda_odyssey_1.svg'),
-('Jeep',       'Wrangler',          2023, 80.00, 3, 'diesel',     TRUE, 5, 'manuelle',    3, 'assets/jeep_wrangler_1.svg'),
-('Mazda',      'CX-5',              2022, 55.00, 5, 'essence',    TRUE, 5, 'automatique', 4, 'assets/mazda_cx5_1.svg'),
-('Ford',       'F-150',             2021, 75.00, 4, 'diesel',     TRUE, 5, 'automatique', 5, 'assets/ford_f150_1.svg'),
-('BMW',        '4 Series Cabriolet',2023, 95.00, 2, 'essence',    TRUE, 4, 'automatique', 6, 'assets/bmw_4series_cab_1.svg'),
-('Hyundai',    'Tucson',            2022, 50.00, 5, 'hybride',    TRUE, 5, 'automatique', 4, 'assets/hyundai_tucson_1.svg'),
-('Mercedes',   'E-Class',           2023, 90.00, 4, 'diesel',     TRUE, 5, 'automatique', 1, 'assets/mercedes_eclass_1.svg'),
-('Volkswagen', 'Multivan',          2021, 70.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/vw_multivan_1.svg');
+('Toyota',     'Corolla',           2021, 40.00, 4, 'essence',    TRUE, 5, 'automatique', 1, 'assets/toyota_corolla_1.webp'),
+('Honda',      'Odyssey',           2022, 65.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/honda_odyssey_1.webp'),
+('Jeep',       'Wrangler',          2023, 80.00, 3, 'diesel',     TRUE, 5, 'manuelle',    3, 'assets/jeep_wrangler_1.webp'),
+('Mazda',      'CX-5',              2022, 55.00, 5, 'essence',    TRUE, 5, 'automatique', 4, 'assets/mazda_cx5_1.webp'),
+('Ford',       'F-150',             2021, 75.00, 4, 'diesel',     TRUE, 5, 'automatique', 5, 'assets/ford_f150_1.webp'),
+('BMW',        '4 Series Cabriolet',2023, 95.00, 2, 'essence',    TRUE, 4, 'automatique', 6, 'assets/bmw_4series_cab_1.webp'),
+('Hyundai',    'Tucson',            2022, 50.00, 5, 'hybride',    TRUE, 5, 'automatique', 4, 'assets/hyundai_tucson_1.webp'),
+('Mercedes',   'E-Class',           2023, 90.00, 4, 'diesel',     TRUE, 5, 'automatique', 1, 'assets/mercedes_eclass_1.webp'),
+('Volkswagen', 'Multivan',          2021, 70.00, 5, 'essence',    TRUE, 7, 'automatique', 2, 'assets/vw_multivan_1.webp');
 
 -- vehicle_photo : _2 et _3 par véhicule (miniatures)
 INSERT INTO vehicle_photo (vehicle_id, image_url, display_order) VALUES
-(1, 'assets/toyota_corolla_2.svg',   1),
-(1, 'assets/toyota_corolla_3.svg',   2),
-(2, 'assets/honda_odyssey_2.svg',    1),
-(2, 'assets/honda_odyssey_3.svg',    2),
-(3, 'assets/jeep_wrangler_2.svg',    1),
-(3, 'assets/jeep_wrangler_3.svg',    2),
-(4, 'assets/mazda_cx5_2.svg',        1),
-(4, 'assets/mazda_cx5_3.svg',        2),
-(5, 'assets/ford_f150_2.svg',        1),
-(5, 'assets/ford_f150_3.svg',        2),
-(6, 'assets/bmw_4series_cab_2.svg',  1),
-(6, 'assets/bmw_4series_cab_3.svg',  2),
-(7, 'assets/hyundai_tucson_2.svg',   1),
-(7, 'assets/hyundai_tucson_3.svg',   2),
-(8, 'assets/mercedes_eclass_2.svg',  1),
-(8, 'assets/mercedes_eclass_3.svg',  2),
-(9, 'assets/vw_multivan_2.svg',      1),
-(9, 'assets/vw_multivan_3.svg',      2);
+(1, 'assets/toyota_corolla_2.webp',   1),
+(1, 'assets/toyota_corolla_3.webp',   2),
+(2, 'assets/honda_odyssey_2.webp',    1),
+(2, 'assets/honda_odyssey_3.webp',    2),
+(3, 'assets/jeep_wrangler_2.webp',    1),
+(3, 'assets/jeep_wrangler_3.webp',    2),
+(4, 'assets/mazda_cx5_2.webp',        1),
+(4, 'assets/mazda_cx5_3.webp',        2),
+(5, 'assets/ford_f150_2.webp',        1),
+(5, 'assets/ford_f150_3.webp',        2),
+(6, 'assets/bmw_4series_cab_2.webp',  1),
+(6, 'assets/bmw_4series_cab_3.webp',  2),
+(7, 'assets/hyundai_tucson_2.webp',   1),
+(7, 'assets/hyundai_tucson_3.webp',   2),
+(8, 'assets/mercedes_eclass_2.webp',  1),
+(8, 'assets/mercedes_eclass_3.webp',  2),
+(9, 'assets/vw_multivan_2.webp',      1),
+(9, 'assets/vw_multivan_3.webp',      2);
 
 INSERT INTO vehicle_equipment (vehicle_id, equipment_id) VALUES
 (1,1),(1,2),
