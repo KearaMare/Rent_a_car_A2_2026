@@ -2,13 +2,10 @@
 ob_start();
 
 use MVC\Models\Vehicule;
-<<<<<<< HEAD
 
 require_once __DIR__ . '/../../Models/Vehicule.php';
 
 $vehiculeId = isset($vehicule['id']) ? (int) $vehicule['id'] : 0;
-=======
->>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
 ?>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="/style/detail.css">
