@@ -12,6 +12,7 @@ use MVC\Models\Vehicule;
     <h1>Reservation</h1>
     <article class="a">
         <section class="sec1">
+            <!-- Vehicle Image -->
             <?php if (!empty($vehicule)): ?>
                 <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
 
@@ -68,6 +69,7 @@ use MVC\Models\Vehicule;
 </main>
 
 <script>
+    // JavaScript pour calculer et afficher le prix total de la réservation
     const pricePerDay = <?php echo json_encode((float) ($vehicule['price_per_day'] ?? 0)); ?>;
 
     function updateTotalPrice() {

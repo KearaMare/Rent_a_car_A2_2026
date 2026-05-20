@@ -14,12 +14,14 @@
 
         <div class="vehicle-layout">
             <div class="vehicle-gallery">
+                <!-- Main image -->
                 <?php if (!empty($vehicule['photo_url'])): ?>
                     <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
                     <div class="main-image-wrap">
                         <img class="main-image" src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
                     </div>
 
+                    <!-- Thumbnail images -->
                     <div class="thumbs">
                         <img class="thumb active" src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
                         <img class="thumb" src="<?php echo escape($imageUrl); ?>" alt="<?php echo escape($vehicule['brand']); ?>">
@@ -31,6 +33,7 @@
             <aside class="vehicle-sidebar">
                 <h2>Technical Specification</h2>
 
+                <!-- Specification cards -->
                 <div class="spec-grid">
                     <div class="spec-card">
                         <span class="spec-label">Type</span>
@@ -77,6 +80,7 @@
         <h2>Other cars</h2>
         <a href="/vehicules">View All <i class="fa-solid fa-arrow-right"></i></a>
     </div>
+    <!-- Other Vehicles Section -->
     <section class="vehicule-section">
         <?php if (!empty($vehicules)): ?>
             <?php foreach ($vehicules as $v): ?>
@@ -112,6 +116,7 @@
 </main>
 
 <script>
+    // JavaScript pour la galerie d'images
     (() => {
         const main = document.querySelector('.main-image');
         const thumbs = document.querySelectorAll('.thumb');

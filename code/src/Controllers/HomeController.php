@@ -14,6 +14,7 @@ class HomeController
         require VIEWS . 'App/homepage.php';
     }
 
+
     public function vehiculePage($sort = null)
     {
         // If sort is provided via route, set it in GET for the view
@@ -23,6 +24,7 @@ class HomeController
         require VIEWS . 'App/vehicule.php';
     }
 
+    
     public function detailPage(string $slug)
     {
         $vehicule = Vehicule::getVehicleById((int) $slug);
@@ -42,6 +44,7 @@ class HomeController
         require VIEWS . 'App/detail.php';
     }
 
+    // Affiche la page de réservation pour un véhicule spécifique
     public function reservationPage(string $slug = null)
     {
         $vehicule = null;
@@ -57,6 +60,8 @@ class HomeController
 
         require VIEWS . 'App/reservation.php';
     }
+
+    // Traite la soumission de la réservation pour un véhicule spécifique
     public function reservationSubmit(int $slug)
     {
         $data = json_decode(file_get_contents("php://input"), true);

@@ -20,6 +20,7 @@ $gearTypes = Vehicule::getGearTypes();
             <h2>Book your car</h2>
             <form>
                 <label>
+                    <!-- Vehicle type -->
                     <select>
                         <option value="">Vehicule type</option>
                         <?php foreach($vehicleTypes as $type): ?>
@@ -28,6 +29,7 @@ $gearTypes = Vehicule::getGearTypes();
                     </select>
                 </label>
                 <label>
+                    <!-- Energy type -->
                     <select>
                         <option value="">Energy type</option>
                         <?php foreach($energyTypes as $energy): ?>
@@ -36,6 +38,7 @@ $gearTypes = Vehicule::getGearTypes();
                     </select>
                 </label>
                 <label>
+                    <!-- Gear type -->
                     <select>
                         <option value="">Type of gear</option>
                         <?php foreach($gearTypes as $gear): ?>
@@ -71,6 +74,7 @@ $gearTypes = Vehicule::getGearTypes();
         <a href="/vehicules">View All <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <section class="vehicule-section">
+        <!-- Vehicle cards -->
         <?php if (!empty($vehicules)): ?>
             <?php foreach ($vehicules as $vehicule): ?>
                 <div class="container">

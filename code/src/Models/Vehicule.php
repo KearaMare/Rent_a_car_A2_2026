@@ -6,7 +6,8 @@ use \PDO;
 
 class Vehicule
 {
-    private static function getConnection(): PDO
+    // Méthode pour obtenir une connexion PDO
+private static function getConnection(): PDO
     {
         return new PDO(
             'mysql:host=' . HOST . ';dbname=' . DATABASE,
@@ -16,6 +17,7 @@ class Vehicule
         );
     }
 
+    // Récupère tous les véhicules avec leurs types et photos
     public static function getAllVehicles(): array
     {
         try {
@@ -33,6 +35,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehiclesByType($typeId)
     {
         try {
@@ -51,6 +54,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type d'énergie
     public static function getVehiclesByEnergy($energy)
     {
         try {
@@ -69,6 +73,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type de transmission
     public static function getVehiclesByGear($gear)
     {
         try {
@@ -87,6 +92,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehicleById(int $id): array|false
     {
         try {
@@ -105,6 +111,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules filtrés par type, énergie, transmission et triés
     public static function getFilteredVehicles($typeId = null, $energy = null, $gear = null, $sort = null)
     {
         try {
@@ -163,6 +170,7 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types de véhicules
     public static function getVehicleTypes()
     {
         try {
@@ -175,16 +183,19 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types d'énergie
     public static function getEnergyTypes()
     {
         return ['essence', 'diesel', 'électrique', 'hybride'];
     }
 
+    // Récupère tous les types de transmission
     public static function getGearTypes()
     {
         return ['automatique', 'manuelle'];
     }
 
+    // Enregistre une réservation dans la base de données
     public static function setReservation(
         int $vehiculeId,
         string $startDate,
@@ -209,6 +220,8 @@ class Vehicule
             ':total_price' => 0
         ]);
     }
+
+    // Envoie un email de confirmation de réservation
     public static function sendReservationMail($email, $startDate, $endDate)
     {
         $subject = "Reservation confirmée";
