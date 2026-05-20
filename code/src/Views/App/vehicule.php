@@ -105,7 +105,7 @@ $vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $sele
         </div>
 
     </section>
-   </main>
+</main>
 
 </main>
 
@@ -128,7 +128,6 @@ $vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $sele
                 const clickName = button.name;
                 const clickValue = button.value;
 
-                // preserve current filter state, then set the clicked button value
                 preserveFields.forEach(name => {
                     const existing = form.querySelector('input[name="' + name + '"]');
                     if (existing) {

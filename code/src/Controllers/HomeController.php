@@ -42,7 +42,7 @@ class HomeController
         require VIEWS . 'App/detail.php';
     }
 
-    public function reservationPage(string $slug = null)
+    public function reservationPage(?string $slug = null)
     {
         $vehicule = null;
 
@@ -65,18 +65,35 @@ class HomeController
         $endDate = $data["endDate"] ?? null;
         $email = $data["email"] ?? null;
 
+        header('Content-Type: text/plain; charset=utf-8');
+
         if (!$startDate || !$endDate || !$email) {
+            http_response_code(400);
             echo "Champs manquants";
-            return;
+            exit;
         }
 
-        \MVC\Models\Vehicule::setReservation(
+        if (!\MVC\Models\Vehicule::isAvailable((int)$slug, $startDate, $endDate)) {
+            http_response_code(409);
+            echo "Le véhicule n'est pas disponible pour ces dates.";
+            exit;
+        }
+
+        $success = \MVC\Models\Vehicule::setReservation(
             (int)$slug,
             $startDate,
             $endDate,
             $email
         );
 
-        echo "You reservation is confirmed";
+        if (!$success) {
+            http_response_code(500);
+            echo "Impossible de créer la réservation.";
+            exit;
+        }
+
+        http_response_code(200);
+        echo "Reservation confirmed";
+        exit;
     }
 }

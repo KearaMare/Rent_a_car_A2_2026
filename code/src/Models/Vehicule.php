@@ -105,6 +105,87 @@ class Vehicule
         }
     }
 
+    public static function getVehiculeById(int $id): ?array
+    {
+        $record = self::getVehicleById($id);
+        return $record === false ? null : $record;
+    }
+
+    public static function getReservedDates(int $vehiculeId): array
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare(
+                "SELECT start_date, end_date FROM reservation WHERE vehicule_id = :vehicule_id AND end_date >= CURDATE()"
+            );
+            $query->execute([':vehicule_id' => $vehiculeId]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function isAvailable(int $vehiculeId, string $startDate, string $endDate): bool
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare(
+                "SELECT COUNT(*) FROM reservation WHERE vehicule_id = :vehicule_id AND start_date <= :end_date AND end_date >= :start_date"
+            );
+            $query->execute([
+                ':vehicule_id' => $vehiculeId,
+                ':start_date' => $startDate,
+                ':end_date' => $endDate,
+            ]);
+
+            return (int) $query->fetchColumn() === 0;
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function setReservation(
+        int $vehiculeId,
+        string $startDate,
+        string $endDate,
+        string $email
+    ) {
+        if (!self::isAvailable($vehiculeId, $startDate, $endDate)) {
+            return false;
+        }
+
+        $vehicule = self::getVehicleById($vehiculeId);
+        if (!$vehicule) {
+            return false;
+        }
+
+        $start = new \DateTime($startDate);
+        $end = new \DateTime($endDate);
+        $days = (int) $start->diff($end)->format('%a');
+        if ($days <= 0) {
+            return false;
+        }
+
+        $totalPrice = $days * (float) $vehicule['price_per_day'];
+
+        $pdo = self::getConnection();
+        $sql = "INSERT INTO reservation
+            (email, vehicule_id, start_date, end_date, status, total_price)
+            VALUES
+            (:email, :vehicule_id, :start_date, :end_date, :status, :total_price)";
+
+        $stmt = $pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':email' => $email,
+            ':vehicule_id' => $vehiculeId,
+            ':start_date' => $startDate,
+            ':end_date' => $endDate,
+            ':status' => 'pending',
+            ':total_price' => $totalPrice,
+        ]);
+    }
+
     public static function getFilteredVehicles($typeId = null, $energy = null, $gear = null, $sort = null)
     {
         try {
@@ -183,30 +264,5 @@ class Vehicule
     public static function getGearTypes()
     {
         return ['automatique', 'manuelle'];
-    }
-
-    public static function setReservation(
-        int $vehiculeId,
-        string $startDate,
-        string $endDate,
-        string $email
-    ) {
-        $pdo = self::getConnection();
-
-        $sql = "INSERT INTO reservation
-            (email, vehicule_id, start_date, end_date, status, total_price)
-            VALUES
-            (:email, :vehicule_id, :start_date, :end_date, :status, :total_price)";
-
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->execute([
-            ':email' => $email,
-            ':vehicule_id' => $vehiculeId,
-            ':start_date' => $startDate,
-            ':end_date' => $endDate,
-            ':status' => 'pending',
-            ':total_price' => 0
-        ]);
     }
 }
