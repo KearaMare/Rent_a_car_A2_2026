@@ -24,7 +24,6 @@
             <div class="center-nav">
                 <a href="/">Home</a>
                 <a href="/vehicules">Vehicles</a>
-                <a href="/">Details</a>
             </div>
             <div class="right-nav">
                 <img src="/images/nav-phone.svg" alt="" style="height: 40px; width: 40px;">
