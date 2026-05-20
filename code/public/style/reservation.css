@@ -1,0 +1,132 @@
+main h1 {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.a {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 50px;
+  padding: 30px 0;
+}
+
+.a section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.sec1 {
+  gap: 15px;
+}
+
+.sec1 span {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #333;
+}
+
+.sec1 p {
+  font-size: 1.8em;
+  color: #6366f1;
+  margin: 0;
+}
+
+#myDate {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.flatpickr-calendar {
+  width: 100%;
+  max-width: 280px;
+}
+
+.booking-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.booking-form input[type="date"],
+.booking-form input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+.booking-form input[type="date"]:focus,
+.booking-form input[type="email"]:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.total-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+}
+
+.total-price span {
+  font-weight: 600;
+}
+
+.book-btn {
+  padding: 14px 30px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #4f46e5;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #4f46e5;
+  border-radius: 14px;
+}
+.title {
+  color: white;
+}
+
+.tel {
+  color: white;
+  font-size: 25px;
+}
+
+.p {
+  color: white;
+}
+
+.book {
+  padding: 10px 25px;
+  background: #ff9e0c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  width: 15%;
+}

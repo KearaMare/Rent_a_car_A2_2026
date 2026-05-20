@@ -1,0 +1,168 @@
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+main {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+main .first-art {
+	display: grid;
+	grid-template-columns: 0.8fr 0.5fr;
+	gap: 44px;
+
+	margin: 0 72px;
+	padding: 134.5px 78px 134.5px 72px;
+
+	background-color: #5937e0;
+	border-radius: 40px;
+}
+
+main .first-art section {
+	display: flex;
+	flex-direction: column;
+	text-align: left;
+}
+
+main .first-art section h1 {
+	padding-top: 90px;
+
+	color: #fff;
+	font-size: 60px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+main .first-art section p {
+	width: 70%;
+	padding-top: 27px;
+
+	color: #fff;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+main .first-art section button {
+	width: 20%;
+	margin-top: 33px;
+	padding: 10.5px 0;
+	border-radius: 12px;
+	font-size: 16px;
+	font-weight: 600;
+
+	background-color: #ff9e0c;
+	color: #fff;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+
+main .first-art .sect-form {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+
+	padding: 40px;
+
+	text-align: center;
+
+	background-color: #fff;
+	border-radius: 20px;
+}
+
+main .first-art .sect-form form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+main .first-art .sect-form form label select {
+	width: 100%;
+	padding: 9px 16px;
+
+	background-color: #fafafa;
+	border: none;
+	border-radius: 12px;
+
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+main .first-art .sect-form form button {
+	width: 100%;
+	padding: 10.5px 0;
+
+	background-color: #ff9e0c;
+	border-radius: 12px;
+}
+
+/* =========================
+   FEATURES SECTION
+========================= */
+
+main .sec-art {
+	display: flex;
+	gap: 112.5px;
+
+	padding: 60px 72px;
+}
+
+main .sec-art section {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	text-align: center;
+}
+
+main .sec-art section h3 {
+	padding: 20px 0 29px;
+
+	font-size: 24px;
+	font-weight: 600;
+}
+
+main .sec-art section p {
+	font-size: 16px;
+	font-weight: 400;
+}
+
+/* =========================
+   CHOOSE HEADER
+========================= */
+
+main .choose-div {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+
+	padding: 60px 72px 40px;
+}
+
+main .choose-div p {
+	width: 30%;
+
+	color: #000;
+	font-size: 50px;
+	font-weight: 700;
+}
+
+main .choose-div a {
+	color: #000;
+	font-size: 20px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+a {
+	all: unset;
+}
