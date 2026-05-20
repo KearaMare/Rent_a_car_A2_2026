@@ -6,7 +6,8 @@ use \PDO;
 
 class Vehicule
 {
-    private static function getConnection(): PDO
+    // Méthode pour obtenir une connexion PDO
+private static function getConnection(): PDO
     {
         return new PDO(
             'mysql:host=' . HOST . ';dbname=' . DATABASE,
@@ -16,6 +17,7 @@ class Vehicule
         );
     }
 
+    // Récupère tous les véhicules avec leurs types et photos
     public static function getAllVehicles(): array
     {
         try {
@@ -33,6 +35,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehiclesByType($typeId)
     {
         try {
@@ -51,6 +54,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type d'énergie
     public static function getVehiclesByEnergy($energy)
     {
         try {
@@ -69,6 +73,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type de transmission
     public static function getVehiclesByGear($gear)
     {
         try {
@@ -87,6 +92,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehicleById(int $id): array|false
     {
         try {
@@ -100,6 +106,45 @@ class Vehicule
             ");
             $query->execute([':id' => $id]);
             return $query->fetch(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function getVehiculeById(int $id): ?array
+    {
+        $record = self::getVehicleById($id);
+        return $record === false ? null : $record;
+    }
+
+    public static function getReservedDates(int $vehiculeId): array
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare(
+                "SELECT start_date, end_date FROM reservation WHERE vehicule_id = :vehicule_id AND end_date >= CURDATE()"
+            );
+            $query->execute([':vehicule_id' => $vehiculeId]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die('Erreur : ' . $e->getMessage());
+        }
+    }
+
+    public static function isAvailable(int $vehiculeId, string $startDate, string $endDate): bool
+    {
+        try {
+            $pdo = self::getConnection();
+            $query = $pdo->prepare(
+                "SELECT COUNT(*) FROM reservation WHERE vehicule_id = :vehicule_id AND start_date <= :end_date AND end_date >= :start_date"
+            );
+            $query->execute([
+                ':vehicule_id' => $vehiculeId,
+                ':start_date' => $startDate,
+                ':end_date' => $endDate,
+            ]);
+
+            return (int) $query->fetchColumn() === 0;
         } catch (\PDOException $e) {
             die('Erreur : ' . $e->getMessage());
         }
@@ -163,6 +208,7 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types de véhicules
     public static function getVehicleTypes()
     {
         try {
@@ -175,11 +221,13 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types d'énergie
     public static function getEnergyTypes()
     {
         return ['essence', 'diesel', 'électrique', 'hybride'];
     }
 
+    // Récupère tous les types de transmission
     public static function getGearTypes()
     {
         return ['automatique', 'manuelle'];

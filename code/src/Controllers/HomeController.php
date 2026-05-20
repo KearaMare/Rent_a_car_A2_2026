@@ -14,6 +14,7 @@ class HomeController
         require VIEWS . 'App/homepage.php';
     }
 
+
     public function vehiculePage($sort = null)
     {
         // If sort is provided via route, set it in GET for the view
@@ -23,6 +24,7 @@ class HomeController
         require VIEWS . 'App/vehicule.php';
     }
 
+    
     public function detailPage(string $slug)
     {
         $vehicule = Vehicule::getVehicleById((int) $slug);
@@ -42,7 +44,7 @@ class HomeController
         require VIEWS . 'App/detail.php';
     }
 
-    public function reservationPage(string $slug = null)
+    public function reservationPage(?string $slug = null)
     {
         $vehicule = null;
 
@@ -57,6 +59,8 @@ class HomeController
 
         require VIEWS . 'App/reservation.php';
     }
+
+    // Traite la soumission de la réservation pour un véhicule spécifique
     public function reservationSubmit(int $slug)
     {
         $data = json_decode(file_get_contents("php://input"), true);
@@ -65,20 +69,35 @@ class HomeController
         $endDate = $data["endDate"] ?? null;
         $email = $data["email"] ?? null;
 
+        header('Content-Type: text/plain; charset=utf-8');
+
         if (!$startDate || !$endDate || !$email) {
+            http_response_code(400);
             echo "Champs manquants";
-            return;
+            exit;
         }
 
-        \MVC\Models\Vehicule::setReservation(
+        if (!\MVC\Models\Vehicule::isAvailable((int)$slug, $startDate, $endDate)) {
+            http_response_code(409);
+            echo "Le véhicule n'est pas disponible pour ces dates.";
+            exit;
+        }
+
+        $success = \MVC\Models\Vehicule::setReservation(
             (int)$slug,
             $startDate,
             $endDate,
             $email
         );
 
-        Vehicule::sendReservationMail($email, $startDate, $endDate);
+        if (!$success) {
+            http_response_code(500);
+            echo "Impossible de créer la réservation.";
+            exit;
+        }
 
-        echo "Your reservation is confirmed";
+        http_response_code(200);
+        echo "Reservation confirmed";
+        exit;
     }
 }

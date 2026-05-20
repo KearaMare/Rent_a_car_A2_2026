@@ -3,6 +3,8 @@ ob_start();
 
 use MVC\Models\Vehicule;
 
+// Récupérer les paramètres de filtrage et de tri depuis la requête GET
+
 $selectedType = $_GET['type'] ?? null;
 $selectedEnergy = $_GET['energy'] ?? null;
 $selectedGear = $_GET['gear'] ?? null;
@@ -60,6 +62,7 @@ $vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $sele
             </form>
         </div>
 
+        <!-- Vehicle Cards -->
         <section class="vehicule-section">
             <?php if (!empty($vehicules2)): ?>
                 <?php foreach ($vehicules2 as $vehicule): ?>
@@ -105,11 +108,12 @@ $vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $sele
         </div>
 
     </section>
-   </main>
+</main>
 
 </main>
 
 <script>
+    // JavaScript pour gérer les filtres et le tri
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('filterForm');
         const overlay = document.getElementById('miku-overlay');
@@ -128,7 +132,6 @@ $vehicles2 = Vehicule::getFilteredVehicles($selectedType, $selectedEnergy, $sele
                 const clickName = button.name;
                 const clickValue = button.value;
 
-                // preserve current filter state, then set the clicked button value
                 preserveFields.forEach(name => {
                     const existing = form.querySelector('input[name="' + name + '"]');
                     if (existing) {
