@@ -14,6 +14,7 @@ class HomeController
         require VIEWS . 'App/homepage.php';
     }
 
+
     public function vehiculePage($sort = null)
     {
         // If sort is provided via route, set it in GET for the view
@@ -23,6 +24,7 @@ class HomeController
         require VIEWS . 'App/vehicule.php';
     }
 
+    
     public function detailPage(string $slug)
     {
         $vehicule = Vehicule::getVehicleById((int) $slug);
@@ -42,7 +44,12 @@ class HomeController
         require VIEWS . 'App/detail.php';
     }
 
+<<<<<<< HEAD
     public function reservationPage(?string $slug = null)
+=======
+    // Affiche la page de réservation pour un véhicule spécifique
+    public function reservationPage(string $slug = null)
+>>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
     {
         $vehicule = null;
 
@@ -57,6 +64,8 @@ class HomeController
 
         require VIEWS . 'App/reservation.php';
     }
+
+    // Traite la soumission de la réservation pour un véhicule spécifique
     public function reservationSubmit(int $slug)
     {
         $data = json_decode(file_get_contents("php://input"), true);
@@ -86,6 +95,7 @@ class HomeController
             $email
         );
 
+<<<<<<< HEAD
         if (!$success) {
             http_response_code(500);
             echo "Impossible de créer la réservation.";
@@ -95,5 +105,10 @@ class HomeController
         http_response_code(200);
         echo "Reservation confirmed";
         exit;
+=======
+        Vehicule::sendReservationMail($email, $startDate, $endDate);
+
+        echo "Your reservation is confirmed";
+>>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
     }
 }

@@ -6,7 +6,8 @@ use \PDO;
 
 class Vehicule
 {
-    private static function getConnection(): PDO
+    // Méthode pour obtenir une connexion PDO
+private static function getConnection(): PDO
     {
         return new PDO(
             'mysql:host=' . HOST . ';dbname=' . DATABASE,
@@ -16,6 +17,7 @@ class Vehicule
         );
     }
 
+    // Récupère tous les véhicules avec leurs types et photos
     public static function getAllVehicles(): array
     {
         try {
@@ -33,6 +35,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehiclesByType($typeId)
     {
         try {
@@ -51,6 +54,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type d'énergie
     public static function getVehiclesByEnergy($energy)
     {
         try {
@@ -69,6 +73,7 @@ class Vehicule
         }
     }
 
+    // Récupère les véhicules par type de transmission
     public static function getVehiclesByGear($gear)
     {
         try {
@@ -87,6 +92,7 @@ class Vehicule
         }
     }
 
+    // Récupère un véhicule par son ID avec son type et sa photo
     public static function getVehicleById(int $id): array|false
     {
         try {
@@ -105,6 +111,7 @@ class Vehicule
         }
     }
 
+<<<<<<< HEAD
     public static function getVehiculeById(int $id): ?array
     {
         $record = self::getVehicleById($id);
@@ -186,6 +193,9 @@ class Vehicule
         ]);
     }
 
+=======
+    // Récupère les véhicules filtrés par type, énergie, transmission et triés
+>>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
     public static function getFilteredVehicles($typeId = null, $energy = null, $gear = null, $sort = null)
     {
         try {
@@ -244,6 +254,7 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types de véhicules
     public static function getVehicleTypes()
     {
         try {
@@ -256,13 +267,64 @@ class Vehicule
         }
     }
 
+    // Récupère tous les types d'énergie
     public static function getEnergyTypes()
     {
         return ['essence', 'diesel', 'électrique', 'hybride'];
     }
 
+    // Récupère tous les types de transmission
     public static function getGearTypes()
     {
         return ['automatique', 'manuelle'];
     }
+<<<<<<< HEAD
+=======
+
+    // Enregistre une réservation dans la base de données
+    public static function setReservation(
+        int $vehiculeId,
+        string $startDate,
+        string $endDate,
+        string $email
+    ) {
+        $pdo = self::getConnection();
+
+        $sql = "INSERT INTO reservation
+            (email, vehicule_id, start_date, end_date, status, total_price)
+            VALUES
+            (:email, :vehicule_id, :start_date, :end_date, :status, :total_price)";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            ':email' => $email,
+            ':vehicule_id' => $vehiculeId,
+            ':start_date' => $startDate,
+            ':end_date' => $endDate,
+            ':status' => 'pending',
+            ':total_price' => 0
+        ]);
+    }
+
+    // Envoie un email de confirmation de réservation
+    public static function sendReservationMail($email, $startDate, $endDate)
+    {
+        $subject = "Reservation confirmée";
+
+        $message = "
+        Votre réservation est confirmée ✅
+
+        Début : $startDate
+        Fin : $endDate
+
+        Merci pour votre confiance !
+    ";
+
+        $headers = "From: no-reply@tonsite.com\r\n";
+        $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+
+        mail($email, $subject, $message, $headers);
+    }
+>>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
 }

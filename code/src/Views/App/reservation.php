@@ -2,10 +2,13 @@
 ob_start();
 
 use MVC\Models\Vehicule;
+<<<<<<< HEAD
 
 require_once __DIR__ . '/../../Models/Vehicule.php';
 
 $vehiculeId = isset($vehicule['id']) ? (int) $vehicule['id'] : 0;
+=======
+>>>>>>> 935fb6e8e71d66c346b8b9745f46e31d45ebf55b
 ?>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="/style/detail.css">
@@ -15,6 +18,7 @@ $vehiculeId = isset($vehicule['id']) ? (int) $vehicule['id'] : 0;
     <h1>Réservation</h1>
     <article class="a">
         <section class="sec1">
+            <!-- Vehicle Image -->
             <?php if (!empty($vehicule)): ?>
                 <?php $imageUrl = preg_replace('/^\.\//', '/', $vehicule['photo_url']); ?>
 
