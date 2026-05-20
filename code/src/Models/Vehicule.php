@@ -227,4 +227,17 @@ class Vehicule
 
         mail($email, $subject, $message, $headers);
     }
+
+    public function find1(string $brand, int $id): array|false
+    {
+        $pdo = self::getConnection();
+
+        $query = $pdo->prepare(
+            "SELECT * FROM vehicule WHERE brand=? AND id=?"
+        );
+
+        $query->execute([$brand, $id]);
+
+        return $query->fetch(\PDO::FETCH_ASSOC);
+    }
 }
