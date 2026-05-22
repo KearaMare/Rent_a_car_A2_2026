@@ -14,7 +14,7 @@ RentCar est un site de location de voitures permettant aux utilisateurs de parco
 ### Page d'accueil (`/`)
 
 - **Filtre** avec redirection sur la page véhicule
-- **Possibilité de voir tous les véhicules** en sur "View All Car"
+- **Possibilité de voir tous les véhicules** en cliquant sur "View All Car"
 - **Véhicules disponibles** en bas de page, avec redirection vers la page détails
 
 ---
