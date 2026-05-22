@@ -33,7 +33,7 @@ RentCar est un site de location de voitures permettant aux utilisateurs de parco
 
 ### Fiche détaillée d'un véhicule (`/detail/:id`)
 
-- **Galerie photo interactive** : une image principale et jusqu'à 2 miniatures cliquables (JavaScript natif). La miniature active est mise en surbrillance.
+- **Galerie photo interactive**
 - **Spécifications techniques** présentées en grille :
   - Boîte de vitesses
   - Type d'énergie
