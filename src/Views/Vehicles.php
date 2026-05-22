@@ -164,7 +164,14 @@ $fuels        = $vehicleModel->getFuels();
         <?php endif; ?>
 
     </div>
-
+        <div class="divBrand">
+            <img src="assets/Toyota.svg" alt="brand">
+            <img src="assets/Ford.svg" alt="brand">
+            <img src="assets/Mercedes.svg" alt="brand">
+            <img src="assets/Jeep.svg" alt="brand">
+            <img src="assets/BMW.svg" alt="brand">
+            <img src="assets/Audi.svg" alt="brand">
+        </div>
 </section>
 
 <?php

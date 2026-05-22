@@ -55,7 +55,7 @@
   box-shadow: 0 10px 25px rgba(89, 55, 224, 0.18);
 }
 
-.divAllMarque {
+.divBrand {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -63,7 +63,7 @@
   background-color: #FAFAFA;
   border-radius: 40px;
   width: 80%;
-  margin: auto;
+  margin: 5rem 0;
 }
 
 .imgVoiture {
