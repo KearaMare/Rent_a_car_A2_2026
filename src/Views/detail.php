@@ -77,9 +77,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
                 </div>
             </div>
 
-            <button>
                 <a class="aBooking" href="/booking/<?= (int)$car['id'] ?>">Rent this car</a>
-            </button>
 
             <div>
                 <p class="equip">Car Equipment</p>
