@@ -13,14 +13,9 @@ RentCar est un site de location de voitures permettant aux utilisateurs de parco
 
 ### Page d'accueil (`/`)
 
-- **Hero section** avec accroche et bouton "View all cars".
-- **Formulaire de recherche rapide** permettant de filtrer par :
-  - Type de véhicule (Sedan, SUV, Minivan…)
-  - Type d'énergie (essence, diesel, hybride, électrique)
-  - Type de boîte de vitesses (manuelle, automatique)
-- Redirection directe vers la page catalogue avec les filtres appliqués dans l'URL.
-- **Grille de véhicules** affichant les modèles disponibles avec photo, prix par jour, boîte, carburant et climatisation.
-- **Section "À propos"** mettant en avant trois arguments : Disponibilité, Confort, Économies.
+--**Filtre** avec redirection sur la page véhicule
+--**Possibilité de voir tous les véhicules** en sur "View All Car"
+--**Véhicules disponibles** en bas de page, avec redirection vers la page détails
 
 ---
 
