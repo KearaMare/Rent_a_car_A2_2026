@@ -129,11 +129,6 @@ main {
   align-items: flex-start;
 }
 
-.categori img {
-  width: 28px;
-  height: 28px;
-}
-
 .categori div p:first-child {
   font-size: 0.75rem;
   color: #888;
@@ -241,7 +236,7 @@ button a.aBooking {
 
 .voiture {
   width: 100%;
-  height: 140px;
+  height: 100%;
   object-fit: contain;
 }
 
