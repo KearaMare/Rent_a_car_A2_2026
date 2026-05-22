@@ -9,7 +9,7 @@
 - **Composer** - Gestionnaire de dépendances
 - **PHPUnit** - Tests unitaires
 - **Playwright** - Tests end-to-end
-- **Calendly** - Reservations
+- **Flatpikr** - Reservations
 
 [## User Stories réalisées](https://persowebdev.atlassian.net/?continue=https%3A%2F%2Fpersowebdev.atlassian.net%2Fwelcome%2Fsoftware%3FprojectId%3D10075&atlOrigin=eyJpIjoiYTFiZTNjMDg3M2YwNGQ2NmE4ZjBkN2E4NzFiMzM0YzgiLCJwIjoiamlyYS1zb2Z0d2FyZSJ9)
 
