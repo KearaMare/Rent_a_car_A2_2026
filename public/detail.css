@@ -1,141 +1,203 @@
-.P1 {
-  display: flex;
-  justify-content: space-around;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 1rem;
-  width: 95%;
-}
-.grid button {
-  width: 100%;
-}
-
-.categori {
-  height: 100%;
-  background-color: #fafafa;
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  gap: 1rem;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.thumbnails {
-  display: flex;
-  gap: 1rem;
-}
-
-.thumbnails .thumbnail {
-  width: 15%;
-  border-radius: 14px;
-  filter: blur(2px);
-  opacity: 0.85;
-}
-
-span {
-  color: #5937e0;
-  font-size: 40px;
-  font-weight: 600;
-}
-
-button {
-  background-color: #5937e0;
-  border-radius: 12px;
-  border: none;
-  padding: 13px 28px;
-  width: 22vh;
-}
-
-.specif {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  width: 100%;
-}
-
-.equip {
-  font-weight: 600;
-  font-size: 24px;
-}
-
-.flex {
-  display: flex;
-  gap: 3rem;
-  margin-top: 2vh;
-}
-
-.divAllCheck {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.divCheck {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.flech {
-  display: flex;
-  align-items: center;
-  color: black;
-}
-
-.other {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 14vh;
-  width: 100%;
-}
-
-.divInfoName,
-hgroup {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.group {
-  width: 100%;
-}
-
-.prix {
-  font-weight: 600;
-  font-size: 24px;
-  color: #5937e0;
-}
-
-.divAllInfoPrecis {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-}
-.divInfoPrecis {
-  display: flex;
-  gap: 1rem;
-}
-
-.voiture {
-  width: 100%;
-  height: 100%;
-}
-
+/* ── Layout général ───────────────────────────────────────── */
 body,
 main {
   display: flex;
   flex-direction: column;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 main {
   gap: 5rem;
 }
 
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-bottom: 2rem;
+  padding: 2rem 4rem;
+}
+
+/* ── P1 : deux colonnes côte à côte ───────────────────────── */
+.P1 {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* Colonne gauche : titre + image + miniatures */
+.P1>div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 45%;
+  min-width: 0;
+}
+
+/* Titre & prix */
+.main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.main-info h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.prix-big {
+  color: #5937e0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Grande image principale */
+#mainCarImg {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #f5f5f5;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Miniatures */
+.thumbnails {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.thumbnails .thumbnail {
+  width: 30%;
+  border-radius: 12px;
+  filter: blur(1px);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: filter 0.2s, opacity 0.2s;
+  object-fit: cover;
+  aspect-ratio: 4/3;
+}
+
+.thumbnails .thumbnail:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.active-thumb {
+  filter: none !important;
+  opacity: 1 !important;
+  outline: 2px solid #5937e0;
+}
+
+/* ── Colonne droite : specs ────────────────────────────────── */
+.specif {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 2rem;
+  background: #fff;
+}
+
+.specif h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Grille des specs (2 col × 3 lignes) */
+.specif>.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.categori {
+  background-color: #fafafa;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.categori img {
+  width: 28px;
+  height: 28px;
+}
+
+.categori div p:first-child {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0 0 2px;
+}
+
+.categori div p:last-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Bouton Rent a car */
+button {
+  background-color: #5937e0;
+  border-radius: 12px;
+  border: none;
+  padding: 13px 28px;
+  width: 100%;
+  cursor: pointer;
+}
+
+button a.aBooking {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ── Car Equipment ──────────────────────────────────────────── */
+.equip {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.flex {
+  display: flex;
+  gap: 3rem;
+  margin-top: 0.75rem;
+}
+
+.divAllCheck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.divCheck {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.divCheck img {
+  width: 20px;
+  height: 20px;
+}
+
+.divCheck label {
+  font-size: 0.9rem;
+}
+
+/* ── P2 : Other cars ─────────────────────────────────────────── */
 .P2 {
   display: flex;
   flex-direction: column;
@@ -144,41 +206,105 @@ main {
   align-items: center;
 }
 
-.centre {
+.other {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+}
+
+.other h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.flech {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: black;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Grille "other cars" (3 colonnes) */
+.P2>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 90%;
+}
+
+.categori.centre {
   align-items: center;
 }
 
-.detail-section {
-  gap: 2rem;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 2rem;
+.voiture {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
 }
 
-h1 {
+.group {
   width: 100%;
 }
 
-#mainCarImg {
-  width: 40%;
+hgroup,
+.divInfoName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+hgroup h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.prix {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #5937e0;
+}
+
+.divInfoName p {
+  font-size: 0.78rem;
+  color: #888;
+  margin: 0;
+}
+
+.divAllInfoPrecis {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.divInfoPrecis {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+.divInfoPrecis img {
+  width: 16px;
+  height: 16px;
 }
 
 .btnDetails {
+  display: block;
   color: white;
   background-color: #5937e0;
-  width: 368px;
-  height: 50px;
-  padding-top: 13px;
-  padding-right: 28px;
-  padding-bottom: 13px;
-  padding-left: 28px;
-  gap: 10px;
-  opacity: 1;
+  width: 100%;
+  padding: 13px 28px;
   border-radius: 12px;
   text-align: center;
-  margin-top: 10%;
-}
-
-.aBooking {
-  color: white;
+  text-decoration: none;
+  margin-top: 1rem;
+  box-sizing: border-box;
+  font-size: 0.95rem;
 }
