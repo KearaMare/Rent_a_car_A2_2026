@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="/menu.css">
     <title>Document</title>
 </head>
-
 <body>
     <header>
         <nav class="navLayout">
