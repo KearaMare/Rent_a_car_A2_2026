@@ -30,14 +30,14 @@ INSERT INTO vehicule (brand, model, year, price_per_day, doors, fuel_type, air_c
 
 -- 📸 Vehicle Photos (1 per vehicle for now)
 INSERT INTO vehicule_photo (vehicule_id, image_url, display_order) VALUES
-(1, './images/Honda-Odyssey.png', 0),
-(2, './images/Toyota-Corolla.png', 0),
+(1, './images/Toyota-Corolla.png', 0),
+(2, './images/Honda-Odyssey.png', 0),
 (3, './images/Jeep-Wrangler.png', 0),
-(4, './images/Ford-F-150.png', 0),
-(5, './images/Mazda-CX-5.png', 0),
+(4, './images/Mazda-CX-5.png', 0),
+(5, './images/Ford-F-150.png', 0),
 (6, './images/Bmw-4-Series-Cabriolet.png', 0),
-(7, './images/Mercedes-E-Class.png', 0),
-(8, './images/Hyundai-Tucson.png', 0),
+(7, './images/Hyundai-Tucson.png', 0),
+(8, './images/Mercedes-E-Class.png', 0),
 (9, './images/Volksvagen-Multivan.png', 0);
 
 -- 🔧 Equipments per vehicle (some sample associations)
