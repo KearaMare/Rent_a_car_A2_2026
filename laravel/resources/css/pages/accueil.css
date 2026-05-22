@@ -1,0 +1,136 @@
+a{
+    text-decoration:none;
+}
+
+.content {
+    display:flex;
+    flex-direction: column;
+    gap: 3rem ;
+}
+
+/*main content css*/
+.headedPage_container_accueil{
+    width: 100%;
+    background-color: #5937E0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:3rem;
+    padding:3rem;
+    border-radius:30px;
+    background-image:url("/image/car.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/*left content accueil header*/
+.headPage_accueil_left_side {
+    display:flex;
+    flex-direction:column;
+    gap:2rem;
+}
+
+.headPage_accueil_left_side > hgroup {
+    display:flex;
+    flex-direction:column;
+    gap:2rem;
+}
+
+.headPage_accueil_left_side > hgroup > h1 {
+    font-size:60px;
+    font-weight:600;
+    color:white;
+    width:60%;
+}
+
+.headPage_accueil_left_side > hgroup > p {
+    font-size:22px;
+    font-weight:400;
+    color:white;
+    letter-spacing:0.2px;
+    width:48%;
+}
+
+.button_catalogue_head{
+    background-color:#FF9E0C;
+    padding:12px;
+    color:white;
+    width:15%;
+    text-align:center;
+    border-radius:12px;
+    font-weight:800;
+}
+
+/*right content header accuel*/
+
+.headerPage_accueil_right_side{
+    background-color:white;
+    display:flex;
+    flex-direction:column;
+    gap:2rem;
+    width:30%;
+    padding:40px;
+    border-radius:20px;
+}
+
+.headerPage_accueil_right_side > h3{
+    font-size:28px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.headerPage_accueil_right_side > #bookCarFormAccueil{
+    display:flex;
+    flex-direction:column;
+    gap:0.7rem;
+}
+
+.option_accueil{
+    padding:1rem;
+    background-color:#FAFAFA;
+    border:none;
+}
+
+.headerPage_accueil_right_side > #bookCarFormAccueil > button {
+    background-color:#FF9E0C;
+    padding:12px;
+    color:white;
+    border:none;
+    border-radius:12px;
+}
+
+.grid-card-ability{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    align-items: center;
+}
+
+.card_ability{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.card_ability .logo_ability_accueil {
+    width: 15%;
+}
+
+.bottom_card_ability{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bottom_card_ability p {
+    font-family: Inter;
+    font-weight: 400;
+    font-style: regular;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    width: 80%;
+}

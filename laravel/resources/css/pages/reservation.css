@@ -1,0 +1,254 @@
+:root {
+    /* Couleurs */
+    --color-primary: #5937E0;
+    --color-accent:  #FF9E0C;
+    --color-text:    #000000;
+    --color-muted:   rgba(0, 0, 0, 0.6); /* #00000099 */
+    --color-bg-light:#FAFAFA;
+    --color-white:   #FFFFFF;
+
+    /* Typographie */
+    --font-family: "Inter", system-ui, sans-serif;
+    --fw-regular:  400;
+    --fw-medium:   600;
+    --fw-bold:     700;
+    --fs-base:     1rem;
+    --fs-sm:       1.8rem;
+    --fs-md:       2.2rem;
+    --fs-lg:       2.5rem;
+    --fs-xl:       3.125rem;
+
+    /* Espacements & Composants */
+    --radius:      12px;
+    --shadow:      5px 5px 13px rgba(0, 0, 0, 0.25);
+    --gap:         1rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.5;
+}
+
+h1 {
+    width: 100%;
+    text-align: center;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+}
+
+button, a {
+    font-family: inherit;
+}
+
+.Reservation,
+.Looking {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.Reservation { width: 100%; }
+
+.CarInfo,
+.CarBaseInfo,
+.ReservationForm,
+.LookUp {
+    display: flex;
+    flex-direction: column;
+}
+
+.CarInfo { gap: var(--gap); }
+.ReservationForm { align-items: center; }
+
+.imgesList,
+form > div {
+    display: flex;
+    gap: var(--gap);
+}
+
+.CarBaseInfo { padding-bottom: 10rem; }
+
+.CarName {
+    padding-bottom: var(--gap);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    text-transform: capitalize;
+}
+
+.CarBaseInfo > p {
+    display: flex;
+    align-items: center;
+    color: var(--color-muted);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+}
+
+.CarBaseInfo > p > span {
+    color: var(--color-primary);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-medium);
+}
+
+.CarInfo > img,
+.imgesList > img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.CarInfo > img { width: 80%; }
+.imgesList > img { 
+    width: 120px; 
+    height: 80px; 
+    object-fit: cover; 
+    flex-shrink: 0;
+}
+
+/* Modal Style */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+form {
+    width: 50%;
+    /* 💡 76% sans hauteur parent définie est fragile.
+       Préférer min-height ou clamp() si possible */
+    height: 76%;
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+form input {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-bg-light);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+    line-height: 20px;
+    color: var(--color-text);
+}
+
+form button,
+.LookUp > a {
+    padding: 13px 28px;
+    border: 0;
+    border-radius: var(--radius);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form button {
+    width: 80%;
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.Looking {
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.Looking > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.LookUp {
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 10vmin;
+    color: var(--color-white);
+    background:
+        url("/image/svg/whell/line.svg")
+        no-repeat
+        15% 25%;
+}
+
+.LookUp a {
+    text-decoration: none;
+}
+
+.LookUp > div > h2 {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+}
+
+.LookUp > div > h3 {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-medium);
+}
+
+.LookUp > div > p {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+}
+
+.LookUp > a {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+.flatpickr-calendar * {
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .Reservation,
+    .Looking {
+        grid-template-columns: 1fr;
+    }
+
+    .CarInfo > img,
+    form,
+    form button { width: 100%; }
+
+    .imgesList > img { width: calc(33.333% - 0.7rem); }
+
+    .LookUp { gap: 2rem; }
+
+    h1,
+    .LookUp > div > h2 { font-size: var(--fs-md); }
+
+    .CarName,
+    .LookUp > div > h3,
+    .CarBaseInfo > p > span { font-size: var(--fs-sm); }
+}

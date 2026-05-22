@@ -1,0 +1,82 @@
+
+:root {
+    --color-purple: #5937E0;
+    --color-gray-light: #F9F9F9;
+    --color-gray-bg: #FAFAFA;
+    --radius-pill: 50px;
+    --radius-lg: 40px;
+    --spacing-md: 40px;
+    --spacing-lg: 60px;
+}
+
+main {
+    width: 90%;
+    margin-inline: auto;
+}
+
+.head_vehicule {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+#grid_buttons > div {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+#grid_buttons {
+    margin-block: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+#grid_buttons button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: var(--color-gray-light);
+    color: black;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#grid_buttons button:hover {
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#grid_buttons button img {
+    max-height: 24px;
+    width: auto;
+}
+
+#grid_buttons .purple {
+    background-color: var(--color-purple);
+    color: white;
+}
+
+#grid_buttons .gray {
+    background-color: var(--color-gray-light);
+    color: black;
+}
+
+.foot_vehicule {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--color-gray-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.ChoosCar {
+    padding-bottom: 4rem;
+}

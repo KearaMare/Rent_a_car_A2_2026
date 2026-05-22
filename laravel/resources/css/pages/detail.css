@@ -1,0 +1,179 @@
+main {
+    width: 90%;
+}
+
+
+
+.detail {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 60px 72px 60px 72px;
+}
+
+.left_detail {
+    width: 50%;
+}
+
+.right_detail {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 30px;
+}
+
+.left_detail img {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.left_detail .price {
+    display: flex;
+    align-items: center;
+}
+
+.left_detail .price p {
+    overflow-y: hidden;
+    color: #5937e0;
+    font-family: Work Sans;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: capitalize;
+}
+
+.asset_car {
+    display: flex;
+    gap: 24px;
+}
+
+.asset_car img {
+    border-radius: 12px;
+    height: auto;
+    width: 140px;
+    filter: blur(3px);
+}
+
+.foot_vehicule {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: #fafafa;
+    border-radius: 40px;
+    padding: 60px 40px;
+}
+
+.grid_specification {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card_grid_specification {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #fafafa;
+    border-radius: 12px;
+    padding: 29px 24px;
+}
+
+.card_grid_specification img {
+    height: 20px;
+}
+
+.btn_rent {
+    background-color: #5937e0;
+    border-radius: 12px;
+    padding: 15.5px 106px;
+    border: none;
+    color: white;
+    width: 290px;
+}
+
+.grid_equipment {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.equipment {
+    display: flex;
+    gap: 16px;
+}
+
+.equipment p {
+    color: #000000;
+    opacity: 60%;
+}
+
+img[alt="equipment"] {
+    width: 20px;
+    height: 20px;
+    background-color: #5937e0;
+    border: 2px solid #5937e0;
+    border-radius: 50px;
+}
+
+/* Gallery Styles from reservation.css */
+.CarInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.CarInfo > img,
+.imgesList > img {
+    border-radius: 12px;
+    box-shadow: 5px 5px 13px rgba(0, 0, 0, 0.25);
+}
+
+.CarInfo > img { 
+    width: 100%; 
+}
+
+.imgesList {
+    display: flex;
+    gap: 1rem;
+}
+
+.imgesList > img { 
+    width: 120px; 
+    height: 80px; 
+    object-fit: cover; 
+    flex-shrink: 0;
+}
+
+/* Modal Style */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    box-shadow: 5px 5px 13px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}

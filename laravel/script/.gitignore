@@ -1,0 +1,10 @@
+# Ignorer les fichiers de sauvegarde
+*.zip
+*.bak
+
+# Fichiers temporaires
+*.tmp
+*.temp
+
+# Logs
+*.log
