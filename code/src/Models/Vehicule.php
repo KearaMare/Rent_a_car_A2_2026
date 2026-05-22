@@ -7,7 +7,7 @@ use \PDO;
 class Vehicule
 {
     // Méthode pour obtenir une connexion PDO
-private static function getConnection(): PDO
+    private static function getConnection(): PDO
     {
         return new PDO(
             'mysql:host=' . HOST . ';dbname=' . DATABASE,
@@ -262,7 +262,7 @@ private static function getConnection(): PDO
         $subject = "Reservation confirmée";
 
         $message = "
-        Votre réservation est confirmée ✅
+        Votre réservation est confirmée 
 
         Début : $startDate
         Fin : $endDate
