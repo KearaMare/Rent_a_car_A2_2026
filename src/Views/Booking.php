@@ -36,25 +36,6 @@ $thumbPhotos = array_slice($car['photos'] ?? [], 0, 2);
     </style>
 </head>
 <body>
-    <header>
-        <nav class="navLayout">
-            <div class="car">
-                <img src="/assets/logo.svg" alt="logo">
-                <p>Car Rental</p>
-            </div>
-            <div class="page">
-                <a href="/">Home</a>
-                <a href="/vehicles">Vehicles</a>
-            </div>
-            <div class="tel">
-                <img src="/assets/phoneHelp.svg" alt="phone">
-                <div>
-                    <p>Need help?</p>
-                    <p class="gras">+996 247-1680</p>
-                </div>
-            </div>
-        </nav>
-    </header>
 
     <main>
         <h1>Reservation</h1>
