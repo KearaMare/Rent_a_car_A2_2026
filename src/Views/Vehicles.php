@@ -9,22 +9,28 @@ $type         = $type ?? null;
 $fuel         = $fuel ?? null;
 $transmission = $transmission ?? null;
 
-// "all" = pas de filtre
-if ($type === 'all' || $type === 'All') $type = null;
-if ($fuel === 'all' || $fuel === 'All') $fuel = null;
+if ($type === 'all' || $type === 'All')               $type = null;
+if ($fuel === 'all' || $fuel === 'All')               $fuel = null;
 if ($transmission === 'all' || $transmission === 'All') $transmission = null;
 
-// Véhicules filtrés
-$cars = $vehicleModel->getCarBySearch(
+$cars         = $vehicleModel->getCarBySearch(
     $type ? (int)$type : null,
     $fuel,
     $transmission
 );
-
-// Données pour les boutons de filtre
 $vehicleTypes = $vehicleModel->getVehicleTypes();
 $gears        = $vehicleModel->getGears();
 $fuels        = $vehicleModel->getFuels();
+
+// ── Helper : résout image_url → chemin web /assets/xxx ──────
+function resolveCarImage(string $imageUrl, string $fallback = '/assets/Img.svg'): string {
+    $imageUrl = ltrim($imageUrl, '/');
+    if (empty($imageUrl)) return $fallback;
+    if (!str_starts_with($imageUrl, 'assets/')) {
+        $imageUrl = 'assets/' . basename($imageUrl);
+    }
+    return '/' . $imageUrl;
+}
 ?>
 
 <link rel="stylesheet" href="/style.css">
@@ -91,43 +97,15 @@ $fuels        = $vehicleModel->getFuels();
             </p>
 
         <?php else: ?>
-            <?php foreach ($cars as $car): ?>
+            <?php foreach ($cars as $car):
+                $webPath = resolveCarImage($car['image_url'] ?? '');
+            ?>
                 <div class="divInfo">
 
-                    <?php
-                    $imageUrl = $car['image_url'] ?? '';
-                    $basePath = defined('BASE_PATH') ? BASE_PATH : dirname(__DIR__, 2);
-                    $publicPath = rtrim($basePath, '/\\') . '/public/';
-
-                    $webPath = '/assets/test.png'; // default fallback
-
-                    if (!empty($imageUrl)) {
-                        $candidate = ltrim($imageUrl, '/\\');
-                        // direct path from DB (e.g. images/foo.jpg)
-                        if (file_exists($publicPath . $candidate)) {
-                            $webPath = '/' . $candidate;
-                        } else {
-                            // try in /assets with same basename and common extensions
-                            $basename = basename($candidate);
-                            $nameOnly = pathinfo($basename, PATHINFO_FILENAME);
-                            $tryPaths = [
-                                'assets/' . $basename,
-                                'assets/' . $nameOnly . '.svg'
-                            ];
-                            foreach ($tryPaths as $p) {
-                                if (file_exists($publicPath . $p)) {
-                                    $webPath = '/' . $p;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    ?>
-
-                    <img class="imgVoiture" src="<?= htmlspecialchars($webPath) ?>"
+                    <img class="imgVoiture"
+                         src="<?= htmlspecialchars($webPath) ?>"
                          alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>">
 
-                    <!-- Marque, modèle et prix -->
                     <div>
                         <hgroup>
                             <h3><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h3>
@@ -139,7 +117,6 @@ $fuels        = $vehicleModel->getFuels();
                         </div>
                     </div>
 
-                    <!-- Boîte, carburant, clim -->
                     <div class="divAllInfoPrecis">
                         <div class="divInfoPrecis">
                             <img src="/assets/gear.svg" alt="gear">

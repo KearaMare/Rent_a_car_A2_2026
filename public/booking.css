@@ -88,6 +88,7 @@ form button {
   gap: 2rem;
   margin-bottom: 15vh;
 }
+
 .divLooking button {
   background-color: #ff9e0c;
   border: none;
@@ -107,6 +108,7 @@ h2 {
   font-size: 50px;
   width: 100%;
 }
+
 h3 {
   font-weight: 600;
   font-size: 40px;
@@ -124,6 +126,7 @@ h3 {
   align-items: center;
   gap: 1rem;
 }
+
 label {
   width: 9vh;
 }
