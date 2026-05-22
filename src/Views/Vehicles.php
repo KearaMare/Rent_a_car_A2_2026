@@ -34,7 +34,7 @@ $fuels        = $vehicleModel->getFuels();
 <section class="vehicles-section">
 
     <article class="vehicles-header">
-        <h2 class="h2Select">Select a vehicle group</h2>
+        <h1 class="h2Select">Select a vehicle group</h1>
     </article>
 
     <!-- Filtre par type de véhicule -->
