@@ -83,14 +83,14 @@ class HomeController
             exit;
         }
 
-        $success = \MVC\Models\Vehicule::setReservation(
-            (int)$slug,
-            $startDate,
-            $endDate,
-            $email
-        );
-
-        if (!$success) {
+        try {
+            \MVC\Models\Vehicule::setReservation(
+                (int)$slug,
+                $startDate,
+                $endDate,
+                $email
+            );
+        } catch (\Throwable $e) {
             http_response_code(500);
             echo "Impossible de créer la réservation.";
             exit;
