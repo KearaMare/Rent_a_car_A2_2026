@@ -1,14 +1,24 @@
 <?php
 ob_start();
 require SRC . 'config/database.php';
-$vehicleModel = new App\Models\VehicleModel($pdo);
-$car       = $vehicleModel->getFullCar((int)$id);
-$otherCars = $vehicleModel->getAllCars();
 
-// Image principale (vehicle.image_url)
-$mainImage = '/' . ltrim($car['image_url'] ?? '', '/');
-// 2 miniatures (vehicle_photo)
-$thumbs = array_slice($car['photos'] ?? [], 0, 2);
+$vehicleModel = new App\Models\VehicleModel($pdo);
+$car          = $vehicleModel->getFullCar((int)$id);
+$otherCars    = $vehicleModel->getAllCars();
+
+// ── Helper : résout image_url → chemin web /assets/xxx ──────
+function resolveCarImage(string $imageUrl, string $fallback = '/assets/Img.svg'): string {
+    $imageUrl = ltrim($imageUrl, '/');
+    if (empty($imageUrl)) return $fallback;
+    if (!str_starts_with($imageUrl, 'assets/')) {
+        $imageUrl = 'assets/' . basename($imageUrl);
+    }
+    return '/' . $imageUrl;
+}
+
+// Image principale + miniatures
+$mainImage = resolveCarImage($car['image_url'] ?? '');
+$thumbs    = array_slice($car['photos'] ?? [], 0, 2);
 ?>
 
 <link rel="stylesheet" href="/style.css">
@@ -19,27 +29,31 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
 
 <section class="detail-section">
     <div class="P1">
+
+        <!-- Colonne gauche : image + miniatures -->
         <div>
             <div>
                 <div class="main-info">
                     <h1><?= htmlspecialchars($car['brand']) ?> <?= htmlspecialchars($car['model']) ?></h1>
                     <p><span class="prix-big">$<?= number_format($car['price_per_day'], 0) ?></span> / day</p>
                 </div>
-                <!-- Grande image principale -->
                 <img id="mainCarImg"
                      src="<?= htmlspecialchars($mainImage) ?>"
                      alt="<?= htmlspecialchars($car['brand'] . ' ' . $car['model']) ?>"
                      class="main-image">
             </div>
 
-            <!-- Miniatures : 1ère = image principale, 2e et 3e = vehicle_photo -->
             <div class="thumbnails">
+                <!-- 1ère miniature = image principale -->
                 <img src="<?= htmlspecialchars($mainImage) ?>"
                      alt="principal"
                      class="thumbnail active-thumb"
                      onclick="switchImg(this, '<?= htmlspecialchars($mainImage) ?>')">
-                <?php foreach ($thumbs as $photo): ?>
-                    <?php $thumbUrl = '/' . ltrim($photo['image_url'], '/'); ?>
+
+                <!-- 2e et 3e = vehicle_photo -->
+                <?php foreach ($thumbs as $photo):
+                    $thumbUrl = resolveCarImage($photo['image_url'] ?? '');
+                ?>
                     <img src="<?= htmlspecialchars($thumbUrl) ?>"
                          alt="photo"
                          class="thumbnail"
@@ -48,8 +62,10 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
             </div>
         </div>
 
+        <!-- Colonne droite : spécifications -->
         <div class="specif">
             <h2>Technical Specification</h2>
+
             <div class="grid">
                 <div class="categori">
                     <img src="/assets/gear.svg" alt="">
@@ -94,7 +110,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <p>Aucun equipement disponible.</p>
+                        <p>Aucun équipement disponible.</p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -107,6 +123,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
             <h2>Other cars you may like</h2>
             <a href="/vehicles" class="flech">View All <img src="/assets/arrow-right.svg" alt=""></a>
         </div>
+
         <div class="grid">
             <?php
             $count = 0;
@@ -114,10 +131,13 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
                 if ((int)$other['id'] === (int)$car['id']) continue;
                 if ($count >= 4) break;
                 $count++;
-                $otherImg = '/' . ltrim($other['image_url'] ?? '', '/');
+                $otherImg = resolveCarImage($other['image_url'] ?? '');
             ?>
                 <div class="categori centre">
-                    <img src="<?= htmlspecialchars($otherImg) ?>" alt="<?= htmlspecialchars($other['brand'] . ' ' . $other['model']) ?>" class="voiture">
+                    <img src="<?= htmlspecialchars($otherImg) ?>"
+                         alt="<?= htmlspecialchars($other['brand'] . ' ' . $other['model']) ?>"
+                         class="voiture">
+
                     <div class="group">
                         <hgroup>
                             <h3><?= htmlspecialchars($other['brand']) ?> <?= htmlspecialchars($other['model']) ?></h3>
@@ -128,6 +148,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
                             <p>per day</p>
                         </div>
                     </div>
+
                     <div class="divAllInfoPrecis">
                         <div class="divInfoPrecis">
                             <img src="/assets/gear.svg" alt="gear">
@@ -144,6 +165,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
                         </div>
                         <?php endif; ?>
                     </div>
+
                     <a href="/detail/<?= (int)$other['id'] ?>" class="btnDetails">View Details</a>
                 </div>
             <?php endforeach; ?>
@@ -154,9 +176,7 @@ $thumbs = array_slice($car['photos'] ?? [], 0, 2);
 <script>
 function switchImg(thumb, url) {
     document.getElementById('mainCarImg').src = url;
-    document.querySelectorAll('.thumbnail').forEach(function(t) {
-        t.classList.remove('active-thumb');
-    });
+    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active-thumb'));
     thumb.classList.add('active-thumb');
 }
 </script>
